@@ -30,13 +30,14 @@ export const themeConfig = {
 	},
 	actions: {
 		buttons: {
+			// OD-12: Fold = dark blue (retreat/subtle)
 			fold: {
-				background: '#3a1520',
-				border: '#E8344E',
-				text: '#E8344E',
-				mutedText: 'rgba(232,52,78,0.6)',
-				hoverBackground: '#4a1d2a',
-				hoverBorder: 'rgba(232,52,78,0.3)',
+				background: '#121828',
+				border: '#4a6fa5',
+				text: '#6b8fc7',
+				mutedText: 'rgba(107,143,199,0.5)',
+				hoverBackground: '#1a2438',
+				hoverBorder: 'rgba(74,111,165,0.4)',
 			},
 			check: {
 				background: '#145a30',
@@ -54,14 +55,15 @@ export const themeConfig = {
 				hoverBackground: '#1a6b3c',
 				hoverBorder: 'rgba(46,204,113,0.3)',
 			},
+			// OD-12: Raise = red (aggressive action)
 			raise: {
-				background: '#0f2a35',
-				border: '#2DB4E2',
-				text: '#2DB4E2',
-				mutedText: 'rgba(45,180,226,0.4)',
-				hoverBackground: '#163848',
-				hoverBorder: 'rgba(45,180,226,0.3)',
-				shadow: '0 0 20px rgba(45,180,226,0.15)',
+				background: '#3a1520',
+				border: '#E8344E',
+				text: '#E8344E',
+				mutedText: 'rgba(232,52,78,0.4)',
+				hoverBackground: '#4a1d2a',
+				hoverBorder: 'rgba(232,52,78,0.3)',
+				shadow: '0 0 20px rgba(232,52,78,0.15)',
 			},
 			allin: {
 				background: '#E8344E',
@@ -81,10 +83,11 @@ export const themeConfig = {
 			},
 		},
 		popup: {
+			// OD-12: fold = blue, raise = red
 			fold: {
-				background: 'rgba(232,52,78,0.2)',
-				border: 'rgba(232,52,78,0.4)',
-				text: '#E8344E',
+				background: 'rgba(74,111,165,0.15)',
+				border: 'rgba(74,111,165,0.3)',
+				text: '#6b8fc7',
 			},
 			check: {
 				background: 'rgba(46,204,113,0.2)',
@@ -97,9 +100,9 @@ export const themeConfig = {
 				text: '#2ecc71',
 			},
 			raise: {
-				background: 'rgba(241,196,15,0.2)',
-				border: 'rgba(241,196,15,0.4)',
-				text: '#f1c40f',
+				background: 'rgba(232,52,78,0.2)',
+				border: 'rgba(232,52,78,0.4)',
+				text: '#E8344E',
 			},
 			allin: {
 				background: 'rgba(232,52,78,0.3)',
@@ -108,10 +111,10 @@ export const themeConfig = {
 			},
 		},
 		logText: {
-			fold: 'text-[#E8344E]/70',
+			fold: 'text-[#6b8fc7]/70',
 			call: 'text-[#2ecc71]/70',
-			raise: 'text-[#f1c40f]/70',
-			check: 'text-[#2DB4E2]/70',
+			raise: 'text-[#E8344E]/70',
+			check: 'text-[#2ecc71]/70',
 			allin: 'text-[#E8344E]/90',
 			info: 'text-white/40',
 		},
@@ -124,13 +127,14 @@ export const themeConfig = {
 			hoverBackground: 'rgba(255,255,255,0.1)',
 			hoverBorder: 'rgba(255,255,255,0.12)',
 		},
+		// OD-12: raise input matches red raise theme
 		raiseInput: {
-			background: 'rgba(15,42,53,0.8)',
-			border: 'rgba(45,180,226,0.3)',
-			text: '#2DB4E2',
-			unitText: 'rgba(45,180,226,0.4)',
-			focusBorder: 'rgba(45,180,226,0.6)',
-			focusShadow: '0 0 12px rgba(45,180,226,0.15)',
+			background: 'rgba(58,21,32,0.8)',
+			border: 'rgba(232,52,78,0.3)',
+			text: '#E8344E',
+			unitText: 'rgba(232,52,78,0.4)',
+			focusBorder: 'rgba(232,52,78,0.6)',
+			focusShadow: '0 0 12px rgba(232,52,78,0.15)',
 		},
 		confirmationSurface: {
 			background: 'rgba(232,52,78,0.1)',
@@ -230,11 +234,16 @@ export const themeConfig = {
 		zeroLine: 'rgba(255,255,255,0.15)',
 		placeholder: 'rgba(255,255,255,0.15)',
 		winRate: '#22c55e',
-		evLine: 'rgba(250, 204, 21, 0.7)',
 		fillStart: 'rgba(34, 197, 94, 0.15)',
 		fillEnd: 'rgba(34, 197, 94, 0)',
 		fontMono: 'JetBrains Mono, monospace',
 		fontSans: 'Inter, sans-serif',
+	},
+	heatmap: {
+		unplayed: '#2A2A2A',
+		positive: ['#14532d', '#166534', '#15803d', '#16a34a', '#22c55e'],
+		negative: ['#450a0a', '#7f1d1d', '#991b1b', '#dc2626', '#ef4444'],
+		neutral: '#1a1a2e',
 	},
 	phases: {
 		waiting: 'bg-white/10 text-white/50',
