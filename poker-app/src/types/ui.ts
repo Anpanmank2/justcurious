@@ -172,6 +172,15 @@ export interface UiConfig {
 	readonly lobby: {
 		readonly subtitle: string;
 		readonly formatBadge: string;
+		readonly featureCards: readonly {
+			readonly icon: string;
+			readonly title: string;
+			readonly body: string;
+		}[];
+		readonly topPlayersHeading: string;
+		readonly viewAllLabel: string;
+		readonly footerNote: string;
+		readonly footerLinks: readonly string[];
 		readonly statsSample: LobbyStatsSample;
 		readonly recentWinnerSamples: readonly RecentWinnerSample[];
 	};

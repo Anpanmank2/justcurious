@@ -130,6 +130,27 @@ export const uiConfig = {
 	lobby: {
 		subtitle: '純粋にWin Rateを競い合う、Fast Fold形式ポーカー対戦サイト。',
 		formatBadge: '6-Max NLHE / 100bb固定 / 完全無料',
+		featureCards: [
+			{
+				icon: '⚡',
+				title: 'Fast Fold',
+				body: 'フォールドした瞬間に新しいテーブルへ移動。待ち時間ゼロで大量のハンドをこなせます。',
+			},
+			{
+				icon: '🎯',
+				title: '6-Max NLHE',
+				body: '6人制ノーリミットテキサスホールデム。毎ハンド100bb固定スタックで純粋な実力勝負。',
+			},
+			{
+				icon: '📈',
+				title: 'Win Rate競争',
+				body: 'bb/100でWin Rateを計測。グラフとランキングで自分の実力を可視化できます。',
+			},
+		],
+		topPlayersHeading: 'Top Players',
+		viewAllLabel: '全て見る →',
+		footerNote: 'Fast Fold Poker - 完全無料・入金なし・換金なし',
+		footerLinks: ['利用規約', 'プライバシー', 'お問い合わせ'],
 		statsSample: LOBBY_STATS_SAMPLE,
 		recentWinnerSamples: RECENT_WINNER_SAMPLES,
 	},

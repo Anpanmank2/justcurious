@@ -73,29 +73,21 @@
 	<section class="max-w-7xl mx-auto px-4 py-16">
 		<h2 class="text-2xl font-bold text-white mb-8 text-center">ゲームフォーマット</h2>
 		<div class="grid sm:grid-cols-3 gap-4">
-			<div class="bg-white/[0.03] border border-white/5 rounded-2xl p-6 hover:border-emerald-500/20 transition-colors">
-				<div class="text-3xl mb-3">⚡</div>
-				<h3 class="text-lg font-bold text-white mb-2">Fast Fold</h3>
-				<p class="text-sm text-white/40 leading-relaxed">フォールドした瞬間に新しいテーブルへ移動。待ち時間ゼロで大量のハンドをこなせます。</p>
-			</div>
-			<div class="bg-white/[0.03] border border-white/5 rounded-2xl p-6 hover:border-emerald-500/20 transition-colors">
-				<div class="text-3xl mb-3">🎯</div>
-				<h3 class="text-lg font-bold text-white mb-2">6-Max NLHE</h3>
-				<p class="text-sm text-white/40 leading-relaxed">6人制ノーリミットテキサスホールデム。毎ハンド100bb固定スタックで純粋な実力勝負。</p>
-			</div>
-			<div class="bg-white/[0.03] border border-white/5 rounded-2xl p-6 hover:border-emerald-500/20 transition-colors">
-				<div class="text-3xl mb-3">📈</div>
-				<h3 class="text-lg font-bold text-white mb-2">Win Rate競争</h3>
-				<p class="text-sm text-white/40 leading-relaxed">bb/100でWin Rateを計測。グラフとランキングで自分の実力を可視化できます。</p>
-			</div>
+			{#each uiConfig.lobby.featureCards as card}
+				<div class="bg-white/[0.03] border border-white/5 rounded-2xl p-6 hover:border-emerald-500/20 transition-colors">
+					<div class="text-3xl mb-3">{card.icon}</div>
+					<h3 class="text-lg font-bold text-white mb-2">{card.title}</h3>
+					<p class="text-sm text-white/40 leading-relaxed">{card.body}</p>
+				</div>
+			{/each}
 		</div>
 	</section>
 
 	<!-- Top Players Preview -->
 	<section class="max-w-7xl mx-auto px-4 py-16">
 		<div class="flex items-center justify-between mb-6">
-			<h2 class="text-2xl font-bold text-white">Top Players</h2>
-			<a href="/ranking" class="text-xs text-emerald-400 hover:text-emerald-300 font-semibold">全て見る →</a>
+			<h2 class="text-2xl font-bold text-white">{uiConfig.lobby.topPlayersHeading}</h2>
+			<a href="/ranking" class="text-xs text-emerald-400 hover:text-emerald-300 font-semibold">{uiConfig.lobby.viewAllLabel}</a>
 		</div>
 		<div class="bg-white/[0.02] border border-white/5 rounded-2xl overflow-hidden">
 			<table class="w-full">
@@ -135,11 +127,11 @@
 	<!-- Footer -->
 	<footer class="border-t border-white/5 py-8 mt-8">
 		<div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-			<p class="text-xs text-white/20">Fast Fold Poker - 完全無料・入金なし・換金なし</p>
+			<p class="text-xs text-white/20">{uiConfig.lobby.footerNote}</p>
 			<div class="flex items-center gap-4 text-xs text-white/20">
-				<span>利用規約</span>
-				<span>プライバシー</span>
-				<span>お問い合わせ</span>
+				{#each uiConfig.lobby.footerLinks as link}
+					<span>{link}</span>
+				{/each}
 			</div>
 		</div>
 	</footer>
