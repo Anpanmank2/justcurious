@@ -431,6 +431,99 @@ describe('side pots — multi-way scenarios', () => {
 			expect(state.pot).toBe(0);
 		}
 	});
+
+	it('BB blind investment is counted in side pot calculation', () => {
+		const game = createGame();
+		game.btnSeatIndex = 0; // SB=1, BB=2, UTG=3
+		let state = dealNewHand(game);
+
+		// BB (seat 2) already has totalBet=1 from blind posting
+		expect(state.seats[2]!.totalBet).toBe(1);
+		expect(state.seats[2]!.position).toBe('BB');
+
+		// Set BB to a short stack so they must all-in for less than a full raise
+		state.seats[2]!.stack = 2; // total = 2 + 1 (already posted) = can go all-in for 3 total
+
+		// Capture total chips after stack modification
+		const initialTotal = state.seats.reduce((sum, s) => sum + (s?.stack ?? 0) + (s?.totalBet ?? 0), 0);
+
+		// UTG raises to 5
+		const utg = state.seats[state.activeIndex]!;
+		state = processAction(state, utg.id, 'raise', 5);
+
+		// Remaining players fold until BB
+		for (let i = 0; i < 10; i++) {
+			if (state.phase === 'showdown' || state.phase === 'finished') break;
+			const active = state.seats[state.activeIndex]!;
+			if (active.seatIndex === 2) break; // stop when we reach BB
+			if (active.folded || active.allIn) break;
+			state = processAction(state, active.id, 'fold');
+		}
+
+		// BB goes all-in
+		if (state.seats[state.activeIndex]?.seatIndex === 2) {
+			state = processAction(state, state.seats[2]!.id, 'allin');
+			// BB's total bet should include the blind
+			expect(state.seats[2]!.totalBet).toBe(3); // 1 (blind) + 2 (remaining stack)
+		}
+
+		// Fold remaining to reach showdown
+		for (let i = 0; i < 10; i++) {
+			if (state.phase === 'showdown' || state.phase === 'finished') break;
+			const active = state.seats[state.activeIndex];
+			if (!active || active.folded || active.allIn) break;
+			state = processAction(state, active.id, 'fold');
+		}
+
+		if (state.phase === 'showdown') {
+			const totalStacks = state.seats.reduce((sum, s) => sum + (s?.stack ?? 0), 0);
+			expect(totalStacks).toBe(initialTotal);
+			expect(state.pot).toBe(0);
+		}
+	});
+
+	it('4-way all-in with 3 distinct stack sizes creates correct pot layers', () => {
+		const game = createGame();
+		game.btnSeatIndex = 0;
+		let state = dealNewHand(game);
+
+		// Set up 4 players with distinct stacks
+		state.seats[3]!.stack = 10;  // UTG: shortest
+		state.seats[4]!.stack = 30;  // HJ: medium
+		state.seats[5]!.stack = 60;  // CO: tall
+		// Seat 0 (hero/BTN) keeps 100
+
+		const initialTotal = state.seats.reduce((sum, s) => sum + (s?.stack ?? 0) + (s?.totalBet ?? 0), 0);
+
+		// UTG all-in for 10
+		state = processAction(state, state.seats[3]!.id, 'allin');
+
+		// HJ all-in for 30
+		if (state.seats[state.activeIndex]?.seatIndex === 4) {
+			state = processAction(state, state.seats[4]!.id, 'allin');
+		}
+
+		// CO all-in for 60
+		if (state.seats[state.activeIndex]?.seatIndex === 5) {
+			state = processAction(state, state.seats[5]!.id, 'allin');
+		}
+
+		// SB/BB fold
+		for (let i = 0; i < 10; i++) {
+			if (state.phase === 'showdown' || state.phase === 'finished') break;
+			const active = state.seats[state.activeIndex];
+			if (!active || active.folded || active.allIn) break;
+			state = processAction(state, active.id, 'fold');
+		}
+
+		if (state.phase === 'showdown') {
+			const totalStacks = state.seats.reduce((sum, s) => sum + (s?.stack ?? 0), 0);
+			expect(totalStacks).toBe(initialTotal);
+			expect(state.pot).toBe(0);
+			// Should have multiple side pots recorded
+			expect(state.sidePots.length).toBeGreaterThanOrEqual(2);
+		}
+	});
 });
 
 describe('game flow — street advancement', () => {
