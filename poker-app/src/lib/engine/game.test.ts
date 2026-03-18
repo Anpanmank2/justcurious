@@ -562,6 +562,97 @@ describe('game flow — street advancement', () => {
 	});
 });
 
+describe('BB action rights (OD-07)', () => {
+	it('BB gets action when everyone limps preflop', () => {
+		const game = createGame();
+		game.btnSeatIndex = 0; // SB=1, BB=2, UTG=3, HJ=4, CO=5, BTN=0
+		let state = dealNewHand(game);
+
+		// Verify UTG acts first
+		expect(state.seats[state.activeIndex]!.position).toBe('UTG');
+
+		// UTG calls
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'call');
+		// HJ calls
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'call');
+		// CO calls
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'call');
+		// BTN calls
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'call');
+		// SB calls (completes to 1bb)
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'call');
+
+		// Phase should still be preflop — BB has not acted yet
+		expect(state.phase).toBe('preflop');
+
+		// BB should be the active player
+		expect(state.seats[state.activeIndex]!.position).toBe('BB');
+
+		// BB should be able to check or raise (not forced to call)
+		expect(state.availableActions.canCheck).toBe(true);
+		expect(state.availableActions.canRaise).toBe(true);
+		expect(state.availableActions.canCall).toBe(false);
+	});
+
+	it('BB can raise after everyone limps', () => {
+		const game = createGame();
+		game.btnSeatIndex = 0;
+		let state = dealNewHand(game);
+
+		// Everyone calls preflop
+		for (let i = 0; i < 5; i++) {
+			state = processAction(state, state.seats[state.activeIndex]!.id, 'call');
+		}
+
+		// BB raises
+		expect(state.seats[state.activeIndex]!.position).toBe('BB');
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'raise', 3);
+
+		// Phase should still be preflop — others need to respond
+		expect(state.phase).toBe('preflop');
+		expect(state.currentBet).toBe(3);
+	});
+
+	it('BB check ends preflop and advances to flop', () => {
+		const game = createGame();
+		game.btnSeatIndex = 0;
+		let state = dealNewHand(game);
+
+		// Everyone calls preflop
+		for (let i = 0; i < 5; i++) {
+			state = processAction(state, state.seats[state.activeIndex]!.id, 'call');
+		}
+
+		// BB checks
+		expect(state.seats[state.activeIndex]!.position).toBe('BB');
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'check');
+
+		// Should advance to flop
+		expect(state.phase).toBe('flop');
+		expect(state.board).toHaveLength(3);
+	});
+
+	it('preflop action order is UTG → HJ → CO → BTN → SB → BB', () => {
+		const game = createGame();
+		game.btnSeatIndex = 0;
+		let state = dealNewHand(game);
+
+		const actionOrder: string[] = [];
+		for (let i = 0; i < 6; i++) {
+			const active = state.seats[state.activeIndex]!;
+			actionOrder.push(active.position);
+			const toCall = state.currentBet - active.bet;
+			if (toCall > 0) {
+				state = processAction(state, active.id, 'call');
+			} else {
+				state = processAction(state, active.id, 'check');
+			}
+		}
+
+		expect(actionOrder).toEqual(['UTG', 'HJ', 'CO', 'BTN', 'SB', 'BB']);
+	});
+});
+
 describe('makeAIDecision', () => {
 	it('returns a valid action', () => {
 		const game = createGame();
