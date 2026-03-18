@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createGame, dealNewHand, processAction, fastFold, heroFoldAndNewHand, makeAIDecision, POSITION_NAMES } from './game';
+import { createGame, dealNewHand, processAction, fastFold, heroFoldAndNewHand, reserveHeroFold, checkHeroFoldReservation, makeAIDecision, POSITION_NAMES } from './game';
 import type { GameState, SeatPlayer } from './game';
 
 describe('createGame', () => {
@@ -651,6 +651,91 @@ describe('BB action rights (OD-07)', () => {
 
 		expect(actionOrder).toEqual(['UTG', 'HJ', 'CO', 'BTN', 'SB', 'BB']);
 	});
+
+	it('BB gets action when SB folds and others limp (OD-07 owner-reported bug)', () => {
+		const game = createGame();
+		game.btnSeatIndex = 0; // SB=1, BB=2, UTG=3, HJ=4, CO=5
+		let state = dealNewHand(game);
+
+		// UTG folds
+		expect(state.seats[state.activeIndex]!.position).toBe('UTG');
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'fold');
+
+		// HJ calls
+		expect(state.seats[state.activeIndex]!.position).toBe('HJ');
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'call');
+
+		// CO calls
+		expect(state.seats[state.activeIndex]!.position).toBe('CO');
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'call');
+
+		// BTN folds
+		expect(state.seats[state.activeIndex]!.position).toBe('BTN');
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'fold');
+
+		// SB folds
+		expect(state.seats[state.activeIndex]!.position).toBe('SB');
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'fold');
+
+		// Phase MUST still be preflop — BB has NOT acted yet
+		expect(state.phase).toBe('preflop');
+
+		// BB MUST be the active player with check/raise options
+		expect(state.seats[state.activeIndex]!.position).toBe('BB');
+		expect(state.availableActions.canCheck).toBe(true);
+		expect(state.availableActions.canRaise).toBe(true);
+		expect(state.availableActions.canCall).toBe(false);
+	});
+
+	it('UTG raise → all fold → BB gets call/raise/fold options', () => {
+		const game = createGame();
+		game.btnSeatIndex = 0;
+		let state = dealNewHand(game);
+
+		// UTG raises to 3bb
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'raise', 3);
+
+		// HJ folds
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'fold');
+		// CO folds
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'fold');
+		// BTN folds
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'fold');
+		// SB folds
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'fold');
+
+		// BB must get action
+		expect(state.phase).toBe('preflop');
+		expect(state.seats[state.activeIndex]!.position).toBe('BB');
+		expect(state.availableActions.canCall).toBe(true);
+		expect(state.availableActions.canRaise).toBe(true);
+		expect(state.availableActions.canFold).toBe(true);
+	});
+
+	it('multiple folds do not skip BB (4-fold scenario)', () => {
+		const game = createGame();
+		game.btnSeatIndex = 0;
+		let state = dealNewHand(game);
+
+		// UTG fold, HJ fold, CO fold, BTN fold — 4 folds in a row
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'fold');
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'fold');
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'fold');
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'fold');
+
+		// SB must get action
+		expect(state.phase).toBe('preflop');
+		expect(state.seats[state.activeIndex]!.position).toBe('SB');
+
+		// SB calls
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'call');
+
+		// BB must get action
+		expect(state.phase).toBe('preflop');
+		expect(state.seats[state.activeIndex]!.position).toBe('BB');
+		expect(state.availableActions.canCheck).toBe(true);
+		expect(state.availableActions.canRaise).toBe(true);
+	});
 });
 
 describe('makeAIDecision', () => {
@@ -676,5 +761,75 @@ describe('makeAIDecision', () => {
 			state = processAction(state, active.id, decision.action, decision.amount);
 		}
 		expect(true).toBe(true);
+	});
+});
+
+describe('Preflop Fast Fold — OD-15', () => {
+	it('reserveHeroFold sets heroFoldReserved flag', () => {
+		const game = createGame();
+		let state = dealNewHand(game);
+		expect(state.heroFoldReserved).toBe(false);
+		state = reserveHeroFold(state);
+		expect(state.heroFoldReserved).toBe(true);
+	});
+
+	it('heroFoldReserved resets on new hand', () => {
+		const game = createGame();
+		let state = dealNewHand(game);
+		state = reserveHeroFold(state);
+		expect(state.heroFoldReserved).toBe(true);
+		state = dealNewHand(state);
+		expect(state.heroFoldReserved).toBe(false);
+	});
+
+	it('checkHeroFoldReservation returns true when hero has reservation and it is their turn', () => {
+		const game = createGame();
+		// Make hero UTG so they act first
+		game.btnSeatIndex = 3; // hero(0) is UTG
+		let state = dealNewHand(game);
+		state = reserveHeroFold(state);
+		// Hero is active (UTG acts first)
+		expect(state.seats[state.activeIndex]!.isHero).toBe(true);
+		expect(checkHeroFoldReservation(state)).toBe(true);
+	});
+
+	it('checkHeroFoldReservation returns false when no reservation', () => {
+		const game = createGame();
+		game.btnSeatIndex = 3;
+		const state = dealNewHand(game);
+		expect(checkHeroFoldReservation(state)).toBe(false);
+	});
+
+	it('checkHeroFoldReservation returns false in postflop', () => {
+		const game = createGame();
+		game.btnSeatIndex = 0;
+		let state = dealNewHand(game);
+		// Advance through preflop
+		for (let i = 0; i < 6; i++) {
+			const active = state.seats[state.activeIndex]!;
+			const toCall = state.currentBet - active.bet;
+			if (toCall > 0) {
+				state = processAction(state, active.id, 'call');
+			} else {
+				state = processAction(state, active.id, 'check');
+			}
+		}
+		expect(state.phase).toBe('flop');
+		state = reserveHeroFold(state);
+		expect(checkHeroFoldReservation(state)).toBe(false);
+	});
+
+	it('fold reservation works even after other players raise', () => {
+		const game = createGame();
+		game.btnSeatIndex = 0;
+		let state = dealNewHand(game);
+		// Reserve fold for hero (hero is BTN, seat 0)
+		state = reserveHeroFold(state);
+		expect(state.heroFoldReserved).toBe(true);
+
+		// UTG raises
+		state = processAction(state, state.seats[state.activeIndex]!.id, 'raise', 3);
+		// The reservation flag persists even after raise
+		expect(state.heroFoldReserved).toBe(true);
 	});
 });

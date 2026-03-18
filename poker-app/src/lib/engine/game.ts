@@ -28,6 +28,7 @@ export interface SeatPlayer {
 	seatIndex: number; // 0-5 (fixed seat at the table)
 	position: PositionName; // current hand's position
 	lastAction?: PlayerAction;
+	actedThisStreet: boolean; // has this player taken a voluntary action this street?
 
 	// HUD stats
 	vpip: number;
@@ -111,6 +112,9 @@ export interface GameState {
 	// Fast Fold
 	fastFoldUsed: boolean;
 
+	// OD-15: Preflop fold reservation — hero can fold before their turn
+	heroFoldReserved: boolean;
+
 	// Event log
 	events: GameEvent[];
 	lastResults: HandResult[];
@@ -171,6 +175,7 @@ export function createGame(): GameState {
 		isHero: true,
 		seatIndex: 0,
 		position: 'BTN',
+		actedThisStreet: false,
 		vpip: 24.2,
 		pfr: 19.8,
 		handsPlayed: 0,
@@ -198,6 +203,7 @@ export function createGame(): GameState {
 			isHero: false,
 			seatIndex: i,
 			position: 'SB', // will be set properly on deal
+			actedThisStreet: false,
 			vpip: gameConfig.ai.vpipRange.min + Math.random() * (gameConfig.ai.vpipRange.max - gameConfig.ai.vpipRange.min),
 			pfr: gameConfig.ai.pfrRange.min + Math.random() * (gameConfig.ai.pfrRange.max - gameConfig.ai.pfrRange.min),
 			handsPlayed: Math.floor(
@@ -234,6 +240,7 @@ export function createGame(): GameState {
 		allInShowdown: false,
 		availableActions: emptyActions(),
 		fastFoldUsed: false,
+		heroFoldReserved: false,
 		events: [],
 		lastResults: [],
 	};
@@ -282,6 +289,7 @@ export function dealNewHand(state: GameState): GameState {
 	s.allInEquities = [];
 	s.allInShowdown = false;
 	s.fastFoldUsed = false;
+	s.heroFoldReserved = false;
 	s.events = [];
 	s.lastResults = [];
 	s.lastAggressor = -1;
@@ -301,6 +309,7 @@ export function dealNewHand(state: GameState): GameState {
 			seat.folded = false;
 			seat.allIn = false;
 			seat.lastAction = undefined;
+			seat.actedThisStreet = false;
 			seat.position = getPositionForSeat(seat.seatIndex, s.btnSeatIndex);
 			seat.stack = gameConfig.rules.defaultStackBb;
 		}
@@ -408,11 +417,9 @@ function updateAvailableActions(state: GameState): void {
 	// Postflop: if currentBet === 0, nobody has bet yet — so the action is "BET".
 	const isBet = state.phase !== 'preflop' && state.currentBet === 0;
 
-	// Fast Fold availability:
-	// - When it's NOT hero's turn and hero hasn't folded yet → classic Fast Fold
-	// - When hero is BB in preflop with no raise → BB Fast Fold (report item #1)
+	// Fast Fold availability (OD-04):
+	// BB-only: hero is BB in preflop with no raise facing them
 	const hero = state.seats[state.heroIndex]!;
-	const canClassicFastFold = !player.isHero && !hero.folded;
 	const canBBFastFold = player.isHero && hero.position === 'BB' && state.phase === 'preflop' && !hero.folded && state.currentBet <= state.bigBlind;
 
 	state.availableActions = {
@@ -424,7 +431,7 @@ function updateAvailableActions(state: GameState): void {
 		isBet,
 		minRaise: Math.min(state.currentBet + state.minRaise, player.stack + player.bet),
 		maxRaise: player.stack + player.bet,
-		canFastFold: canClassicFastFold || canBBFastFold,
+		canFastFold: canBBFastFold,
 	};
 }
 
@@ -480,6 +487,10 @@ export function processAction(state: GameState, playerId: string, action: Player
 			player.lastAction = 'raise';
 			s.lastAggressor = playerIdx;
 			s.numActedThisStreet = 0; // reset — everyone needs to act again
+			// Reset actedThisStreet for all other players — they need to respond to the raise
+			for (const seat of s.seats) {
+				if (seat && seat.id !== playerId) seat.actedThisStreet = false;
+			}
 			if (player.stack === 0) player.allIn = true;
 			s.events.push({ type: 'action', playerId, action: 'raise', amount: newBet, message: `${player.name} raises to ${newBet.toFixed(1)} ${bbUnit}` });
 			break;
@@ -498,6 +509,10 @@ export function processAction(state: GameState, playerId: string, action: Player
 					s.minRaise = raiseSize;
 					s.lastAggressor = playerIdx;
 					s.numActedThisStreet = 0;
+					// Reset actedThisStreet for all other players — full raise reopens action
+					for (const seat of s.seats) {
+						if (seat && seat.id !== playerId) seat.actedThisStreet = false;
+					}
 				}
 				s.currentBet = newTotal;
 			}
@@ -514,6 +529,7 @@ export function processAction(state: GameState, playerId: string, action: Player
 	}
 
 	s.numActedThisStreet++;
+	player.actedThisStreet = true;
 
 	// Check if hand is over (only 1 player left)
 	const alive = alivePlayers(s);
@@ -549,6 +565,24 @@ export function fastFold(state: GameState): GameState {
 
 	// Immediately deal a new hand
 	return dealNewHand(s);
+}
+
+// ========================================
+// OD-15: Reserve hero fold — hero can fold preflop before their turn
+// Sets a flag; when hero's turn comes, auto-fold is executed
+// ========================================
+export function reserveHeroFold(state: GameState): GameState {
+	const s = { ...state };
+	s.heroFoldReserved = true;
+	return s;
+}
+
+/** Check if hero has a fold reservation and it's their turn — auto-fold */
+export function checkHeroFoldReservation(state: GameState): boolean {
+	if (!state.heroFoldReserved) return false;
+	if (state.phase !== 'preflop') return false;
+	const seat = state.seats[state.activeIndex];
+	return seat?.isHero ?? false;
 }
 
 // ========================================
@@ -593,12 +627,13 @@ function advanceGame(state: GameState): GameState {
 	// Check if betting round is complete
 	const active = activePlayers(s);
 	const allMatched = active.every((p) => p.bet === s.currentBet);
+	const allActed = active.every((p) => p.actedThisStreet);
 
 	// Street is done when:
-	// 1) Everyone who can act has matched the current bet, AND
-	// 2) Everyone has had at least one chance to act this street
-	//    (checked via: the next player is the last aggressor or we've gone full circle)
-	const streetComplete = allMatched && s.numActedThisStreet >= active.length;
+	// 1) Every active player's bet matches the current bet, AND
+	// 2) Every active player has had at least one chance to act this street
+	//    (using per-player flag to prevent fold-count shrinkage from skipping players)
+	const streetComplete = allMatched && allActed;
 
 	if (streetComplete) {
 		return advancePhase(s);
@@ -646,6 +681,7 @@ function advancePhase(state: GameState): GameState {
 		if (seat) {
 			seat.bet = 0;
 			seat.lastAction = undefined;
+			seat.actedThisStreet = false;
 		}
 	}
 	s.currentBet = 0;

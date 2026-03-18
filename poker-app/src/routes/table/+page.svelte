@@ -21,9 +21,11 @@
 		lastResults,
 		allInEquities,
 		allInShowdown,
+		canPreflopFold,
 		startNewHand,
 		skipShowdown,
 		destroyGame,
+		heroPreflopFold,
 	} from '$lib/stores/gameStore';
 	import { rankingEntries } from '$lib/stores/rankingStore';
 	import { HAND_NAMES } from '$lib/engine/evaluator';
@@ -235,6 +237,18 @@
 			</div>
 		{:else if $isHeroTurn}
 			<ActionButtons />
+		{:else if $canPreflopFold}
+			<!-- OD-15: Preflop fold available before hero's turn -->
+			<div class="flex items-center justify-center gap-3 px-3 py-1">
+				<button
+					onclick={heroPreflopFold}
+					class="px-6 py-3 rounded-xl font-[Oswald] font-bold text-sm tracking-wide active:scale-[0.97] transition-all"
+					style="background: {themeConfig.actions.buttons.fold.background}; color: {themeConfig.actions.buttons.fold.text}; border: 1px solid {themeConfig.actions.buttons.fold.border};"
+				>
+					FOLD
+				</button>
+				<p class="text-[10px] font-[Oswald] text-white/20 tracking-wide">相手のアクション待ち...</p>
+			</div>
 		{:else}
 			<div class="text-center py-2">
 				<p class="text-[11px] font-[Oswald] text-white/30 tracking-wide">相手のアクション待ち...</p>

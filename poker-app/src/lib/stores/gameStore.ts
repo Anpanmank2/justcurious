@@ -11,6 +11,8 @@ import {
 	processAction,
 	fastFold,
 	heroFoldAndNewHand,
+	reserveHeroFold,
+	checkHeroFoldReservation,
 	makeAIDecision,
 	type GameState,
 	type PlayerAction,
@@ -41,6 +43,16 @@ export const showdown = derived(gameState, ($s) => $s.phase === 'showdown');
 export const isHeroTurn = derived(gameState, ($s) => {
 	const seat = $s.seats[$s.activeIndex];
 	return seat?.isHero ?? false;
+});
+
+// OD-15: Preflop fold available even when not hero's turn
+export const canPreflopFold = derived(gameState, ($s) => {
+	if ($s.phase !== 'preflop') return false;
+	const hero = $s.seats[$s.heroIndex];
+	if (!hero || hero.folded || hero.allIn) return false;
+	const currentSeat = $s.seats[$s.activeIndex];
+	// Only show when it's NOT hero's turn (when it is hero's turn, normal buttons show)
+	return !(currentSeat?.isHero ?? false);
 });
 
 // Hero hand info
@@ -93,6 +105,22 @@ export function heroAction(action: PlayerAction, raiseAmount?: number) {
 
 	gameState.update((s) => processAction(s, 'hero', action, raiseAmount));
 	scheduleAiIfNeeded();
+}
+
+/** OD-15: Hero reserves preflop fold — immediately deals next hand */
+export function heroPreflopFold() {
+	clearAllTimers();
+	// Record the fold for stats (hero invested blinds at most)
+	recordHeroFold(get(gameState));
+	// Reserve the fold in engine state, then immediately deal new hand
+	gameState.update((s) => {
+		const reserved = reserveHeroFold(s);
+		return dealNewHand(reserved);
+	});
+	updateRanking(get(gameState));
+	aiTimer = setTimeout(() => {
+		scheduleAiIfNeeded();
+	}, gameConfig.timings.betweenHandsDelayMs);
 }
 
 /** Hero uses Fast Fold */
