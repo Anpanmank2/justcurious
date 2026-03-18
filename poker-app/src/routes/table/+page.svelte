@@ -75,6 +75,12 @@
 	const topBarStyle = `background: ${themeConfig.backgrounds.topBar}E6;`;
 	const bottomBarStyle = `background: ${themeConfig.backgrounds.bottomBar}F2;`;
 	const communityCardSizeStyle = `width: ${uiConfig.cardSizes.community.widthPx}px; height: ${uiConfig.cardSizes.community.heightPx}px;`;
+	const feltDotStyle = `background: ${themeConfig.table.dotPattern}; background-size: 8px 8px;`;
+	const feltShineStyle = `background: ${themeConfig.table.feltShine};`;
+	const innerBorderStyle = `border-color: ${themeConfig.table.innerBorder}33;`;
+	const potChipBaseStyle = `background: linear-gradient(to bottom, ${themeConfig.accents.gold[0]}, ${themeConfig.accents.gold[1]}); border-color: ${themeConfig.playerSeat.betChip.border}99;`;
+	const potChipTopStyle = `background: linear-gradient(to bottom, #f5d442, ${themeConfig.accents.gold[0]}); border-color: ${themeConfig.playerSeat.betChip.border}99;`;
+	const showdownOverlayStyle = `border-color: ${themeConfig.accents.gold[0]}33; box-shadow: 0 0 0 transparent, 0 0 24px ${themeConfig.accents.gold[0]}1A;`;
 
 	onMount(() => {
 		startNewHand();
@@ -145,14 +151,14 @@
 
 					<!-- Dot pattern texture -->
 					<div class="absolute inset-0 rounded-[50%] opacity-[0.04]"
-						style="background: radial-gradient(circle, white 1px, transparent 1px); background-size: 8px 8px;"></div>
+						style={feltDotStyle}></div>
 
 					<!-- Felt shine effect -->
 					<div class="absolute inset-0 rounded-[50%] animate-felt-shine"
-						style="background: radial-gradient(ellipse at 40% 30%, rgba(255,255,255,0.06) 0%, transparent 60%);"></div>
+						style={feltShineStyle}></div>
 
 					<!-- Inner border line -->
-					<div class="absolute inset-[6px] rounded-[50%] border border-[#2d9450]/20"></div>
+					<div class="absolute inset-[6px] rounded-[50%] border" style={innerBorderStyle}></div>
 
 					<!-- ====== Pot display (top-center with mini chip stack) ====== -->
 					<div class="absolute top-[26%] left-1/2 -translate-x-1/2 text-center z-10">
@@ -162,15 +168,15 @@
 								shadow-lg animate-pot-glow">
 								<!-- Mini chip stack (3 layers) -->
 								<div class="relative w-5 h-6 shrink-0">
-									<div class="absolute bottom-0 left-0 w-5 h-2.5 rounded-full bg-gradient-to-b from-[#f1c40f] to-[#d4a30a] border border-[#e6b800]/60"></div>
-									<div class="absolute bottom-[5px] left-0 w-5 h-2.5 rounded-full bg-gradient-to-b from-[#f1c40f] to-[#d4a30a] border border-[#e6b800]/60"></div>
-									<div class="absolute bottom-[10px] left-0 w-5 h-2.5 rounded-full bg-gradient-to-b from-[#f5d442] to-[#f1c40f] border border-[#e6b800]/60"></div>
+									<div class="absolute bottom-0 left-0 w-5 h-2.5 rounded-full border" style={potChipBaseStyle}></div>
+									<div class="absolute bottom-[5px] left-0 w-5 h-2.5 rounded-full border" style={potChipBaseStyle}></div>
+									<div class="absolute bottom-[10px] left-0 w-5 h-2.5 rounded-full border" style={potChipTopStyle}></div>
 								</div>
 								<div>
-									<p class="text-[8px] font-[Oswald] text-[#aaa] tracking-widest">POT</p>
+									<p class="text-[8px] font-[Oswald] tracking-widest" style="color: {themeConfig.accents.neutralText[1]}">{uiConfig.labels.common.pot}</p>
 									<p class="text-lg font-[Oswald] font-black text-white tabular-nums leading-tight">
 										{$pot.toFixed(1)}
-										<span class="text-[10px] text-white/40 font-normal">bb</span>
+										<span class="text-[10px] text-white/40 font-normal">{gameConfig.rules.blinds.unitLabel}</span>
 									</p>
 								</div>
 							</div>
@@ -224,19 +230,19 @@
 			<!-- ====== Showdown result overlay ====== -->
 			{#if $phase === 'showdown' && $lastResults.length > 0}
 				<div class="absolute inset-0 z-30 flex items-center justify-center pointer-events-none">
-					<div class="px-6 py-4 rounded-2xl bg-black/70 backdrop-blur-md border border-[#f1c40f]/20 shadow-2xl shadow-[#f1c40f]/10 animate-result-in min-w-[220px]">
+					<div class="px-6 py-4 rounded-2xl bg-black/70 backdrop-blur-md border shadow-2xl animate-result-in min-w-[220px]" style={showdownOverlayStyle}>
 						{#each $lastResults as result}
 							<div class="text-center">
 								{#if result.handName !== 'Uncontested'}
-									<p class="text-[10px] font-[Oswald] font-bold tracking-wider text-[#f1c40f]/80 mb-1 uppercase">{result.handName}</p>
+									<p class="text-[10px] font-[Oswald] font-bold tracking-wider mb-1 uppercase" style="color: {themeConfig.accents.gold[0]}CC">{result.handName}</p>
 								{/if}
 								<p class="text-base sm:text-lg font-[Oswald] font-black
-									{result.winnerId === 'hero' ? 'text-emerald-400' : 'text-[#f1c40f]'}">
+									{result.winnerId === 'hero' ? 'text-emerald-400' : ''}" style={result.winnerId === 'hero' ? '' : `color: ${themeConfig.accents.gold[0]}`}>
 									{result.winnerName}
 								</p>
 								<p class="text-sm font-[Oswald] font-bold mt-0.5
-									{result.winnerId === 'hero' ? 'text-emerald-400/80' : 'text-[#f1c40f]/80'}">
-									+{result.amount.toFixed(1)} bb
+									{result.winnerId === 'hero' ? 'text-emerald-400/80' : ''}" style={result.winnerId === 'hero' ? '' : `color: ${themeConfig.accents.gold[0]}CC`}>
+									+{result.amount.toFixed(1)} {gameConfig.rules.blinds.unitLabel}
 								</p>
 							</div>
 						{/each}
