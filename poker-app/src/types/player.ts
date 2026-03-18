@@ -9,7 +9,7 @@ export type PlayerAction = (typeof PLAYER_ACTIONS)[number];
 export type HeroPlayerId = 'hero';
 export type AiPlayerId = `ai_${number}`;
 export type LegacyBotPlayerId = `bot_${number}`;
-export type PlayerId = HeroPlayerId | AiPlayerId | LegacyBotPlayerId;
+export type PlayerId = HeroPlayerId | AiPlayerId | LegacyBotPlayerId | string;
 
 export interface PlayerHudStats {
 	readonly vpip: number;

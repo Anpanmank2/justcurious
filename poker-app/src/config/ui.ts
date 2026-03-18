@@ -101,6 +101,17 @@ export const uiConfig = {
 		{ seatIndex: 5, className: 'bottom-[12%] right-[2%] sm:right-[4%]' },
 	],
 	playerAvatars: PLAYER_AVATAR_TOKENS,
+	playerSeatLayout: {
+		avatarSizePx: 42,
+		dealerButtonSizePx: 22,
+		betChipSizePx: 18,
+		betChipInnerSizePx: 10,
+		minNamePlateWidthPx: 80,
+		namePlatePaddingLeftPx: 20,
+		namePlatePaddingRightPx: 12,
+		avatarOverlapPx: 8,
+		maxNameWidthPx: 70,
+	},
 	stackDisplay: {
 		warningBb: 50,
 		criticalBb: 20,

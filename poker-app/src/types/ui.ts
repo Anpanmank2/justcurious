@@ -150,6 +150,17 @@ export interface UiConfig {
 	};
 	readonly seatPositions: readonly SeatPositionClass[];
 	readonly playerAvatars: PlayerAvatarMap;
+	readonly playerSeatLayout: {
+		readonly avatarSizePx: number;
+		readonly dealerButtonSizePx: number;
+		readonly betChipSizePx: number;
+		readonly betChipInnerSizePx: number;
+		readonly minNamePlateWidthPx: number;
+		readonly namePlatePaddingLeftPx: number;
+		readonly namePlatePaddingRightPx: number;
+		readonly avatarOverlapPx: number;
+		readonly maxNameWidthPx: number;
+	};
 	readonly stackDisplay: StackDisplayThresholds & {
 		readonly decimalPlaces: number;
 	};
