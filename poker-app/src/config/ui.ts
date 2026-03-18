@@ -44,7 +44,6 @@ export const uiConfig = {
 		stats: {
 			totalHands: 'Total Hands',
 			winRate: 'Win Rate',
-			evWinRate: 'EV Win Rate',
 			totalProfit: 'Total Profit',
 			preflopStats: 'Pre-Flop Stats',
 			sessionInfo: 'セッション情報',
@@ -93,12 +92,13 @@ export const uiConfig = {
 		},
 	},
 	seatPositions: [
-		{ seatIndex: 0, className: 'bottom-[-10px] left-1/2 -translate-x-1/2' },
-		{ seatIndex: 1, className: 'bottom-[12%] left-[2%] sm:left-[4%]' },
-		{ seatIndex: 2, className: 'top-[8%] left-[2%] sm:left-[6%]' },
-		{ seatIndex: 3, className: 'top-[-14px] left-1/2 -translate-x-1/2' },
-		{ seatIndex: 4, className: 'top-[8%] right-[2%] sm:right-[6%]' },
-		{ seatIndex: 5, className: 'bottom-[12%] right-[2%] sm:right-[4%]' },
+		// OD-11: hero (seat 0) tightened to action panel
+		{ seatIndex: 0, className: 'bottom-[-14px] left-1/2 -translate-x-1/2' },
+		{ seatIndex: 1, className: 'bottom-[10%] left-[1%] sm:left-[3%]' },
+		{ seatIndex: 2, className: 'top-[6%] left-[1%] sm:left-[5%]' },
+		{ seatIndex: 3, className: 'top-[-16px] left-1/2 -translate-x-1/2' },
+		{ seatIndex: 4, className: 'top-[6%] right-[1%] sm:right-[5%]' },
+		{ seatIndex: 5, className: 'bottom-[10%] right-[1%] sm:right-[3%]' },
 	],
 	playerAvatars: PLAYER_AVATAR_TOKENS,
 	playerSeatLayout: {

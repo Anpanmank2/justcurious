@@ -97,12 +97,12 @@
 		</div>
 	</div>
 
-	<!-- ====== Table area ====== -->
-	<div class="flex-1 relative flex items-center justify-center px-2 py-2 sm:px-4 sm:py-4 overflow-hidden">
-		<div class="relative w-full max-w-[720px] aspect-[2/1]">
+	<!-- ====== Table area (OD-11: reduced padding, enlarged table) ====== -->
+	<div class="flex-1 relative flex items-center justify-center px-1 py-0 sm:px-2 sm:py-1 overflow-hidden">
+		<div class="relative w-full max-w-[820px] aspect-[2/1]">
 
-			<!-- ====== Table rail (outer oval) ====== -->
-			<div class="absolute inset-[4%] sm:inset-[6%] rounded-[50%]
+			<!-- ====== Table rail (outer oval, OD-11: reduced inset) ====== -->
+			<div class="absolute inset-[3%] sm:inset-[4%] rounded-[50%]
 				bg-gradient-to-b from-[#2c2c3a] to-[#0f0f18]
 				shadow-[0_0_60px_rgba(0,0,0,0.8),0_0_120px_rgba(15,15,24,0.5)]">
 
