@@ -66,20 +66,21 @@ export const uiConfig = {
 		confirmLabel: 'CONFIRM',
 	},
 	cardSizes: {
+		// OD-13: hero cards ~18% larger for visual hierarchy
 		hero: {
-			widthPx: 68,
-			heightPx: 94,
+			widthPx: 80,
+			heightPx: 112,
 			radiusClass: 'rounded-xl',
-			rankTextClass: 'text-[28px]',
-			suitTextClass: 'text-[16px]',
-			cornerSuitTextClass: 'text-[9px]',
+			rankTextClass: 'text-[34px]',
+			suitTextClass: 'text-[18px]',
+			cornerSuitTextClass: 'text-[10px]',
 		},
 		opponent: {
-			widthPx: 46,
-			heightPx: 64,
+			widthPx: 44,
+			heightPx: 62,
 			radiusClass: 'rounded-lg',
-			rankTextClass: 'text-[16px]',
-			suitTextClass: 'text-[10px]',
+			rankTextClass: 'text-[15px]',
+			suitTextClass: 'text-[9px]',
 			cornerSuitTextClass: 'text-[7px]',
 		},
 		community: {
