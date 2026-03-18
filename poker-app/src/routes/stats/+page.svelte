@@ -2,8 +2,15 @@
 	import Header from '$lib/components/Header.svelte';
 	import WinRateGraph from '$lib/components/WinRateGraph.svelte';
 	import { gameConfig } from '../../config/game';
-	import { userStats, sessionData } from '$lib/stores/game';
+	import { userStats, sessionData, clearSession } from '$lib/stores/game';
 	import { handNumber } from '$lib/stores/gameStore';
+
+	let showResetConfirm = $state(false);
+
+	function handleReset() {
+		clearSession();
+		showResetConfirm = false;
+	}
 </script>
 
 <Header />
@@ -124,6 +131,23 @@
 					<div class="flex items-center justify-between">
 						<span class="text-xs text-white/40">フォーマット</span>
 						<span class="text-xs font-mono text-white/70">{gameConfig.labels.formatSummary}</span>
+					</div>
+					<div class="flex items-center justify-between">
+						<span class="text-xs text-white/40">スタック</span>
+						<span class="text-xs font-mono text-white/70">100bb固定（毎ハンドリセット）</span>
+					</div>
+					<div class="pt-2 border-t border-white/5">
+						{#if showResetConfirm}
+							<div class="flex items-center justify-between gap-2">
+								<span class="text-[11px] text-red-400">統計をリセットしますか？</span>
+								<div class="flex gap-2">
+									<button onclick={handleReset} class="px-3 py-1 text-[11px] font-bold rounded-lg bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-colors">リセット</button>
+									<button onclick={() => showResetConfirm = false} class="px-3 py-1 text-[11px] font-bold rounded-lg bg-white/5 text-white/40 hover:bg-white/10 transition-colors">キャンセル</button>
+								</div>
+							</div>
+						{:else}
+							<button onclick={() => showResetConfirm = true} class="text-[11px] text-white/20 hover:text-white/40 transition-colors">セッションをリセット</button>
+						{/if}
 					</div>
 				</div>
 			</div>
