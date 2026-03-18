@@ -101,16 +101,16 @@
 	<div class="flex-1 relative flex items-center justify-center px-1 py-0 sm:px-2 sm:py-1 overflow-hidden">
 		<div class="relative w-full max-w-[820px] aspect-[2/1]">
 
-			<!-- ====== Table rail (outer oval, OD-11: reduced inset) ====== -->
+			<!-- ====== Table rail (OD-14: glow effect on edge) ====== -->
 			<div class="absolute inset-[3%] sm:inset-[4%] rounded-[50%]
 				bg-gradient-to-b from-[#2c2c3a] to-[#0f0f18]
-				shadow-[0_0_60px_rgba(0,0,0,0.8),0_0_120px_rgba(15,15,24,0.5)]">
+				shadow-[0_0_60px_rgba(0,0,0,0.8),0_0_120px_rgba(15,15,24,0.5),inset_0_0_30px_rgba(26,107,60,0.15)]">
 
-				<!-- ====== Table felt (inner oval) ====== -->
+				<!-- ====== Table felt (OD-14: radial gradient for depth) ====== -->
 				<div class="absolute inset-[7px] sm:inset-[8px] rounded-[50%]
-					bg-gradient-to-b from-[#1a6b3c] via-[#145a30] to-[#0f4a26]
 					border-[4px] border-[#1a6b3c]/50
-					shadow-[inset_0_4px_30px_rgba(0,0,0,0.5)]">
+					shadow-[inset_0_4px_30px_rgba(0,0,0,0.5)]"
+					style="background: radial-gradient(ellipse at 50% 40%, #1f7a44 0%, #145a30 40%, #0c3d1e 75%, #082a14 100%);">
 
 					<!-- Dot pattern texture -->
 					<div class="absolute inset-0 rounded-[50%] opacity-[0.04]"
@@ -119,6 +119,10 @@
 					<!-- Felt shine effect -->
 					<div class="absolute inset-0 rounded-[50%] animate-felt-shine"
 						style={feltShineStyle}></div>
+
+					<!-- OD-14: Subtle edge vignette for depth -->
+					<div class="absolute inset-0 rounded-[50%]"
+						style="background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(0,0,0,0.35) 100%);"></div>
 
 					<!-- Inner border line -->
 					<div class="absolute inset-[6px] rounded-[50%] border" style={innerBorderStyle}></div>
