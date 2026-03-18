@@ -187,6 +187,9 @@ export interface ActionThemeToken {
 	readonly border: string;
 	readonly text: string;
 	readonly mutedText?: string;
+	readonly hoverBackground?: string;
+	readonly hoverBorder?: string;
+	readonly shadow?: string;
 }
 
 export interface SuitThemeToken {
@@ -244,6 +247,21 @@ export interface ThemeConfig {
 			readonly check: string;
 			readonly allin: string;
 			readonly info: string;
+		};
+	};
+	readonly actionPanel: {
+		readonly neutralButton: ActionThemeToken;
+		readonly raiseInput: {
+			readonly background: string;
+			readonly border: string;
+			readonly text: string;
+			readonly unitText: string;
+			readonly focusBorder: string;
+			readonly focusShadow: string;
+		};
+		readonly confirmationSurface: {
+			readonly background: string;
+			readonly border: string;
 		};
 	};
 	readonly cards: {
