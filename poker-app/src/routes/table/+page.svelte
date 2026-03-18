@@ -23,6 +23,7 @@
 		allInEquities,
 		allInShowdown,
 		startNewHand,
+		skipShowdown,
 		destroyGame,
 	} from '$lib/stores/gameStore';
 	import { HAND_NAMES } from '$lib/engine/evaluator';
@@ -232,9 +233,11 @@
 				{/if}
 			{/each}
 
-			<!-- ====== Showdown result overlay ====== -->
+			<!-- ====== Showdown result overlay (tap to skip — PD-01) ====== -->
 			{#if $phase === 'showdown' && $lastResults.length > 0}
-				<div class="absolute inset-0 z-30 flex items-center justify-center pointer-events-none">
+				<!-- svelte-ignore a11y_click_events_have_key_events -->
+				<!-- svelte-ignore a11y_no_static_element_interactions -->
+				<div class="absolute inset-0 z-30 flex items-center justify-center cursor-pointer" onclick={skipShowdown}>
 					<div class="px-6 py-4 rounded-2xl bg-black/70 backdrop-blur-md border shadow-2xl animate-result-in min-w-[220px]" style={showdownOverlayStyle}>
 						{#each $lastResults as result}
 							<div class="text-center">
@@ -251,6 +254,7 @@
 								</p>
 							</div>
 						{/each}
+						<p class="text-[9px] text-white/20 mt-2 text-center">タップで次のハンドへ</p>
 					</div>
 				</div>
 			{/if}

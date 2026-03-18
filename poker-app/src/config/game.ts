@@ -26,7 +26,7 @@ export const gameConfig = {
 	timings: {
 		aiDelayMinMs: 350,
 		aiDelayMaxMs: 900,
-		showdownDisplayMs: 3000,
+		showdownDisplayMs: 3500,
 		betweenHandsDelayMs: 300,
 		actionPopupMs: 2800,
 		turnTimerMs: 20000,

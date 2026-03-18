@@ -162,10 +162,10 @@
 
 			<!-- Number input + ± buttons + pot % -->
 			<div class="flex items-center gap-2">
-				<!-- Minus button -->
+				<!-- Minus button (44px touch target per Apple HIG) -->
 				<button
 					onclick={() => adjustRaise(-gameConfig.raise.stepBb)}
-					class="action-button w-10 h-10 rounded-lg active:scale-95 flex items-center justify-center font-[Oswald] font-bold text-lg"
+					class="action-button w-11 h-11 rounded-lg active:scale-95 flex items-center justify-center font-[Oswald] font-bold text-lg"
 					style={tokenVars(themeConfig.actionPanel.neutralButton)}
 				>
 					−
@@ -180,7 +180,7 @@
 						bind:value={raiseAmount}
 						onblur={validateRaise}
 						onkeydown={handleRaiseKeydown}
-						class="w-full h-10 px-3 pr-10 rounded-lg border
+						class="w-full h-11 px-3 pr-10 rounded-lg border
 							text-center font-[Oswald] font-extrabold text-lg tabular-nums
 							outline-none transition-all action-input"
 						style={raiseInputStyle}
@@ -188,10 +188,10 @@
 					<span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-[Oswald]" style="color: {themeConfig.actionPanel.raiseInput.unitText}">{gameConfig.rules.blinds.unitLabel}</span>
 				</div>
 
-				<!-- Plus button -->
+				<!-- Plus button (44px touch target per Apple HIG) -->
 				<button
 					onclick={() => adjustRaise(gameConfig.raise.stepBb)}
-					class="action-button w-10 h-10 rounded-lg active:scale-95 flex items-center justify-center font-[Oswald] font-bold text-lg"
+					class="action-button w-11 h-11 rounded-lg active:scale-95 flex items-center justify-center font-[Oswald] font-bold text-lg"
 					style={tokenVars(themeConfig.actionPanel.neutralButton)}
 				>
 					+

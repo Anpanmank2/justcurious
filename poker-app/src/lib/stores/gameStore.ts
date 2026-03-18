@@ -142,6 +142,14 @@ function scheduleAiIfNeeded() {
 	}, delay);
 }
 
+/** Skip showdown timer and deal next hand immediately (PD-01: tap skip) */
+export function skipShowdown() {
+	const s = get(gameState);
+	if (s.phase !== 'showdown') return;
+	clearAllTimers();
+	startNewHand();
+}
+
 /** Cleanup */
 export function destroyGame() {
 	clearAllTimers();
