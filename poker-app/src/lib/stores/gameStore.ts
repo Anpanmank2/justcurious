@@ -34,6 +34,7 @@ export const activeIndex = derived(gameState, ($s) => $s.activeIndex);
 export const dealerIndex = derived(gameState, ($s) => $s.btnSeatIndex);
 export const allInEquities = derived(gameState, ($s) => $s.allInEquities);
 export const allInShowdown = derived(gameState, ($s) => $s.allInShowdown);
+export const currentBet = derived(gameState, ($s) => $s.currentBet);
 
 // UI state
 export const showdown = derived(gameState, ($s) => $s.phase === 'showdown');

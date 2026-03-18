@@ -55,14 +55,14 @@ export const RECENT_WINNER_SAMPLES = [
 ] as const satisfies readonly RecentWinnerSample[];
 
 export const RANKING_TIMEFRAME_TABS = [
-	{ id: 'all', label: '全期間' },
-	{ id: 'weekly', label: '週間' },
-	{ id: 'daily', label: '本日' },
+	{ id: 'all', label: '全体' },
+	{ id: 'recent100', label: '直近100H' },
+	{ id: 'session', label: 'セッション' },
 ] as const satisfies readonly RankingTabOption[];
 
 export const MIN_HAND_FILTER_OPTIONS = [
+	{ value: 0, label: '全員' },
+	{ value: 50, label: '50+' },
 	{ value: 100, label: '100+' },
-	{ value: 1000, label: '1,000+' },
-	{ value: 5000, label: '5,000+' },
-	{ value: 10000, label: '10,000+' },
+	{ value: 200, label: '200+' },
 ] as const satisfies readonly MinHandsOption[];

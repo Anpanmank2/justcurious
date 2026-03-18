@@ -22,6 +22,10 @@ export const gameConfig = {
 		minOpenBb: 2,
 		presetPotRatios: [0.33, 0.5, 0.75, 1],
 		includeAllInPreset: true,
+		// OD-08: 3-pattern betting presets
+		preflopOpenSizes: [2, 2.3, 2.5, 3, 4, 5],         // bb amounts for preflop open
+		postflopBetPcts: [33, 50, 75, 100, 125, 200],      // pot % for postflop bet
+		raiseMultipliers: [2, 2.5, 3, 4],                   // multiplier of facing bet for raise
 	},
 	timings: {
 		aiDelayMinMs: 350,
@@ -82,6 +86,9 @@ export const gameConfig = {
 		},
 		strongRaiseThreshold: 0.7,
 		weakFoldThreshold: 0.35,
+	},
+	ranking: {
+		minimumHands: 50,
 	},
 	labels: {
 		tableSize: '6-Max',

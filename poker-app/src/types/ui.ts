@@ -6,7 +6,7 @@ import type {
 	StackDisplayThresholds,
 } from './player';
 
-export type RankingTimeframe = 'all' | 'weekly' | 'daily';
+export type RankingTimeframe = 'all' | 'recent100' | 'session';
 
 export interface NavigationItem {
 	readonly href: string;

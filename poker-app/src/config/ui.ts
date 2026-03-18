@@ -126,7 +126,7 @@ export const uiConfig = {
 	},
 	ranking: {
 		defaultTab: 'all',
-		defaultMinHands: 1000,
+		defaultMinHands: 0,
 		tabs: RANKING_TIMEFRAME_TABS,
 		minHandsOptions: MIN_HAND_FILTER_OPTIONS,
 	},

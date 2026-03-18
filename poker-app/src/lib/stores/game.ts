@@ -1,9 +1,26 @@
 import { writable, derived } from 'svelte/store';
 import type { GameState } from '$lib/engine/game';
+import { cardId } from '$lib/engine/deck';
+import type { AiCumulativeStats } from '../../types/ranking';
+import {
+	recordAiHandResults,
+	computeRanking,
+	aiCumulativeStats,
+	rankingEntries,
+	clearAiStats,
+} from './rankingStore';
 
 // ========================================
 // Session tracking — accumulates results from played hands
 // ========================================
+
+export interface HandAction {
+	playerName: string;
+	isHero: boolean;
+	action: string;       // fold, check, call, raise, allin
+	amount?: number;
+	phase: string;        // preflop, flop, turn, river
+}
 
 export interface HandRecord {
 	handNumber: number;
@@ -14,6 +31,10 @@ export interface HandRecord {
 	preflopRaise: boolean; // true if hero raised preflop (PFR)
 	threeBet: boolean;     // true if hero 3-bet preflop
 	position: string;
+	holeCards: string[];   // hero's cards as string IDs e.g. ['As', 'Kh']
+	result: 'win' | 'loss' | 'fold'; // outcome type
+	board: string[];      // community cards as string IDs
+	actions: HandAction[]; // action log for detail view
 }
 
 interface SessionData {
@@ -51,9 +72,11 @@ export const sessionData = writable<SessionData>(loadSession());
 // Auto-save on every update
 sessionData.subscribe(saveSession);
 
-/** Clear saved session data */
+/** Clear saved session data and ranking */
 export function clearSession(): void {
 	sessionData.set({ records: [], cumulativeProfit: 0 });
+	clearAiStats();
+	rankingEntries.set([]);
 }
 
 /** Called from gameStore after each hand resolves (showdown) */
@@ -77,6 +100,25 @@ export function recordHandResult(resultState: GameState): void {
 		(e) => e.type === 'action' && (e.action === 'raise' || e.action === 'allin')
 	);
 
+	// Extract action log for detail view
+	const actions: HandAction[] = [];
+	let currentPhase = 'preflop';
+	for (const evt of resultState.events) {
+		if (evt.type === 'phase_change' && evt.phase) {
+			currentPhase = evt.phase;
+		}
+		if (evt.type === 'action' && evt.playerId && evt.action) {
+			const seat = resultState.seats.find(s => s?.id === evt.playerId);
+			actions.push({
+				playerName: seat?.name ?? evt.playerId,
+				isHero: evt.playerId === 'hero',
+				action: evt.action,
+				amount: evt.amount,
+				phase: currentPhase,
+			});
+		}
+	}
+
 	const record: HandRecord = {
 		handNumber: resultState.handNumber,
 		heroBet,
@@ -86,6 +128,10 @@ export function recordHandResult(resultState: GameState): void {
 		preflopRaise,
 		threeBet: false,
 		position: hero.position,
+		holeCards: hero.holeCards.map(cardId),
+		result: profit >= 0 ? 'win' : 'loss',
+		board: resultState.board.map(cardId),
+		actions,
 	};
 
 	sessionData.update((s) => ({
@@ -110,6 +156,25 @@ export function recordHeroFold(state: GameState): void {
 		(e) => e.type === 'action' && (e.action === 'raise' || e.action === 'allin')
 	);
 
+	// Extract action log for detail view
+	const actions: HandAction[] = [];
+	let currentPhase = 'preflop';
+	for (const evt of state.events) {
+		if (evt.type === 'phase_change' && evt.phase) {
+			currentPhase = evt.phase;
+		}
+		if (evt.type === 'action' && evt.playerId && evt.action) {
+			const seat = state.seats.find(s => s?.id === evt.playerId);
+			actions.push({
+				playerName: seat?.name ?? evt.playerId,
+				isHero: evt.playerId === 'hero',
+				action: evt.action,
+				amount: evt.amount,
+				phase: currentPhase,
+			});
+		}
+	}
+
 	const record: HandRecord = {
 		handNumber: state.handNumber,
 		heroBet,
@@ -119,6 +184,10 @@ export function recordHeroFold(state: GameState): void {
 		preflopRaise,
 		threeBet: false,
 		position: hero.position,
+		holeCards: hero.holeCards.map(cardId),
+		result: 'fold',
+		board: state.board.map(cardId),
+		actions,
 	};
 
 	sessionData.update((s) => ({
@@ -224,52 +293,34 @@ export const userStats = derived(sessionData, ($session) => {
 });
 
 // ========================================
-// Ranking data — needs gameState from gameStore
-// Exported as writable, updated by gameStore
+// Ranking integration — delegates to rankingStore
 // ========================================
-
-export interface RankingEntry {
-	rank: number;
-	name: string;
-	winRate: number;
-	hands: number;
-	profit: number;
-}
-
-export const rankingData = writable<RankingEntry[]>([]);
 
 /** Called by gameStore to refresh ranking from current game state */
 export function updateRanking(gameState: GameState): void {
+	// Record AI cumulative stats
+	recordAiHandResults(gameState);
+
+	// Get current snapshots for ranking computation
 	const session = getSessionSnapshot();
-	const entries: RankingEntry[] = [];
 	const heroHands = session.records.length;
 	const heroProfit = session.cumulativeProfit;
-	const heroWinRate = heroHands > 0 ? Math.round((heroProfit / heroHands) * 100 * 10) / 10 : 0;
 
-	entries.push({
-		rank: 0,
-		name: 'You',
-		winRate: heroWinRate,
-		hands: heroHands,
-		profit: Math.round(heroProfit * 10) / 10,
-	});
+	const vpipCount = session.records.filter((r) => r.voluntaryPut).length;
+	const pfrCount = session.records.filter((r) => r.preflopRaise).length;
 
-	for (const seat of gameState.seats) {
-		if (seat && !seat.isHero) {
-			entries.push({
-				rank: 0,
-				name: seat.name,
-				winRate: Math.round(seat.winRate * 10) / 10,
-				hands: seat.handsPlayed + gameState.handNumber,
-				profit: Math.round(seat.winRate * (seat.handsPlayed + gameState.handNumber) / 100 * 10) / 10,
-			});
-		}
-	}
+	let aiStats = new Map<string, AiCumulativeStats>();
+	aiCumulativeStats.subscribe((s) => (aiStats = s))();
 
-	entries.sort((a, b) => b.winRate - a.winRate);
-	entries.forEach((e, i) => (e.rank = i + 1));
-
-	rankingData.set(entries);
+	computeRanking(
+		{
+			totalHands: heroHands,
+			totalProfitBB: heroProfit,
+			vpip: heroHands > 0 ? Math.round((vpipCount / heroHands) * 100 * 10) / 10 : 0,
+			pfr: heroHands > 0 ? Math.round((pfrCount / heroHands) * 100 * 10) / 10 : 0,
+		},
+		aiStats,
+	);
 }
 
 // Helper to synchronously get session snapshot

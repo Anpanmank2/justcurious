@@ -7,68 +7,35 @@
 	import PlayerSeat from '$lib/components/PlayerSeat.svelte';
 	import PlayingCard from '$lib/components/PlayingCard.svelte';
 	import ActionButtons from '$lib/components/ActionButtons.svelte';
+	import HandHistory from '$lib/components/HandHistory.svelte';
 	import {
 		gameState,
 		phase,
 		pot,
 		board,
 		seats,
-		heroEquity,
 		handNumber,
 		activeIndex,
 		dealerIndex,
 		isHeroTurn,
 		lastResults,
-		events,
 		allInEquities,
 		allInShowdown,
 		startNewHand,
 		skipShowdown,
 		destroyGame,
 	} from '$lib/stores/gameStore';
+	import { rankingEntries } from '$lib/stores/rankingStore';
 	import { HAND_NAMES } from '$lib/engine/evaluator';
 
-	let showEqTooltip = $state(false);
+	const heroRank = $derived.by(() => {
+		const hero = $rankingEntries.find((e) => e.isHero);
+		return hero?.rankPosition ?? null;
+	});
+
 	let showBbTooltip = $state(false);
+	let showHandHistory = $state(false);
 
-	// Action log (last 20 entries)
-	interface ActionLogEntry {
-		message: string;
-		type: 'fold' | 'call' | 'raise' | 'check' | 'allin' | 'info';
-		timestamp: number;
-	}
-	let actionLog = $state<ActionLogEntry[]>([]);
-	let prevEventCount = $state(0);
-
-	// Watch events and build action log
-	$effect(() => {
-		const evts = $events;
-		if (evts.length > prevEventCount) {
-			const newEvents = evts.slice(prevEventCount);
-			for (const evt of newEvents) {
-				if (!evt.message) continue;
-				let type: ActionLogEntry['type'] = 'info';
-				const msg = evt.message.toLowerCase();
-				if (msg.includes('fold')) type = 'fold';
-				else if (msg.includes('call')) type = 'call';
-				else if (msg.includes('raise') || msg.includes('bet')) type = 'raise';
-				else if (msg.includes('check')) type = 'check';
-				else if (msg.includes('all')) type = 'allin';
-				actionLog = [...actionLog.slice(-(uiConfig.actionLog.maxEntries - 1)), { message: evt.message, type, timestamp: Date.now() }];
-			}
-			prevEventCount = evts.length;
-		}
-	});
-
-	// Reset log on new hand
-	$effect(() => {
-		if ($phase === 'preflop' && $events.length <= 3) {
-			prevEventCount = 0;
-			actionLog = [];
-		}
-	});
-
-	const logColors = themeConfig.actions.logText;
 	const phaseLabels = uiConfig.labels.phases;
 	const phaseColors = themeConfig.phases;
 	const seatPositions = uiConfig.seatPositions.map((position) => position.className);
@@ -82,11 +49,6 @@
 	const potChipBaseStyle = `background: linear-gradient(to bottom, ${themeConfig.accents.gold[0]}, ${themeConfig.accents.gold[1]}); border-color: ${themeConfig.playerSeat.betChip.border}99;`;
 	const potChipTopStyle = `background: linear-gradient(to bottom, #f5d442, ${themeConfig.accents.gold[0]}); border-color: ${themeConfig.playerSeat.betChip.border}99;`;
 	const showdownOverlayStyle = `border-color: ${themeConfig.accents.gold[0]}33; box-shadow: 0 0 0 transparent, 0 0 24px ${themeConfig.accents.gold[0]}1A;`;
-	const timestampFormatter = new Intl.DateTimeFormat(undefined, {
-		hour: '2-digit',
-		minute: '2-digit',
-		second: '2-digit',
-	});
 
 	onMount(() => {
 		startNewHand();
@@ -103,28 +65,21 @@
 	<!-- ====== Top info bar ====== -->
 	<div class="border-b border-white/5 px-4 py-2 flex items-center justify-between shrink-0" style={topBarStyle}>
 		<div class="flex items-center gap-3">
+			<button
+				onclick={() => showHandHistory = !showHandHistory}
+				class="px-2 py-0.5 rounded-md text-[10px] font-[Oswald] font-bold text-white/30 hover:text-white/60 hover:bg-white/5 transition-all tracking-wide"
+			>
+				HISTORY
+			</button>
+			{#if heroRank}
+				<a href="/ranking" class="px-1.5 py-0.5 rounded-md text-[10px] font-mono text-white/25 hover:text-white/50 hover:bg-white/5 transition-all">
+					Rank {heroRank}
+				</a>
+			{/if}
 			<span class="text-[10px] font-mono text-white/25">#{$handNumber}</span>
 			<span class="px-2 py-0.5 rounded-md text-[10px] font-[Oswald] font-bold tracking-widest {phaseColors[$phase] || 'bg-white/10 text-white/40'}">
 				{phaseLabels[$phase] || $phase}
 			</span>
-			<!-- Equity badge with tooltip -->
-			{#if $heroEquity !== null && $phase !== 'showdown' && $phase !== 'waiting'}
-				<div onclick={() => showEqTooltip = !showEqTooltip} class="relative flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/5 cursor-pointer">
-					<div class="w-1.5 h-1.5 rounded-full
-						{$heroEquity > 0.6 ? 'bg-emerald-400' : $heroEquity > 0.4 ? 'bg-yellow-400' : 'bg-red-400'}"></div>
-					<span class="text-[10px] font-mono font-bold
-						{$heroEquity > 0.6 ? 'text-emerald-400' : $heroEquity > 0.4 ? 'text-yellow-400' : 'text-red-400'}">
-						{($heroEquity * 100).toFixed(1)}%
-					</span>
-					<span class="text-[8px] text-white/20">{uiConfig.labels.common.equityBadge}</span>
-					{#if showEqTooltip}
-						<div class="absolute top-full left-0 mt-1 w-48 p-2 rounded-lg bg-black/90 border border-white/10 text-[10px] text-white/60 leading-relaxed z-50 shadow-xl">
-							<strong class="text-white/80">{uiConfig.tooltips.equity.title}</strong><br/>
-							{uiConfig.tooltips.equity.body}
-						</div>
-					{/if}
-				</div>
-			{/if}
 		</div>
 		<div class="flex items-center gap-3">
 			<div onclick={() => showBbTooltip = !showBbTooltip} class="relative cursor-pointer">
@@ -166,8 +121,8 @@
 					<!-- Inner border line -->
 					<div class="absolute inset-[6px] rounded-[50%] border" style={innerBorderStyle}></div>
 
-					<!-- ====== Pot display (top-center with mini chip stack) ====== -->
-					<div class="absolute top-[26%] left-1/2 -translate-x-1/2 text-center z-10">
+					<!-- ====== Pot display (above community cards) ====== -->
+					<div class="absolute top-[18%] left-1/2 -translate-x-1/2 text-center z-10">
 						{#if $pot > 0}
 							<div class="flex items-center gap-2 px-4 py-1.5 rounded-xl
 								bg-black/[0.65] backdrop-blur-sm border border-white/10
@@ -261,22 +216,6 @@
 		</div>
 	</div>
 
-	<!-- ====== Action log (scrollable, last 20 entries) ====== -->
-	{#if actionLog.length > 0}
-		<div class="shrink-0 bg-black/30 border-t border-white/[0.03] px-4 py-1.5 max-h-[60px] overflow-y-auto">
-			{#each actionLog.slice(-uiConfig.actionLog.visibleEntries) as entry, i}
-				<p class="text-[10px] font-mono text-center truncate animate-log-slide
-					{logColors[entry.type] || 'text-white/30'}
-					{i === Math.min(actionLog.length, uiConfig.actionLog.visibleEntries) - 1 ? 'opacity-100' : 'opacity-50'}">
-					{#if uiConfig.actionLog.showTimestamps}
-						<span class="text-white/20 mr-1">{timestampFormatter.format(entry.timestamp)}</span>
-					{/if}
-					{entry.message}
-				</p>
-			{/each}
-		</div>
-	{/if}
-
 	<!-- ====== Action panel (bottom) ====== -->
 	<div class="shrink-0 backdrop-blur-md border-t border-white/5
 		py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]" style={bottomBarStyle}>
@@ -297,12 +236,14 @@
 		{:else if $isHeroTurn}
 			<ActionButtons />
 		{:else}
-			<div class="max-w-lg mx-auto">
-				<ActionButtons />
+			<div class="text-center py-2">
+				<p class="text-[11px] font-[Oswald] text-white/30 tracking-wide">相手のアクション待ち...</p>
 			</div>
 		{/if}
 	</div>
 </main>
+
+<HandHistory bind:open={showHandHistory} />
 
 <style>
 	@keyframes resultIn {
@@ -329,11 +270,4 @@
 		animation: feltShine 4s ease-in-out infinite;
 	}
 
-	@keyframes logSlide {
-		0% { opacity: 0; transform: translateY(6px); }
-		100% { opacity: 1; transform: translateY(0); }
-	}
-	:global(.animate-log-slide) {
-		animation: logSlide 0.3s ease-out forwards;
-	}
 </style>

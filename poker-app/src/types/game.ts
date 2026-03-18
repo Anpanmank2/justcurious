@@ -117,6 +117,9 @@ export interface RaiseConfig {
 	readonly minOpenBb: number;
 	readonly presetPotRatios: readonly number[];
 	readonly includeAllInPreset: boolean;
+	readonly preflopOpenSizes: readonly number[];
+	readonly postflopBetPcts: readonly number[];
+	readonly raiseMultipliers: readonly number[];
 }
 
 export interface TimingConfig {
@@ -151,12 +154,17 @@ export interface AiConfig {
 	readonly weakFoldThreshold: number;
 }
 
+export interface RankingConfig {
+	readonly minimumHands: number;
+}
+
 export interface GameConfig {
 	readonly rules: GameRuleConfig;
 	readonly raise: RaiseConfig;
 	readonly timings: TimingConfig;
 	readonly equity: EquitySimulationConfig;
 	readonly ai: AiConfig;
+	readonly ranking: RankingConfig;
 	readonly labels: {
 		readonly tableSize: string;
 		readonly formatSummary: string;
