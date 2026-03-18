@@ -81,6 +81,11 @@
 	const potChipBaseStyle = `background: linear-gradient(to bottom, ${themeConfig.accents.gold[0]}, ${themeConfig.accents.gold[1]}); border-color: ${themeConfig.playerSeat.betChip.border}99;`;
 	const potChipTopStyle = `background: linear-gradient(to bottom, #f5d442, ${themeConfig.accents.gold[0]}); border-color: ${themeConfig.playerSeat.betChip.border}99;`;
 	const showdownOverlayStyle = `border-color: ${themeConfig.accents.gold[0]}33; box-shadow: 0 0 0 transparent, 0 0 24px ${themeConfig.accents.gold[0]}1A;`;
+	const timestampFormatter = new Intl.DateTimeFormat(undefined, {
+		hour: '2-digit',
+		minute: '2-digit',
+		second: '2-digit',
+	});
 
 	onMount(() => {
 		startNewHand();
@@ -259,6 +264,9 @@
 				<p class="text-[10px] font-mono text-center truncate animate-log-slide
 					{logColors[entry.type] || 'text-white/30'}
 					{i === Math.min(actionLog.length, uiConfig.actionLog.visibleEntries) - 1 ? 'opacity-100' : 'opacity-50'}">
+					{#if uiConfig.actionLog.showTimestamps}
+						<span class="text-white/20 mr-1">{timestampFormatter.format(entry.timestamp)}</span>
+					{/if}
 					{entry.message}
 				</p>
 			{/each}
