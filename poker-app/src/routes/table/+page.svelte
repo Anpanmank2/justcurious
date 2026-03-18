@@ -123,8 +123,8 @@
 					<!-- Inner border line -->
 					<div class="absolute inset-[6px] rounded-[50%] border" style={innerBorderStyle}></div>
 
-					<!-- ====== Pot display (above community cards) ====== -->
-					<div class="absolute top-[18%] left-1/2 -translate-x-1/2 text-center z-10">
+					<!-- ====== Pot display (OD-01: above board cards, no overlap) ====== -->
+					<div class="absolute top-[14%] left-1/2 -translate-x-1/2 text-center z-10">
 						{#if $pot > 0}
 							<div class="flex items-center gap-2 px-4 py-1.5 rounded-xl
 								bg-black/[0.65] backdrop-blur-sm border border-white/10
@@ -146,8 +146,8 @@
 						{/if}
 					</div>
 
-					<!-- ====== Community cards ====== -->
-					<div class="absolute top-[48%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex gap-1 sm:gap-1.5 z-10">
+					<!-- ====== Community cards (OD-01: positioned below pot) ====== -->
+					<div class="absolute top-[50%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex gap-1 sm:gap-1.5 z-10">
 						{#each $board as card, i}
 							<PlayingCard {card} dealt={true} delay={i * 100} />
 						{/each}
