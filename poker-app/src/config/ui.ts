@@ -111,6 +111,8 @@ export const uiConfig = {
 		namePlatePaddingRightPx: 12,
 		avatarOverlapPx: 8,
 		maxNameWidthPx: 70,
+		stackFontSizePx: 14,
+		stackUnitFontSizePx: 10,
 	},
 	stackDisplay: {
 		warningBb: 50,
@@ -120,6 +122,7 @@ export const uiConfig = {
 	actionLog: {
 		maxEntries: APP_CONSTANTS.maxActionLogEntries,
 		visibleEntries: APP_CONSTANTS.visibleActionLogEntries,
+		showTimestamps: true,
 	},
 	ranking: {
 		defaultTab: 'all',

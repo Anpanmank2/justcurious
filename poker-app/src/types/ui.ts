@@ -160,6 +160,8 @@ export interface UiConfig {
 		readonly namePlatePaddingRightPx: number;
 		readonly avatarOverlapPx: number;
 		readonly maxNameWidthPx: number;
+		readonly stackFontSizePx: number;
+		readonly stackUnitFontSizePx: number;
 	};
 	readonly stackDisplay: StackDisplayThresholds & {
 		readonly decimalPlaces: number;
@@ -167,6 +169,7 @@ export interface UiConfig {
 	readonly actionLog: {
 		readonly maxEntries: number;
 		readonly visibleEntries: number;
+		readonly showTimestamps: boolean;
 	};
 	readonly ranking: RankingUiConfig;
 	readonly lobby: {

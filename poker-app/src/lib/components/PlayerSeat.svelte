@@ -210,9 +210,15 @@
 			{#if player.allIn}
 				<p class="text-[11px] font-[Oswald] font-extrabold tracking-wider" style="color: {themeConfig.accents.danger[0]}">{uiConfig.labels.common.allIn}</p>
 			{:else}
-				<p class="text-[12px] font-[Oswald] font-extrabold tabular-nums {stackColor}">
+				<p
+					class="font-[Oswald] font-extrabold tabular-nums {stackColor}"
+					style="font-size: {uiConfig.playerSeatLayout.stackFontSizePx}px"
+				>
 					{player.stack.toFixed(stackDecimals)}
-					<span class="text-[9px] text-white/30 font-normal">bb</span>
+					<span
+						class="text-white/30 font-normal"
+						style="font-size: {uiConfig.playerSeatLayout.stackUnitFontSizePx}px"
+					>{gameConfig.rules.blinds.unitLabel}</span>
 				</p>
 			{/if}
 
