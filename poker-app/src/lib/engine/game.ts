@@ -436,6 +436,7 @@ export function processAction(state: GameState, playerId: string, action: Player
 	const playerIdx = s.seats.findIndex((seat) => seat?.id === playerId);
 	if (playerIdx < 0) return s;
 	const player = s.seats[playerIdx]!;
+	const bbUnit = gameConfig.rules.blinds.unitLabel;
 
 	switch (action) {
 		case 'fold':
@@ -457,7 +458,7 @@ export function processAction(state: GameState, playerId: string, action: Player
 			s.pot += callAmt;
 			player.lastAction = 'call';
 			if (player.stack === 0) player.allIn = true;
-			s.events.push({ type: 'action', playerId, action: 'call', amount: callAmt, message: `${player.name} calls ${callAmt.toFixed(1)}` });
+			s.events.push({ type: 'action', playerId, action: 'call', amount: callAmt, message: `${player.name} calls ${callAmt.toFixed(1)} ${bbUnit}` });
 			break;
 		}
 
@@ -480,7 +481,7 @@ export function processAction(state: GameState, playerId: string, action: Player
 			s.lastAggressor = playerIdx;
 			s.numActedThisStreet = 0; // reset — everyone needs to act again
 			if (player.stack === 0) player.allIn = true;
-			s.events.push({ type: 'action', playerId, action: 'raise', amount: newBet, message: `${player.name} raises to ${newBet.toFixed(1)}` });
+			s.events.push({ type: 'action', playerId, action: 'raise', amount: newBet, message: `${player.name} raises to ${newBet.toFixed(1)} ${bbUnit}` });
 			break;
 		}
 
@@ -507,7 +508,7 @@ export function processAction(state: GameState, playerId: string, action: Player
 			player.stack = 0;
 			player.allIn = true;
 			player.lastAction = 'allin';
-			s.events.push({ type: 'action', playerId, action: 'allin', amount: newTotal, message: `${player.name} ALL IN ${newTotal.toFixed(1)}` });
+			s.events.push({ type: 'action', playerId, action: 'allin', amount: newTotal, message: `${player.name} ALL IN ${newTotal.toFixed(1)} ${bbUnit}` });
 			break;
 		}
 	}
