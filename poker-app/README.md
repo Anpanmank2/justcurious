@@ -1,42 +1,54 @@
-# sv
+# poker-app
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+6-max No-Limit Hold'em キャッシュゲームを題材にした SvelteKit プロトタイプです。ダークテーマのテーブル UI、ランキング、統計表示、ペルソナ設定、QA ドキュメントをひとまとめにしています。
 
-## Creating a project
+## 主な内容
 
-If you're seeing this, you've probably already done this step. Congrats!
+- `/table`: テーブル画面、アクションボタン、ハンド進行、ショーダウン表示
+- `/ranking`: リーグ順位とプレイヤー比較ビュー
+- `/stats`: セッション統計や推移表示
+- `src/data/personas/`: AI ペルソナ定義
+- `qa_department/`: QA シナリオ、フィードバック、リリースメモ、レポート
+
+## セットアップ
 
 ```sh
-# create a new project
-npx sv create my-app
+npm install
 ```
 
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv@0.12.7 create --template minimal --types ts --no-install .
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## 開発コマンド
 
 ```sh
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
 npm run build
+npm run preview
+npm run check
+npm run test
 ```
 
-You can preview the production build with `npm run preview`.
+## 技術スタック
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+- SvelteKit
+- Svelte 5
+- TypeScript
+- Vitest
+
+## ディレクトリの見どころ
+
+```text
+poker-app/
+├── src/
+│   ├── routes/          # ランディング、テーブル、ランキング、統計
+│   ├── lib/components/  # UI コンポーネント
+│   ├── lib/engine/      # ゲーム進行・評価ロジック
+│   ├── lib/stores/      # セッション、ゲーム、リーグ状態
+│   └── data/personas/   # ペルソナ定義
+├── qa_department/       # QA 資産
+├── static/
+└── package.json
+```
+
+## 補足
+
+- 現在はフロントエンド試作と検証資産を同居させた構成です
+- 実装意図や開発判断の補足は `poker-app-dev-directive.md` や各種 handoff ドキュメントにあります
