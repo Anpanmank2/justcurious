@@ -1,0 +1,47 @@
+id: P069
+display_name: Kureha
+cluster_code: B5
+cluster_name: VideoLearner
+tier: Intermediate
+subtype: B
+summary: 動画学習型。一部の定石だけ妙に正しいが、例外処理や特殊textureで崩れる。
+study_maturity: M3
+temperament: aggressive
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.4
+  practical: 0.4
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.759
+postflop_avg_ev_loss_bb100: 0.779
+target_stats:
+  VPIP: 23.8
+  PFR: 18.0
+  three_bet_pct: 6.3
+  AF: 2.49
+  WTSD: 29.2
+  fold_to_flop_bet: 27.1
+  fold_to_turn_bet: 35.8
+  fold_to_river_bet: 48.1
+style_notes:
+- monotone/pairedで崩れる
+- 例外処理に弱い
+- 動画で学んだ定石が強い
+primary_leaks:
+- overbet node弱い
+- 暗記外のlineで停止
+preflop_profile:
+  rfi_multiplier_vs_baseline: 1.04
+  cold_call_permissiveness: high
+  three_bet_aggression_bias: -0.12
+  bb_defend_bias: 0.19
+postflop_profile:
+  cbet_bias_dry: 0.15
+  cbet_bias_wet: 0.03
+  xr_bias: 0.04
+  turn_barrel_bias: -0.12
+  river_bluff_bias: 0.04
+  size_preference: small_heavy
+persona_prompt_excerpt: 'Kureha is a Intermediate VideoLearner persona. Prioritize
+  monotone/pairedで崩れる, 例外処理に弱い. Preserve leaks: overbet node弱い, 暗記外のlineで停止.'

@@ -1,0 +1,47 @@
+id: P061
+display_name: Yukina
+cluster_code: B4
+cluster_name: CautiousImprover
+tier: Intermediate
+subtype: B
+summary: 慎重改善型。大事故は少ないが、3bet不足・BB defend不足で勝ち切れない。
+study_maturity: M3
+temperament: balanced
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.3
+  practical: 0.5
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.741
+postflop_avg_ev_loss_bb100: 0.823
+target_stats:
+  VPIP: 18.3
+  PFR: 17.1
+  three_bet_pct: 5.2
+  AF: 1.97
+  WTSD: 26.8
+  fold_to_flop_bet: 37.5
+  fold_to_turn_bet: 40.5
+  fold_to_river_bet: 54.9
+style_notes:
+- 大事故は少ない
+- 3bet不足
+- 慎重
+primary_leaks:
+- 3bet不足
+- overfold
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.88
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: -0.15
+  bb_defend_bias: -0.28
+postflop_profile:
+  cbet_bias_dry: 0.09
+  cbet_bias_wet: -0.03
+  xr_bias: -0.05
+  turn_barrel_bias: 0.03
+  river_bluff_bias: -0.19
+  size_preference: medium_heavy
+persona_prompt_excerpt: 'Yukina is a Intermediate CautiousImprover persona. Prioritize
+  大事故は少ない, 3bet不足. Preserve leaks: 3bet不足, overfold.'

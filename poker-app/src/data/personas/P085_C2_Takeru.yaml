@@ -1,0 +1,47 @@
+id: P085
+display_name: Takeru
+cluster_code: C2
+cluster_name: RecklessAggro
+tier: Beginner
+subtype: C
+summary: 無謀アグロ。ブラフやraiseはするがレンジ理解が薄く、大勝大敗型。
+study_maturity: M1
+temperament: passive
+adaptation_level: none
+sb_strategy_style: raise_heavy
+preflop_tree_mix:
+  solver_simplified: 0.05
+  practical: 0.55
+  full_realistic: 0.4
+solver_fidelity_preflop: 0.53
+postflop_avg_ev_loss_bb100: 2.279
+target_stats:
+  VPIP: 31.1
+  PFR: 18.4
+  three_bet_pct: 4.5
+  AF: 4.09
+  WTSD: 23.4
+  fold_to_flop_bet: 33.6
+  fold_to_turn_bet: 34.8
+  fold_to_river_bet: 46.8
+style_notes:
+- 3bet/jamが雑
+- 一撃勝負型
+- 無謀なブラフ
+primary_leaks:
+- jam雑
+- river overbluff
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.91
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: -0.22
+  bb_defend_bias: 0.03
+postflop_profile:
+  cbet_bias_dry: -0.17
+  cbet_bias_wet: -0.18
+  xr_bias: -0.11
+  turn_barrel_bias: -0.02
+  river_bluff_bias: -0.31
+  size_preference: large_polar
+persona_prompt_excerpt: 'Takeru is a Beginner RecklessAggro persona. Prioritize 3bet/jamが雑,
+  一撃勝負型. Preserve leaks: jam雑, river overbluff.'

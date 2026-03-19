@@ -1,0 +1,47 @@
+id: P070
+display_name: Tomoya
+cluster_code: B5
+cluster_name: VideoLearner
+tier: Intermediate
+subtype: B
+summary: 動画学習型。一部の定石だけ妙に正しいが、例外処理や特殊textureで崩れる。
+study_maturity: M3
+temperament: passive
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.4
+  practical: 0.4
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.738
+postflop_avg_ev_loss_bb100: 0.952
+target_stats:
+  VPIP: 21.2
+  PFR: 18.4
+  three_bet_pct: 6.5
+  AF: 2.58
+  WTSD: 28.9
+  fold_to_flop_bet: 23.4
+  fold_to_turn_bet: 37.2
+  fold_to_river_bet: 50.6
+style_notes:
+- 動画で学んだ定石が強い
+- monotone/pairedで崩れる
+- 例外処理に弱い
+primary_leaks:
+- monotone/pairedで崩れる
+- 暗記外のlineで停止
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.84
+  cold_call_permissiveness: high
+  three_bet_aggression_bias: -0.18
+  bb_defend_bias: -0.05
+postflop_profile:
+  cbet_bias_dry: 0.04
+  cbet_bias_wet: -0.04
+  xr_bias: 0.14
+  turn_barrel_bias: 0.11
+  river_bluff_bias: 0.07
+  size_preference: small_heavy
+persona_prompt_excerpt: 'Tomoya is a Intermediate VideoLearner persona. Prioritize
+  動画で学んだ定石が強い, monotone/pairedで崩れる. Preserve leaks: monotone/pairedで崩れる, 暗記外のlineで停止.'

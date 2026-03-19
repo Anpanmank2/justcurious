@@ -1,0 +1,47 @@
+id: P032
+display_name: Raito
+cluster_code: B1
+cluster_name: RisingScholar
+tier: Intermediate
+subtype: B
+summary: 伸びる優等生。あと10万ハンドでAdvanced入り候補。プリフロップはかなり整っている。
+study_maturity: M4
+temperament: curious
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.35
+  practical: 0.45
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.83
+postflop_avg_ev_loss_bb100: 0.739
+target_stats:
+  VPIP: 22.7
+  PFR: 19.7
+  three_bet_pct: 7.3
+  AF: 2.94
+  WTSD: 27.0
+  fold_to_flop_bet: 23.9
+  fold_to_turn_bet: 40.6
+  fold_to_river_bet: 45.5
+style_notes:
+- プリフロップ整備済み
+- あと10万ハンドで上級候補
+- riverだけ甘い
+primary_leaks:
+- river thin value不足
+- monotone/pairedで精度低下
+preflop_profile:
+  rfi_multiplier_vs_baseline: 1.01
+  cold_call_permissiveness: high
+  three_bet_aggression_bias: 0.3
+  bb_defend_bias: -0.06
+postflop_profile:
+  cbet_bias_dry: -0.14
+  cbet_bias_wet: -0.01
+  xr_bias: -0.06
+  turn_barrel_bias: 0.03
+  river_bluff_bias: -0.02
+  size_preference: large_polar
+persona_prompt_excerpt: 'Raito is a Intermediate RisingScholar persona. Prioritize
+  プリフロップ整備済み, あと10万ハンドで上級候補. Preserve leaks: river thin value不足, monotone/pairedで精度低下.'

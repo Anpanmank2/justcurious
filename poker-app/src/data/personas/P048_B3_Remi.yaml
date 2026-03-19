@@ -1,0 +1,47 @@
+id: P048
+display_name: Remi
+cluster_code: B3
+cluster_name: AggroExperimenter
+tier: Intermediate
+subtype: B
+summary: アグレ実験家。性格が前のめりで、SB赤字が大きくなりやすい。
+study_maturity: M3
+temperament: curious
+adaptation_level: light
+sb_strategy_style: raise_heavy
+preflop_tree_mix:
+  solver_simplified: 0.2
+  practical: 0.45
+  full_realistic: 0.35
+solver_fidelity_preflop: 0.73
+postflop_avg_ev_loss_bb100: 0.619
+target_stats:
+  VPIP: 27.7
+  PFR: 22.4
+  three_bet_pct: 8.9
+  AF: 3.49
+  WTSD: 26.5
+  fold_to_flop_bet: 18.2
+  fold_to_turn_bet: 27.9
+  fold_to_river_bet: 45.2
+style_notes:
+- SB赤字が出やすい
+- XR多め
+- アグレ実験好き
+primary_leaks:
+- SB loss過大
+- wet board overbluff
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.91
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: -0.15
+  bb_defend_bias: 0.0
+postflop_profile:
+  cbet_bias_dry: 0.01
+  cbet_bias_wet: -0.07
+  xr_bias: -0.08
+  turn_barrel_bias: -0.08
+  river_bluff_bias: -0.15
+  size_preference: small_heavy
+persona_prompt_excerpt: 'Remi is a Intermediate AggroExperimenter persona. Prioritize
+  SB赤字が出やすい, XR多め. Preserve leaks: SB loss過大, wet board overbluff.'

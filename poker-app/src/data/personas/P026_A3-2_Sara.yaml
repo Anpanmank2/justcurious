@@ -1,0 +1,47 @@
+id: P026
+display_name: Sara
+cluster_code: A3-2
+cluster_name: PressureLAG
+tier: Advanced
+subtype: A-3
+summary: プレッシャー重視LAG。IPでのstabやdelayed c-betが多く、分散も高い。
+study_maturity: M4
+temperament: calm
+adaptation_level: light
+sb_strategy_style: raise_only
+preflop_tree_mix:
+  solver_simplified: 0.1
+  practical: 0.45
+  full_realistic: 0.45
+solver_fidelity_preflop: 0.639
+postflop_avg_ev_loss_bb100: 0.587
+target_stats:
+  VPIP: 27.2
+  PFR: 22.8
+  three_bet_pct: 8.3
+  AF: 4.07
+  WTSD: 25.0
+  fold_to_flop_bet: 25.6
+  fold_to_turn_bet: 33.3
+  fold_to_river_bet: 41.1
+style_notes:
+- 分散が高い
+- LAG傾向
+- delayed c-bet多め
+primary_leaks:
+- wet boardで過剰barrel
+- SB loss増えやすい
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.96
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: 0.02
+  bb_defend_bias: 0.06
+postflop_profile:
+  cbet_bias_dry: -0.07
+  cbet_bias_wet: 0.07
+  xr_bias: 0.07
+  turn_barrel_bias: -0.07
+  river_bluff_bias: -0.05
+  size_preference: large_polar
+persona_prompt_excerpt: 'Sara is a Advanced PressureLAG persona. Prioritize 分散が高い,
+  LAG傾向. Preserve leaks: wet boardで過剰barrel, SB loss増えやすい.'

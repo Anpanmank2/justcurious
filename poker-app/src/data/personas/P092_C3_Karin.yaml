@@ -1,0 +1,47 @@
+id: P092
+display_name: Karin
+cluster_code: C3
+cluster_name: NewLearner
+tier: Beginner
+subtype: C
+summary: 学習開始直後。プリフロップ表を少し見て改善中だが、SB/BBとturn以降が壊れやすい。
+study_maturity: M2
+temperament: aggressive
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.25
+  practical: 0.55
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.656
+postflop_avg_ev_loss_bb100: 1.437
+target_stats:
+  VPIP: 25.9
+  PFR: 18.7
+  three_bet_pct: 3.5
+  AF: 1.81
+  WTSD: 33.8
+  fold_to_flop_bet: 29.8
+  fold_to_turn_bet: 33.8
+  fold_to_river_bet: 45.2
+style_notes:
+- 一部だけ正しい
+- SB/BBの理解が浅い
+- 学習開始直後
+primary_leaks:
+- semibluffとpure bluffの区別が曖昧
+- BB defend後に降り遅い
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.75
+  cold_call_permissiveness: high
+  three_bet_aggression_bias: -0.18
+  bb_defend_bias: 0.25
+postflop_profile:
+  cbet_bias_dry: -0.13
+  cbet_bias_wet: 0.1
+  xr_bias: -0.19
+  turn_barrel_bias: 0.11
+  river_bluff_bias: 0.22
+  size_preference: small_heavy
+persona_prompt_excerpt: 'Karin is a Beginner NewLearner persona. Prioritize 一部だけ正しい,
+  SB/BBの理解が浅い. Preserve leaks: semibluffとpure bluffの区別が曖昧, BB defend後に降り遅い.'

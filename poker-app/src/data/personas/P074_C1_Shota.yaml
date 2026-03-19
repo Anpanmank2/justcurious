@@ -1,0 +1,47 @@
+id: P074
+display_name: Shota
+cluster_code: C1
+cluster_name: LoosePassiveStation
+tier: Beginner
+subtype: C
+summary: ルースパッシブ・コーリングステーション。学習価値を落とす現行課題の中心再現タイプ。
+study_maturity: M1
+temperament: ego-driven
+adaptation_level: none
+sb_strategy_style: limp_heavy
+preflop_tree_mix:
+  solver_simplified: 0.1
+  practical: 0.6
+  full_realistic: 0.3
+solver_fidelity_preflop: 0.592
+postflop_avg_ev_loss_bb100: 2.881
+target_stats:
+  VPIP: 41.6
+  PFR: 13.1
+  three_bet_pct: 1.6
+  AF: 1.54
+  WTSD: 35.9
+  fold_to_flop_bet: 12.4
+  fold_to_turn_bet: 28.0
+  fold_to_river_bet: 36.8
+style_notes:
+- コーリングステーション
+- WTSDが高い
+- ブラフが効かない
+primary_leaks:
+- ブラフが効きにくい
+- river call-down過多
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.83
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: 0.26
+  bb_defend_bias: -0.15
+postflop_profile:
+  cbet_bias_dry: -0.02
+  cbet_bias_wet: 0.04
+  xr_bias: 0.01
+  turn_barrel_bias: 0.19
+  river_bluff_bias: -0.27
+  size_preference: large_polar
+persona_prompt_excerpt: 'Shota is a Beginner LoosePassiveStation persona. Prioritize
+  コーリングステーション, WTSDが高い. Preserve leaks: ブラフが効きにくい, river call-down過多.'

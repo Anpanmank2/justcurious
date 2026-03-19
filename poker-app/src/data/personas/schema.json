@@ -1,0 +1,91 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "display_name",
+    "cluster_code",
+    "tier",
+    "summary",
+    "adaptation_level",
+    "solver_fidelity_preflop",
+    "postflop_avg_ev_loss_bb100",
+    "target_stats",
+    "preflop_profile",
+    "postflop_profile"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "cluster_code": {
+      "type": "string"
+    },
+    "cluster_name": {
+      "type": "string"
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "Advanced",
+        "Intermediate",
+        "Beginner"
+      ]
+    },
+    "subtype": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "study_maturity": {
+      "type": "string"
+    },
+    "temperament": {
+      "type": "string"
+    },
+    "adaptation_level": {
+      "type": "string",
+      "enum": [
+        "none",
+        "light",
+        "strong"
+      ]
+    },
+    "sb_strategy_style": {
+      "type": "string"
+    },
+    "preflop_tree_mix": {
+      "type": "object"
+    },
+    "solver_fidelity_preflop": {
+      "type": "number"
+    },
+    "postflop_avg_ev_loss_bb100": {
+      "type": "number"
+    },
+    "target_stats": {
+      "type": "object"
+    },
+    "style_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "primary_leaks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "preflop_profile": {
+      "type": "object"
+    },
+    "postflop_profile": {
+      "type": "object"
+    }
+  }
+}

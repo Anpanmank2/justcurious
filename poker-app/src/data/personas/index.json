@@ -1,0 +1,5302 @@
+[
+  {
+    "id": "P001",
+    "display_name": "Akira",
+    "cluster_code": "A1-1",
+    "cluster_name": "PureSolverFaithful",
+    "tier": "Advanced",
+    "subtype": "A-1",
+    "summary": "純ソルバー忠実型。SB limpも含め、ミックス頻度を高く保持する。相手非依存。",
+    "study_maturity": "M5",
+    "temperament": "passive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.1,
+      "full_realistic": 0.5
+    },
+    "solver_fidelity_preflop": 0.985,
+    "postflop_avg_ev_loss_bb100": 0.044,
+    "target_stats": {
+      "VPIP": 23.3,
+      "PFR": 21.2,
+      "three_bet_pct": 8.9,
+      "AF": 2.9,
+      "WTSD": 25.3,
+      "fold_to_flop_bet": 27.9,
+      "fold_to_turn_bet": 28.4,
+      "fold_to_river_bet": 39.6
+    },
+    "style_notes": [
+      "高ミックス維持",
+      "SB limpを自然に採用",
+      "board-texture別のsize選択が精密"
+    ],
+    "primary_leaks": [
+      "極端なnodeでミックス依存",
+      "pool exploit不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.01,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": -0.08,
+      "bb_defend_bias": 0.03
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.06,
+      "cbet_bias_wet": -0.12,
+      "xr_bias": 0.05,
+      "turn_barrel_bias": 0.03,
+      "river_bluff_bias": -0.03,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P002",
+    "display_name": "Ren",
+    "cluster_code": "A1-1",
+    "cluster_name": "PureSolverFaithful",
+    "tier": "Advanced",
+    "subtype": "A-1",
+    "summary": "純ソルバー忠実型。SB limpも含め、ミックス頻度を高く保持する。相手非依存。",
+    "study_maturity": "M5",
+    "temperament": "balanced",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.1,
+      "full_realistic": 0.5
+    },
+    "solver_fidelity_preflop": 0.982,
+    "postflop_avg_ev_loss_bb100": 0.065,
+    "target_stats": {
+      "VPIP": 25.9,
+      "PFR": 20.0,
+      "three_bet_pct": 8.6,
+      "AF": 2.87,
+      "WTSD": 27.5,
+      "fold_to_flop_bet": 29.3,
+      "fold_to_turn_bet": 34.4,
+      "fold_to_river_bet": 54.5
+    },
+    "style_notes": [
+      "board-texture別のsize選択が精密",
+      "高ミックス維持",
+      "SB limpを自然に採用"
+    ],
+    "primary_leaks": [
+      "pool exploit不足",
+      "極端なnodeでミックス依存"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.99,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": -0.14,
+      "bb_defend_bias": -0.08
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.04,
+      "cbet_bias_wet": -0.1,
+      "xr_bias": -0.04,
+      "turn_barrel_bias": -0.06,
+      "river_bluff_bias": -0.04,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P003",
+    "display_name": "Sora",
+    "cluster_code": "A1-1",
+    "cluster_name": "PureSolverFaithful",
+    "tier": "Advanced",
+    "subtype": "A-1",
+    "summary": "純ソルバー忠実型。SB limpも含め、ミックス頻度を高く保持する。相手非依存。",
+    "study_maturity": "M5",
+    "temperament": "balanced",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.1,
+      "full_realistic": 0.5
+    },
+    "solver_fidelity_preflop": 0.982,
+    "postflop_avg_ev_loss_bb100": 0.014,
+    "target_stats": {
+      "VPIP": 24.1,
+      "PFR": 19.6,
+      "three_bet_pct": 8.9,
+      "AF": 3.46,
+      "WTSD": 26.9,
+      "fold_to_flop_bet": 29.3,
+      "fold_to_turn_bet": 30.0,
+      "fold_to_river_bet": 44.5
+    },
+    "style_notes": [
+      "高ミックス維持",
+      "SB limpを自然に採用",
+      "board-texture別のsize選択が精密"
+    ],
+    "primary_leaks": [
+      "pool exploit不足",
+      "極端なnodeでミックス依存"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.02,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": -0.03,
+      "bb_defend_bias": -0.13
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.08,
+      "cbet_bias_wet": 0.02,
+      "xr_bias": 0.03,
+      "turn_barrel_bias": -0.05,
+      "river_bluff_bias": -0.0,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P004",
+    "display_name": "Yuto",
+    "cluster_code": "A1-1",
+    "cluster_name": "PureSolverFaithful",
+    "tier": "Advanced",
+    "subtype": "A-1",
+    "summary": "純ソルバー忠実型。SB limpも含め、ミックス頻度を高く保持する。相手非依存。",
+    "study_maturity": "M5",
+    "temperament": "balanced",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.1,
+      "full_realistic": 0.5
+    },
+    "solver_fidelity_preflop": 0.988,
+    "postflop_avg_ev_loss_bb100": 0.032,
+    "target_stats": {
+      "VPIP": 23.8,
+      "PFR": 19.7,
+      "three_bet_pct": 9.3,
+      "AF": 2.98,
+      "WTSD": 26.8,
+      "fold_to_flop_bet": 24.2,
+      "fold_to_turn_bet": 40.0,
+      "fold_to_river_bet": 46.7
+    },
+    "style_notes": [
+      "board-texture別のsize選択が精密",
+      "SB limpを自然に採用",
+      "高ミックス維持"
+    ],
+    "primary_leaks": [
+      "極端なnodeでミックス依存",
+      "pool exploit不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.02,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": 0.03,
+      "bb_defend_bias": -0.03
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.02,
+      "cbet_bias_wet": -0.01,
+      "xr_bias": -0.04,
+      "turn_barrel_bias": 0.01,
+      "river_bluff_bias": 0.09,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P005",
+    "display_name": "Haru",
+    "cluster_code": "A1-1",
+    "cluster_name": "PureSolverFaithful",
+    "tier": "Advanced",
+    "subtype": "A-1",
+    "summary": "純ソルバー忠実型。SB limpも含め、ミックス頻度を高く保持する。相手非依存。",
+    "study_maturity": "M5",
+    "temperament": "passive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.1,
+      "full_realistic": 0.5
+    },
+    "solver_fidelity_preflop": 0.973,
+    "postflop_avg_ev_loss_bb100": 0.0,
+    "target_stats": {
+      "VPIP": 25.7,
+      "PFR": 21.3,
+      "three_bet_pct": 9.7,
+      "AF": 3.04,
+      "WTSD": 25.9,
+      "fold_to_flop_bet": 29.2,
+      "fold_to_turn_bet": 36.6,
+      "fold_to_river_bet": 54.5
+    },
+    "style_notes": [
+      "board-texture別のsize選択が精密",
+      "高ミックス維持",
+      "SB limpを自然に採用"
+    ],
+    "primary_leaks": [
+      "実装負荷が高い",
+      "極端なnodeでミックス依存"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.92,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.01,
+      "bb_defend_bias": 0.08
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.01,
+      "cbet_bias_wet": -0.12,
+      "xr_bias": -0.03,
+      "turn_barrel_bias": -0.08,
+      "river_bluff_bias": 0.09,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P006",
+    "display_name": "Minato",
+    "cluster_code": "A1-2",
+    "cluster_name": "RoundedSolver",
+    "tier": "Advanced",
+    "subtype": "A-1",
+    "summary": "丸めソルバー型。理論は高忠実だが、境界ハンドを少し丸めて実装安定性を優先。",
+    "study_maturity": "M5",
+    "temperament": "balanced",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.5,
+      "practical": 0.25,
+      "full_realistic": 0.25
+    },
+    "solver_fidelity_preflop": 0.962,
+    "postflop_avg_ev_loss_bb100": 0.098,
+    "target_stats": {
+      "VPIP": 23.1,
+      "PFR": 20.8,
+      "three_bet_pct": 9.4,
+      "AF": 2.75,
+      "WTSD": 26.5,
+      "fold_to_flop_bet": 29.7,
+      "fold_to_turn_bet": 29.5,
+      "fold_to_river_bet": 46.1
+    },
+    "style_notes": [
+      "学習用として再現しやすい",
+      "実装安定性重視",
+      "境界ハンドを丸める"
+    ],
+    "primary_leaks": [
+      "overbet nodeで一部単純化",
+      "厳密GTOより可読性優先"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.04,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.06,
+      "bb_defend_bias": -0.03
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.03,
+      "cbet_bias_wet": -0.03,
+      "xr_bias": 0.06,
+      "turn_barrel_bias": -0.01,
+      "river_bluff_bias": -0.05,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P007",
+    "display_name": "Kai",
+    "cluster_code": "A1-2",
+    "cluster_name": "RoundedSolver",
+    "tier": "Advanced",
+    "subtype": "A-1",
+    "summary": "丸めソルバー型。理論は高忠実だが、境界ハンドを少し丸めて実装安定性を優先。",
+    "study_maturity": "M5",
+    "temperament": "aggressive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.5,
+      "practical": 0.25,
+      "full_realistic": 0.25
+    },
+    "solver_fidelity_preflop": 0.961,
+    "postflop_avg_ev_loss_bb100": 0.036,
+    "target_stats": {
+      "VPIP": 23.0,
+      "PFR": 20.1,
+      "three_bet_pct": 8.9,
+      "AF": 2.7,
+      "WTSD": 27.1,
+      "fold_to_flop_bet": 22.3,
+      "fold_to_turn_bet": 32.0,
+      "fold_to_river_bet": 46.7
+    },
+    "style_notes": [
+      "学習用として再現しやすい",
+      "境界ハンドを丸める",
+      "実装安定性重視"
+    ],
+    "primary_leaks": [
+      "厳密GTOより可読性優先",
+      "overbet nodeで一部単純化"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.01,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": -0.08,
+      "bb_defend_bias": -0.01
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.02,
+      "cbet_bias_wet": -0.1,
+      "xr_bias": 0.03,
+      "turn_barrel_bias": -0.02,
+      "river_bluff_bias": -0.02,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P008",
+    "display_name": "Riku",
+    "cluster_code": "A1-2",
+    "cluster_name": "RoundedSolver",
+    "tier": "Advanced",
+    "subtype": "A-1",
+    "summary": "丸めソルバー型。理論は高忠実だが、境界ハンドを少し丸めて実装安定性を優先。",
+    "study_maturity": "M5",
+    "temperament": "passive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.5,
+      "practical": 0.25,
+      "full_realistic": 0.25
+    },
+    "solver_fidelity_preflop": 0.963,
+    "postflop_avg_ev_loss_bb100": 0.047,
+    "target_stats": {
+      "VPIP": 24.3,
+      "PFR": 20.3,
+      "three_bet_pct": 8.1,
+      "AF": 3.14,
+      "WTSD": 27.4,
+      "fold_to_flop_bet": 27.4,
+      "fold_to_turn_bet": 29.7,
+      "fold_to_river_bet": 41.1
+    },
+    "style_notes": [
+      "学習用として再現しやすい",
+      "実装安定性重視",
+      "境界ハンドを丸める"
+    ],
+    "primary_leaks": [
+      "厳密GTOより可読性優先",
+      "overbet nodeで一部単純化"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.91,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.14,
+      "bb_defend_bias": 0.13
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.07,
+      "cbet_bias_wet": -0.08,
+      "xr_bias": -0.0,
+      "turn_barrel_bias": -0.05,
+      "river_bluff_bias": -0.02,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P009",
+    "display_name": "Itsuki",
+    "cluster_code": "A1-3",
+    "cluster_name": "RaiseOnlyElite",
+    "tier": "Advanced",
+    "subtype": "A-1",
+    "summary": "SB raise-only elite。高精度TAGだがSB limp treeは採用しない。",
+    "study_maturity": "M5",
+    "temperament": "balanced",
+    "adaptation_level": "none",
+    "sb_strategy_style": "raise_only",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.5,
+      "practical": 0.35,
+      "full_realistic": 0.15
+    },
+    "solver_fidelity_preflop": 0.963,
+    "postflop_avg_ev_loss_bb100": 0.146,
+    "target_stats": {
+      "VPIP": 23.1,
+      "PFR": 21.0,
+      "three_bet_pct": 8.4,
+      "AF": 3.27,
+      "WTSD": 25.4,
+      "fold_to_flop_bet": 32.0,
+      "fold_to_turn_bet": 34.7,
+      "fold_to_river_bet": 50.2
+    },
+    "style_notes": [
+      "SB raise-only",
+      "linear 3bet多め",
+      "人間レギュラー寄り"
+    ],
+    "primary_leaks": [
+      "blind-vs-blindでやや線形寄り",
+      "相手非依存ゆえ搾取不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.99,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.07,
+      "bb_defend_bias": -0.13
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.02,
+      "cbet_bias_wet": 0.0,
+      "xr_bias": 0.06,
+      "turn_barrel_bias": -0.05,
+      "river_bluff_bias": 0.09,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P010",
+    "display_name": "Aoi",
+    "cluster_code": "A1-3",
+    "cluster_name": "RaiseOnlyElite",
+    "tier": "Advanced",
+    "subtype": "A-1",
+    "summary": "SB raise-only elite。高精度TAGだがSB limp treeは採用しない。",
+    "study_maturity": "M5",
+    "temperament": "balanced",
+    "adaptation_level": "none",
+    "sb_strategy_style": "raise_only",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.5,
+      "practical": 0.35,
+      "full_realistic": 0.15
+    },
+    "solver_fidelity_preflop": 0.967,
+    "postflop_avg_ev_loss_bb100": 0.108,
+    "target_stats": {
+      "VPIP": 22.2,
+      "PFR": 18.2,
+      "three_bet_pct": 9.3,
+      "AF": 3.04,
+      "WTSD": 26.8,
+      "fold_to_flop_bet": 22.4,
+      "fold_to_turn_bet": 29.0,
+      "fold_to_river_bet": 49.2
+    },
+    "style_notes": [
+      "linear 3bet多め",
+      "人間レギュラー寄り",
+      "SB raise-only"
+    ],
+    "primary_leaks": [
+      "相手非依存ゆえ搾取不足",
+      "SB limp EVを捨てる"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.94,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.05,
+      "bb_defend_bias": -0.06
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.04,
+      "cbet_bias_wet": 0.06,
+      "xr_bias": -0.07,
+      "turn_barrel_bias": -0.01,
+      "river_bluff_bias": 0.1,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P011",
+    "display_name": "Hinata",
+    "cluster_code": "A2-1",
+    "cluster_name": "PoolPunisher",
+    "tier": "Advanced",
+    "subtype": "A-2",
+    "summary": "overfold pool を狩る exploit 型。dry board small c-betとturn barrelが増える。",
+    "study_maturity": "M5",
+    "temperament": "calm",
+    "adaptation_level": "light",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.2,
+      "practical": 0.3,
+      "full_realistic": 0.5
+    },
+    "solver_fidelity_preflop": 0.787,
+    "postflop_avg_ev_loss_bb100": 0.171,
+    "target_stats": {
+      "VPIP": 26.2,
+      "PFR": 22.0,
+      "three_bet_pct": 9.8,
+      "AF": 3.41,
+      "WTSD": 24.3,
+      "fold_to_flop_bet": 25.3,
+      "fold_to_turn_bet": 34.5,
+      "fold_to_river_bet": 43.1
+    },
+    "style_notes": [
+      "probeにも対抗",
+      "dry board small c-bet増加",
+      "overfold観測でbarrel増加"
+    ],
+    "primary_leaks": [
+      "分散が高い",
+      "station相手には過剰ブラフが裏目"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.04,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": -0.07,
+      "bb_defend_bias": 0.12
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.05,
+      "cbet_bias_wet": -0.08,
+      "xr_bias": -0.03,
+      "turn_barrel_bias": -0.05,
+      "river_bluff_bias": -0.03,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P012",
+    "display_name": "Kaito",
+    "cluster_code": "A2-1",
+    "cluster_name": "PoolPunisher",
+    "tier": "Advanced",
+    "subtype": "A-2",
+    "summary": "overfold pool を狩る exploit 型。dry board small c-betとturn barrelが増える。",
+    "study_maturity": "M5",
+    "temperament": "ego-driven",
+    "adaptation_level": "light",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.2,
+      "practical": 0.3,
+      "full_realistic": 0.5
+    },
+    "solver_fidelity_preflop": 0.789,
+    "postflop_avg_ev_loss_bb100": 0.101,
+    "target_stats": {
+      "VPIP": 26.0,
+      "PFR": 23.6,
+      "three_bet_pct": 11.2,
+      "AF": 3.18,
+      "WTSD": 25.7,
+      "fold_to_flop_bet": 29.3,
+      "fold_to_turn_bet": 35.6,
+      "fold_to_river_bet": 42.5
+    },
+    "style_notes": [
+      "overfold観測でbarrel増加",
+      "probeにも対抗",
+      "dry board small c-bet増加"
+    ],
+    "primary_leaks": [
+      "station相手には過剰ブラフが裏目",
+      "分散が高い"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.92,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.01,
+      "bb_defend_bias": 0.1
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.02,
+      "cbet_bias_wet": -0.08,
+      "xr_bias": -0.06,
+      "turn_barrel_bias": -0.03,
+      "river_bluff_bias": 0.08,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P013",
+    "display_name": "Toma",
+    "cluster_code": "A2-1",
+    "cluster_name": "PoolPunisher",
+    "tier": "Advanced",
+    "subtype": "A-2",
+    "summary": "overfold pool を狩る exploit 型。dry board small c-betとturn barrelが増える。",
+    "study_maturity": "M5",
+    "temperament": "aggressive",
+    "adaptation_level": "light",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.2,
+      "practical": 0.3,
+      "full_realistic": 0.5
+    },
+    "solver_fidelity_preflop": 0.798,
+    "postflop_avg_ev_loss_bb100": 0.255,
+    "target_stats": {
+      "VPIP": 24.8,
+      "PFR": 21.0,
+      "three_bet_pct": 9.7,
+      "AF": 3.8,
+      "WTSD": 27.5,
+      "fold_to_flop_bet": 21.9,
+      "fold_to_turn_bet": 39.2,
+      "fold_to_river_bet": 52.7
+    },
+    "style_notes": [
+      "overfold観測でbarrel増加",
+      "dry board small c-bet増加",
+      "probeにも対抗"
+    ],
+    "primary_leaks": [
+      "station相手には過剰ブラフが裏目",
+      "サンプル不足で誤適応"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.02,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": 0.09,
+      "bb_defend_bias": 0.11
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.06,
+      "cbet_bias_wet": -0.06,
+      "xr_bias": 0.05,
+      "turn_barrel_bias": -0.06,
+      "river_bluff_bias": 0.07,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P014",
+    "display_name": "Shun",
+    "cluster_code": "A2-1",
+    "cluster_name": "PoolPunisher",
+    "tier": "Advanced",
+    "subtype": "A-2",
+    "summary": "overfold pool を狩る exploit 型。dry board small c-betとturn barrelが増える。",
+    "study_maturity": "M5",
+    "temperament": "balanced",
+    "adaptation_level": "light",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.2,
+      "practical": 0.3,
+      "full_realistic": 0.5
+    },
+    "solver_fidelity_preflop": 0.786,
+    "postflop_avg_ev_loss_bb100": 0.265,
+    "target_stats": {
+      "VPIP": 24.8,
+      "PFR": 23.7,
+      "three_bet_pct": 10.2,
+      "AF": 3.84,
+      "WTSD": 27.5,
+      "fold_to_flop_bet": 24.8,
+      "fold_to_turn_bet": 31.3,
+      "fold_to_river_bet": 39.2
+    },
+    "style_notes": [
+      "overfold観測でbarrel増加",
+      "probeにも対抗",
+      "dry board small c-bet増加"
+    ],
+    "primary_leaks": [
+      "station相手には過剰ブラフが裏目",
+      "サンプル不足で誤適応"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.04,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.11,
+      "bb_defend_bias": -0.07
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.02,
+      "cbet_bias_wet": 0.12,
+      "xr_bias": -0.07,
+      "turn_barrel_bias": 0.02,
+      "river_bluff_bias": -0.03,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P015",
+    "display_name": "Yuma",
+    "cluster_code": "A2-1",
+    "cluster_name": "PoolPunisher",
+    "tier": "Advanced",
+    "subtype": "A-2",
+    "summary": "overfold pool を狩る exploit 型。dry board small c-betとturn barrelが増える。",
+    "study_maturity": "M5",
+    "temperament": "curious",
+    "adaptation_level": "light",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.2,
+      "practical": 0.3,
+      "full_realistic": 0.5
+    },
+    "solver_fidelity_preflop": 0.82,
+    "postflop_avg_ev_loss_bb100": 0.1,
+    "target_stats": {
+      "VPIP": 26.4,
+      "PFR": 22.0,
+      "three_bet_pct": 10.3,
+      "AF": 3.62,
+      "WTSD": 25.0,
+      "fold_to_flop_bet": 31.1,
+      "fold_to_turn_bet": 34.5,
+      "fold_to_river_bet": 50.2
+    },
+    "style_notes": [
+      "overfold観測でbarrel増加",
+      "dry board small c-bet増加",
+      "probeにも対抗"
+    ],
+    "primary_leaks": [
+      "station相手には過剰ブラフが裏目",
+      "サンプル不足で誤適応"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.99,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.07,
+      "bb_defend_bias": -0.06
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.04,
+      "cbet_bias_wet": -0.02,
+      "xr_bias": -0.02,
+      "turn_barrel_bias": -0.03,
+      "river_bluff_bias": -0.07,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P016",
+    "display_name": "Taiga",
+    "cluster_code": "A2-2",
+    "cluster_name": "StationHunter",
+    "tier": "Advanced",
+    "subtype": "A-2",
+    "summary": "コーリングステーション狩り。ブラフを削り、thin valueと大きいvalue sizeを増やす。",
+    "study_maturity": "M5",
+    "temperament": "passive",
+    "adaptation_level": "light",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.15,
+      "practical": 0.45,
+      "full_realistic": 0.4
+    },
+    "solver_fidelity_preflop": 0.808,
+    "postflop_avg_ev_loss_bb100": 0.1,
+    "target_stats": {
+      "VPIP": 25.8,
+      "PFR": 20.7,
+      "three_bet_pct": 10.3,
+      "AF": 3.42,
+      "WTSD": 27.2,
+      "fold_to_flop_bet": 23.4,
+      "fold_to_turn_bet": 33.2,
+      "fold_to_river_bet": 47.9
+    },
+    "style_notes": [
+      "size大きめのvalue",
+      "stationに対しthin value増加",
+      "river bluff削減"
+    ],
+    "primary_leaks": [
+      "thin value依存で高難度",
+      "均衡相手にはA1未満"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.98,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.05,
+      "bb_defend_bias": -0.06
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.03,
+      "cbet_bias_wet": 0.03,
+      "xr_bias": -0.07,
+      "turn_barrel_bias": 0.07,
+      "river_bluff_bias": -0.05,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P017",
+    "display_name": "Rei",
+    "cluster_code": "A2-2",
+    "cluster_name": "StationHunter",
+    "tier": "Advanced",
+    "subtype": "A-2",
+    "summary": "コーリングステーション狩り。ブラフを削り、thin valueと大きいvalue sizeを増やす。",
+    "study_maturity": "M5",
+    "temperament": "balanced",
+    "adaptation_level": "light",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.15,
+      "practical": 0.45,
+      "full_realistic": 0.4
+    },
+    "solver_fidelity_preflop": 0.824,
+    "postflop_avg_ev_loss_bb100": 0.214,
+    "target_stats": {
+      "VPIP": 25.2,
+      "PFR": 18.6,
+      "three_bet_pct": 8.6,
+      "AF": 3.78,
+      "WTSD": 28.4,
+      "fold_to_flop_bet": 30.6,
+      "fold_to_turn_bet": 34.9,
+      "fold_to_river_bet": 50.2
+    },
+    "style_notes": [
+      "size大きめのvalue",
+      "stationに対しthin value増加",
+      "river bluff削減"
+    ],
+    "primary_leaks": [
+      "均衡相手にはA1未満",
+      "overfold相手への圧不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.0,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.12,
+      "bb_defend_bias": 0.11
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.08,
+      "cbet_bias_wet": 0.07,
+      "xr_bias": -0.04,
+      "turn_barrel_bias": 0.05,
+      "river_bluff_bias": 0.04,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P018",
+    "display_name": "Yusei",
+    "cluster_code": "A2-2",
+    "cluster_name": "StationHunter",
+    "tier": "Advanced",
+    "subtype": "A-2",
+    "summary": "コーリングステーション狩り。ブラフを削り、thin valueと大きいvalue sizeを増やす。",
+    "study_maturity": "M5",
+    "temperament": "calm",
+    "adaptation_level": "light",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.15,
+      "practical": 0.45,
+      "full_realistic": 0.4
+    },
+    "solver_fidelity_preflop": 0.807,
+    "postflop_avg_ev_loss_bb100": 0.24,
+    "target_stats": {
+      "VPIP": 24.2,
+      "PFR": 21.7,
+      "three_bet_pct": 8.7,
+      "AF": 2.93,
+      "WTSD": 27.9,
+      "fold_to_flop_bet": 23.8,
+      "fold_to_turn_bet": 37.1,
+      "fold_to_river_bet": 45.5
+    },
+    "style_notes": [
+      "size大きめのvalue",
+      "stationに対しthin value増加",
+      "river bluff削減"
+    ],
+    "primary_leaks": [
+      "overfold相手への圧不足",
+      "thin value依存で高難度"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.97,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.1,
+      "bb_defend_bias": -0.07
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.06,
+      "cbet_bias_wet": -0.0,
+      "xr_bias": -0.04,
+      "turn_barrel_bias": -0.01,
+      "river_bluff_bias": 0.04,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P019",
+    "display_name": "Noa",
+    "cluster_code": "A2-3",
+    "cluster_name": "RegAdjuster",
+    "tier": "Advanced",
+    "subtype": "A-2",
+    "summary": "相手が強いとGTOへ戻り、弱いと搾取へ寄せる適応型レギュラー。",
+    "study_maturity": "M5",
+    "temperament": "aggressive",
+    "adaptation_level": "strong",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.25,
+      "practical": 0.25,
+      "full_realistic": 0.5
+    },
+    "solver_fidelity_preflop": 0.791,
+    "postflop_avg_ev_loss_bb100": 0.127,
+    "target_stats": {
+      "VPIP": 24.3,
+      "PFR": 22.6,
+      "three_bet_pct": 9.2,
+      "AF": 3.05,
+      "WTSD": 25.5,
+      "fold_to_flop_bet": 25.0,
+      "fold_to_turn_bet": 32.0,
+      "fold_to_river_bet": 45.9
+    },
+    "style_notes": [
+      "相手の強さでGTO⇄exploit切替",
+      "弱者には圧強化",
+      "reg相手には均衡寄り"
+    ],
+    "primary_leaks": [
+      "再現性が落ちやすい",
+      "データ不足時の振れ幅"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.03,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": -0.01,
+      "bb_defend_bias": 0.13
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.04,
+      "cbet_bias_wet": -0.03,
+      "xr_bias": 0.06,
+      "turn_barrel_bias": 0.05,
+      "river_bluff_bias": 0.01,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P020",
+    "display_name": "Kanata",
+    "cluster_code": "A2-3",
+    "cluster_name": "RegAdjuster",
+    "tier": "Advanced",
+    "subtype": "A-2",
+    "summary": "相手が強いとGTOへ戻り、弱いと搾取へ寄せる適応型レギュラー。",
+    "study_maturity": "M5",
+    "temperament": "curious",
+    "adaptation_level": "strong",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.25,
+      "practical": 0.25,
+      "full_realistic": 0.5
+    },
+    "solver_fidelity_preflop": 0.808,
+    "postflop_avg_ev_loss_bb100": 0.116,
+    "target_stats": {
+      "VPIP": 23.9,
+      "PFR": 20.7,
+      "three_bet_pct": 9.1,
+      "AF": 3.24,
+      "WTSD": 26.7,
+      "fold_to_flop_bet": 25.6,
+      "fold_to_turn_bet": 29.5,
+      "fold_to_river_bet": 48.6
+    },
+    "style_notes": [
+      "相手の強さでGTO⇄exploit切替",
+      "弱者には圧強化",
+      "reg相手には均衡寄り"
+    ],
+    "primary_leaks": [
+      "適応ロジックの誤検知",
+      "データ不足時の振れ幅"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.0,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.11,
+      "bb_defend_bias": -0.1
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.05,
+      "cbet_bias_wet": -0.04,
+      "xr_bias": -0.01,
+      "turn_barrel_bias": -0.03,
+      "river_bluff_bias": 0.08,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P021",
+    "display_name": "Mio",
+    "cluster_code": "A3-1",
+    "cluster_name": "LiveProTAG",
+    "tier": "Advanced",
+    "subtype": "A-3",
+    "summary": "オールドスクール寄りTAG。プリフロップはややタイト、ポストフロップは経験則が強い。",
+    "study_maturity": "M4",
+    "temperament": "curious",
+    "adaptation_level": "light",
+    "sb_strategy_style": "raise_only",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.15,
+      "practical": 0.5,
+      "full_realistic": 0.35
+    },
+    "solver_fidelity_preflop": 0.601,
+    "postflop_avg_ev_loss_bb100": 0.543,
+    "target_stats": {
+      "VPIP": 21.8,
+      "PFR": 17.2,
+      "three_bet_pct": 6.5,
+      "AF": 2.88,
+      "WTSD": 29.0,
+      "fold_to_flop_bet": 29.4,
+      "fold_to_turn_bet": 35.8,
+      "fold_to_river_bet": 50.8
+    },
+    "style_notes": [
+      "river underbluff傾向",
+      "タイト寄り",
+      "強いハンド中心に3bet"
+    ],
+    "primary_leaks": [
+      "3bet線形寄り",
+      "小サイズ多用不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.92,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.02,
+      "bb_defend_bias": -0.08
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.04,
+      "cbet_bias_wet": 0.06,
+      "xr_bias": -0.05,
+      "turn_barrel_bias": 0.02,
+      "river_bluff_bias": 0.05,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P022",
+    "display_name": "Yui",
+    "cluster_code": "A3-1",
+    "cluster_name": "LiveProTAG",
+    "tier": "Advanced",
+    "subtype": "A-3",
+    "summary": "オールドスクール寄りTAG。プリフロップはややタイト、ポストフロップは経験則が強い。",
+    "study_maturity": "M4",
+    "temperament": "balanced",
+    "adaptation_level": "light",
+    "sb_strategy_style": "raise_only",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.15,
+      "practical": 0.5,
+      "full_realistic": 0.35
+    },
+    "solver_fidelity_preflop": 0.656,
+    "postflop_avg_ev_loss_bb100": 0.428,
+    "target_stats": {
+      "VPIP": 23.9,
+      "PFR": 17.3,
+      "three_bet_pct": 6.6,
+      "AF": 2.72,
+      "WTSD": 27.7,
+      "fold_to_flop_bet": 28.6,
+      "fold_to_turn_bet": 28.9,
+      "fold_to_river_bet": 49.7
+    },
+    "style_notes": [
+      "強いハンド中心に3bet",
+      "タイト寄り",
+      "river underbluff傾向"
+    ],
+    "primary_leaks": [
+      "3bet線形寄り",
+      "river underbluff"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.02,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": -0.05,
+      "bb_defend_bias": -0.02
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.03,
+      "cbet_bias_wet": 0.0,
+      "xr_bias": -0.03,
+      "turn_barrel_bias": 0.06,
+      "river_bluff_bias": 0.06,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P023",
+    "display_name": "Rin",
+    "cluster_code": "A3-1",
+    "cluster_name": "LiveProTAG",
+    "tier": "Advanced",
+    "subtype": "A-3",
+    "summary": "オールドスクール寄りTAG。プリフロップはややタイト、ポストフロップは経験則が強い。",
+    "study_maturity": "M4",
+    "temperament": "curious",
+    "adaptation_level": "light",
+    "sb_strategy_style": "raise_only",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.15,
+      "practical": 0.5,
+      "full_realistic": 0.35
+    },
+    "solver_fidelity_preflop": 0.636,
+    "postflop_avg_ev_loss_bb100": 0.684,
+    "target_stats": {
+      "VPIP": 23.9,
+      "PFR": 18.9,
+      "three_bet_pct": 8.2,
+      "AF": 3.0,
+      "WTSD": 26.7,
+      "fold_to_flop_bet": 23.2,
+      "fold_to_turn_bet": 37.7,
+      "fold_to_river_bet": 47.1
+    },
+    "style_notes": [
+      "強いハンド中心に3bet",
+      "river underbluff傾向",
+      "タイト寄り"
+    ],
+    "primary_leaks": [
+      "river underbluff",
+      "3bet線形寄り"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.03,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": -0.07,
+      "bb_defend_bias": -0.01
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.05,
+      "cbet_bias_wet": 0.02,
+      "xr_bias": 0.03,
+      "turn_barrel_bias": -0.03,
+      "river_bluff_bias": -0.0,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P024",
+    "display_name": "Mei",
+    "cluster_code": "A3-1",
+    "cluster_name": "LiveProTAG",
+    "tier": "Advanced",
+    "subtype": "A-3",
+    "summary": "オールドスクール寄りTAG。プリフロップはややタイト、ポストフロップは経験則が強い。",
+    "study_maturity": "M4",
+    "temperament": "balanced",
+    "adaptation_level": "light",
+    "sb_strategy_style": "raise_only",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.15,
+      "practical": 0.5,
+      "full_realistic": 0.35
+    },
+    "solver_fidelity_preflop": 0.649,
+    "postflop_avg_ev_loss_bb100": 0.5,
+    "target_stats": {
+      "VPIP": 22.5,
+      "PFR": 18.1,
+      "three_bet_pct": 7.0,
+      "AF": 2.7,
+      "WTSD": 27.4,
+      "fold_to_flop_bet": 26.2,
+      "fold_to_turn_bet": 30.3,
+      "fold_to_river_bet": 42.1
+    },
+    "style_notes": [
+      "river underbluff傾向",
+      "タイト寄り",
+      "強いハンド中心に3bet"
+    ],
+    "primary_leaks": [
+      "小サイズ多用不足",
+      "3bet線形寄り"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.0,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": -0.02,
+      "bb_defend_bias": -0.14
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.04,
+      "cbet_bias_wet": -0.02,
+      "xr_bias": -0.04,
+      "turn_barrel_bias": 0.03,
+      "river_bluff_bias": -0.03,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P025",
+    "display_name": "Hina",
+    "cluster_code": "A3-2",
+    "cluster_name": "PressureLAG",
+    "tier": "Advanced",
+    "subtype": "A-3",
+    "summary": "プレッシャー重視LAG。IPでのstabやdelayed c-betが多く、分散も高い。",
+    "study_maturity": "M4",
+    "temperament": "curious",
+    "adaptation_level": "light",
+    "sb_strategy_style": "raise_only",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.1,
+      "practical": 0.45,
+      "full_realistic": 0.45
+    },
+    "solver_fidelity_preflop": 0.581,
+    "postflop_avg_ev_loss_bb100": 0.661,
+    "target_stats": {
+      "VPIP": 29.0,
+      "PFR": 22.2,
+      "three_bet_pct": 8.7,
+      "AF": 3.65,
+      "WTSD": 24.2,
+      "fold_to_flop_bet": 23.8,
+      "fold_to_turn_bet": 36.9,
+      "fold_to_river_bet": 54.2
+    },
+    "style_notes": [
+      "分散が高い",
+      "LAG傾向",
+      "delayed c-bet多め"
+    ],
+    "primary_leaks": [
+      "SB loss増えやすい",
+      "overbluff spotあり"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.01,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": 0.14,
+      "bb_defend_bias": 0.1
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.04,
+      "cbet_bias_wet": -0.03,
+      "xr_bias": -0.03,
+      "turn_barrel_bias": 0.03,
+      "river_bluff_bias": -0.07,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P026",
+    "display_name": "Sara",
+    "cluster_code": "A3-2",
+    "cluster_name": "PressureLAG",
+    "tier": "Advanced",
+    "subtype": "A-3",
+    "summary": "プレッシャー重視LAG。IPでのstabやdelayed c-betが多く、分散も高い。",
+    "study_maturity": "M4",
+    "temperament": "calm",
+    "adaptation_level": "light",
+    "sb_strategy_style": "raise_only",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.1,
+      "practical": 0.45,
+      "full_realistic": 0.45
+    },
+    "solver_fidelity_preflop": 0.639,
+    "postflop_avg_ev_loss_bb100": 0.587,
+    "target_stats": {
+      "VPIP": 27.2,
+      "PFR": 22.8,
+      "three_bet_pct": 8.3,
+      "AF": 4.07,
+      "WTSD": 25.0,
+      "fold_to_flop_bet": 25.6,
+      "fold_to_turn_bet": 33.3,
+      "fold_to_river_bet": 41.1
+    },
+    "style_notes": [
+      "分散が高い",
+      "LAG傾向",
+      "delayed c-bet多め"
+    ],
+    "primary_leaks": [
+      "wet boardで過剰barrel",
+      "SB loss増えやすい"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.96,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.02,
+      "bb_defend_bias": 0.06
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.07,
+      "cbet_bias_wet": 0.07,
+      "xr_bias": 0.07,
+      "turn_barrel_bias": -0.07,
+      "river_bluff_bias": -0.05,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P027",
+    "display_name": "Nagi",
+    "cluster_code": "A3-2",
+    "cluster_name": "PressureLAG",
+    "tier": "Advanced",
+    "subtype": "A-3",
+    "summary": "プレッシャー重視LAG。IPでのstabやdelayed c-betが多く、分散も高い。",
+    "study_maturity": "M4",
+    "temperament": "ego-driven",
+    "adaptation_level": "light",
+    "sb_strategy_style": "raise_only",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.1,
+      "practical": 0.45,
+      "full_realistic": 0.45
+    },
+    "solver_fidelity_preflop": 0.587,
+    "postflop_avg_ev_loss_bb100": 0.594,
+    "target_stats": {
+      "VPIP": 27.4,
+      "PFR": 22.5,
+      "three_bet_pct": 9.6,
+      "AF": 3.58,
+      "WTSD": 26.6,
+      "fold_to_flop_bet": 25.1,
+      "fold_to_turn_bet": 34.8,
+      "fold_to_river_bet": 39.0
+    },
+    "style_notes": [
+      "LAG傾向",
+      "分散が高い",
+      "delayed c-bet多め"
+    ],
+    "primary_leaks": [
+      "overbluff spotあり",
+      "wet boardで過剰barrel"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.0,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": -0.08,
+      "bb_defend_bias": 0.02
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.07,
+      "cbet_bias_wet": -0.02,
+      "xr_bias": 0.03,
+      "turn_barrel_bias": -0.0,
+      "river_bluff_bias": -0.09,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P028",
+    "display_name": "Rio",
+    "cluster_code": "A3-3",
+    "cluster_name": "FeelBasedGrinder",
+    "tier": "Advanced",
+    "subtype": "A-3",
+    "summary": "感覚派グラインダー。数理語彙は薄いが経験則で強い。スケアカードの使い方が人間っぽい。",
+    "study_maturity": "M4",
+    "temperament": "passive",
+    "adaptation_level": "light",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.1,
+      "practical": 0.55,
+      "full_realistic": 0.35
+    },
+    "solver_fidelity_preflop": 0.613,
+    "postflop_avg_ev_loss_bb100": 0.645,
+    "target_stats": {
+      "VPIP": 23.1,
+      "PFR": 21.4,
+      "three_bet_pct": 7.1,
+      "AF": 2.93,
+      "WTSD": 26.3,
+      "fold_to_flop_bet": 29.6,
+      "fold_to_turn_bet": 30.4,
+      "fold_to_river_bet": 40.0
+    },
+    "style_notes": [
+      "細部はsolver非整合",
+      "scare card活用",
+      "経験則ベース"
+    ],
+    "primary_leaks": [
+      "サイズ選択が経験則偏重",
+      "solver整合性はA1/A2未満"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.91,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.09,
+      "bb_defend_bias": 0.03
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.06,
+      "cbet_bias_wet": 0.1,
+      "xr_bias": -0.01,
+      "turn_barrel_bias": -0.01,
+      "river_bluff_bias": -0.04,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P029",
+    "display_name": "Ema",
+    "cluster_code": "B1",
+    "cluster_name": "RisingScholar",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "伸びる優等生。あと10万ハンドでAdvanced入り候補。プリフロップはかなり整っている。",
+    "study_maturity": "M4",
+    "temperament": "aggressive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.35,
+      "practical": 0.45,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.786,
+    "postflop_avg_ev_loss_bb100": 0.463,
+    "target_stats": {
+      "VPIP": 23.5,
+      "PFR": 19.5,
+      "three_bet_pct": 6.7,
+      "AF": 2.23,
+      "WTSD": 26.7,
+      "fold_to_flop_bet": 21.3,
+      "fold_to_turn_bet": 43.4,
+      "fold_to_river_bet": 53.0
+    },
+    "style_notes": [
+      "プリフロップ整備済み",
+      "riverだけ甘い",
+      "あと10万ハンドで上級候補"
+    ],
+    "primary_leaks": [
+      "monotone/pairedで精度低下",
+      "river thin value不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.99,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": -0.02,
+      "bb_defend_bias": 0.04
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.17,
+      "cbet_bias_wet": -0.17,
+      "xr_bias": 0.03,
+      "turn_barrel_bias": 0.07,
+      "river_bluff_bias": -0.05,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P030",
+    "display_name": "Koharu",
+    "cluster_code": "B1",
+    "cluster_name": "RisingScholar",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "伸びる優等生。あと10万ハンドでAdvanced入り候補。プリフロップはかなり整っている。",
+    "study_maturity": "M4",
+    "temperament": "curious",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.35,
+      "practical": 0.45,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.815,
+    "postflop_avg_ev_loss_bb100": 0.48,
+    "target_stats": {
+      "VPIP": 23.0,
+      "PFR": 19.0,
+      "three_bet_pct": 7.8,
+      "AF": 2.89,
+      "WTSD": 26.3,
+      "fold_to_flop_bet": 33.2,
+      "fold_to_turn_bet": 41.0,
+      "fold_to_river_bet": 47.9
+    },
+    "style_notes": [
+      "プリフロップ整備済み",
+      "あと10万ハンドで上級候補",
+      "riverだけ甘い"
+    ],
+    "primary_leaks": [
+      "monotone/pairedで精度低下",
+      "turn barrel選定が甘い"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.83,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": 0.22,
+      "bb_defend_bias": 0.14
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.2,
+      "cbet_bias_wet": 0.14,
+      "xr_bias": -0.02,
+      "turn_barrel_bias": -0.22,
+      "river_bluff_bias": -0.04,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P031",
+    "display_name": "Asahi",
+    "cluster_code": "B1",
+    "cluster_name": "RisingScholar",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "伸びる優等生。あと10万ハンドでAdvanced入り候補。プリフロップはかなり整っている。",
+    "study_maturity": "M4",
+    "temperament": "passive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.35,
+      "practical": 0.45,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.83,
+    "postflop_avg_ev_loss_bb100": 0.568,
+    "target_stats": {
+      "VPIP": 23.3,
+      "PFR": 18.2,
+      "three_bet_pct": 7.0,
+      "AF": 2.3,
+      "WTSD": 26.2,
+      "fold_to_flop_bet": 20.4,
+      "fold_to_turn_bet": 38.1,
+      "fold_to_river_bet": 52.4
+    },
+    "style_notes": [
+      "プリフロップ整備済み",
+      "riverだけ甘い",
+      "あと10万ハンドで上級候補"
+    ],
+    "primary_leaks": [
+      "turn barrel選定が甘い",
+      "river thin value不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.82,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": -0.02,
+      "bb_defend_bias": -0.28
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.13,
+      "cbet_bias_wet": -0.03,
+      "xr_bias": 0.09,
+      "turn_barrel_bias": 0.0,
+      "river_bluff_bias": -0.19,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P032",
+    "display_name": "Raito",
+    "cluster_code": "B1",
+    "cluster_name": "RisingScholar",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "伸びる優等生。あと10万ハンドでAdvanced入り候補。プリフロップはかなり整っている。",
+    "study_maturity": "M4",
+    "temperament": "curious",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.35,
+      "practical": 0.45,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.83,
+    "postflop_avg_ev_loss_bb100": 0.739,
+    "target_stats": {
+      "VPIP": 22.7,
+      "PFR": 19.7,
+      "three_bet_pct": 7.3,
+      "AF": 2.94,
+      "WTSD": 27.0,
+      "fold_to_flop_bet": 23.9,
+      "fold_to_turn_bet": 40.6,
+      "fold_to_river_bet": 45.5
+    },
+    "style_notes": [
+      "プリフロップ整備済み",
+      "あと10万ハンドで上級候補",
+      "riverだけ甘い"
+    ],
+    "primary_leaks": [
+      "river thin value不足",
+      "monotone/pairedで精度低下"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.01,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": 0.3,
+      "bb_defend_bias": -0.06
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.14,
+      "cbet_bias_wet": -0.01,
+      "xr_bias": -0.06,
+      "turn_barrel_bias": 0.03,
+      "river_bluff_bias": -0.02,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P033",
+    "display_name": "Tsubasa",
+    "cluster_code": "B1",
+    "cluster_name": "RisingScholar",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "伸びる優等生。あと10万ハンドでAdvanced入り候補。プリフロップはかなり整っている。",
+    "study_maturity": "M4",
+    "temperament": "aggressive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.35,
+      "practical": 0.45,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.793,
+    "postflop_avg_ev_loss_bb100": 0.493,
+    "target_stats": {
+      "VPIP": 24.6,
+      "PFR": 20.9,
+      "three_bet_pct": 7.0,
+      "AF": 2.51,
+      "WTSD": 28.4,
+      "fold_to_flop_bet": 26.6,
+      "fold_to_turn_bet": 42.6,
+      "fold_to_river_bet": 44.9
+    },
+    "style_notes": [
+      "あと10万ハンドで上級候補",
+      "プリフロップ整備済み",
+      "riverだけ甘い"
+    ],
+    "primary_leaks": [
+      "turn barrel選定が甘い",
+      "monotone/pairedで精度低下"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.93,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": -0.1,
+      "bb_defend_bias": -0.29
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.14,
+      "cbet_bias_wet": -0.21,
+      "xr_bias": 0.16,
+      "turn_barrel_bias": -0.24,
+      "river_bluff_bias": -0.26,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P034",
+    "display_name": "Yuna",
+    "cluster_code": "B1",
+    "cluster_name": "RisingScholar",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "伸びる優等生。あと10万ハンドでAdvanced入り候補。プリフロップはかなり整っている。",
+    "study_maturity": "M4",
+    "temperament": "calm",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.35,
+      "practical": 0.45,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.828,
+    "postflop_avg_ev_loss_bb100": 0.734,
+    "target_stats": {
+      "VPIP": 23.4,
+      "PFR": 20.9,
+      "three_bet_pct": 7.2,
+      "AF": 2.75,
+      "WTSD": 27.6,
+      "fold_to_flop_bet": 32.0,
+      "fold_to_turn_bet": 34.1,
+      "fold_to_river_bet": 43.7
+    },
+    "style_notes": [
+      "プリフロップ整備済み",
+      "あと10万ハンドで上級候補",
+      "riverだけ甘い"
+    ],
+    "primary_leaks": [
+      "turn barrel選定が甘い",
+      "river thin value不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.86,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": 0.25,
+      "bb_defend_bias": 0.25
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.1,
+      "cbet_bias_wet": -0.05,
+      "xr_bias": -0.16,
+      "turn_barrel_bias": 0.07,
+      "river_bluff_bias": 0.17,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P035",
+    "display_name": "Moka",
+    "cluster_code": "B1",
+    "cluster_name": "RisingScholar",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "伸びる優等生。あと10万ハンドでAdvanced入り候補。プリフロップはかなり整っている。",
+    "study_maturity": "M4",
+    "temperament": "balanced",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.35,
+      "practical": 0.45,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.79,
+    "postflop_avg_ev_loss_bb100": 0.416,
+    "target_stats": {
+      "VPIP": 24.1,
+      "PFR": 20.7,
+      "three_bet_pct": 6.6,
+      "AF": 2.84,
+      "WTSD": 26.2,
+      "fold_to_flop_bet": 27.4,
+      "fold_to_turn_bet": 37.1,
+      "fold_to_river_bet": 52.3
+    },
+    "style_notes": [
+      "あと10万ハンドで上級候補",
+      "プリフロップ整備済み",
+      "riverだけ甘い"
+    ],
+    "primary_leaks": [
+      "monotone/pairedで精度低下",
+      "river thin value不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.92,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": -0.21,
+      "bb_defend_bias": -0.07
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.1,
+      "cbet_bias_wet": -0.14,
+      "xr_bias": -0.2,
+      "turn_barrel_bias": 0.15,
+      "river_bluff_bias": 0.19,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P036",
+    "display_name": "Ayaka",
+    "cluster_code": "B1",
+    "cluster_name": "RisingScholar",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "伸びる優等生。あと10万ハンドでAdvanced入り候補。プリフロップはかなり整っている。",
+    "study_maturity": "M4",
+    "temperament": "calm",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.35,
+      "practical": 0.45,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.78,
+    "postflop_avg_ev_loss_bb100": 0.73,
+    "target_stats": {
+      "VPIP": 23.3,
+      "PFR": 19.0,
+      "three_bet_pct": 7.7,
+      "AF": 2.71,
+      "WTSD": 26.7,
+      "fold_to_flop_bet": 22.8,
+      "fold_to_turn_bet": 34.2,
+      "fold_to_river_bet": 46.7
+    },
+    "style_notes": [
+      "プリフロップ整備済み",
+      "あと10万ハンドで上級候補",
+      "riverだけ甘い"
+    ],
+    "primary_leaks": [
+      "river thin value不足",
+      "monotone/pairedで精度低下"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.05,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": -0.29,
+      "bb_defend_bias": 0.15
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.04,
+      "cbet_bias_wet": -0.25,
+      "xr_bias": 0.15,
+      "turn_barrel_bias": 0.14,
+      "river_bluff_bias": 0.23,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P037",
+    "display_name": "Chihiro",
+    "cluster_code": "B1",
+    "cluster_name": "RisingScholar",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "伸びる優等生。あと10万ハンドでAdvanced入り候補。プリフロップはかなり整っている。",
+    "study_maturity": "M4",
+    "temperament": "aggressive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.35,
+      "practical": 0.45,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.78,
+    "postflop_avg_ev_loss_bb100": 0.69,
+    "target_stats": {
+      "VPIP": 24.3,
+      "PFR": 18.7,
+      "three_bet_pct": 8.1,
+      "AF": 2.38,
+      "WTSD": 25.8,
+      "fold_to_flop_bet": 30.7,
+      "fold_to_turn_bet": 38.9,
+      "fold_to_river_bet": 40.5
+    },
+    "style_notes": [
+      "あと10万ハンドで上級候補",
+      "riverだけ甘い",
+      "プリフロップ整備済み"
+    ],
+    "primary_leaks": [
+      "turn barrel選定が甘い",
+      "monotone/pairedで精度低下"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.94,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": -0.22,
+      "bb_defend_bias": 0.2
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.07,
+      "cbet_bias_wet": -0.06,
+      "xr_bias": -0.12,
+      "turn_barrel_bias": 0.14,
+      "river_bluff_bias": 0.18,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P038",
+    "display_name": "Kei",
+    "cluster_code": "B1",
+    "cluster_name": "RisingScholar",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "伸びる優等生。あと10万ハンドでAdvanced入り候補。プリフロップはかなり整っている。",
+    "study_maturity": "M4",
+    "temperament": "ego-driven",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.35,
+      "practical": 0.45,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.837,
+    "postflop_avg_ev_loss_bb100": 0.483,
+    "target_stats": {
+      "VPIP": 23.5,
+      "PFR": 18.8,
+      "three_bet_pct": 6.8,
+      "AF": 2.93,
+      "WTSD": 28.8,
+      "fold_to_flop_bet": 32.2,
+      "fold_to_turn_bet": 40.9,
+      "fold_to_river_bet": 46.4
+    },
+    "style_notes": [
+      "プリフロップ整備済み",
+      "riverだけ甘い",
+      "あと10万ハンドで上級候補"
+    ],
+    "primary_leaks": [
+      "river thin value不足",
+      "turn barrel選定が甘い"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.82,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": -0.29,
+      "bb_defend_bias": -0.03
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.02,
+      "cbet_bias_wet": 0.05,
+      "xr_bias": 0.07,
+      "turn_barrel_bias": 0.04,
+      "river_bluff_bias": 0.14,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P039",
+    "display_name": "Mao",
+    "cluster_code": "B2",
+    "cluster_name": "PreflopStrongPostWeak",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "プリフロップ秀才、ポスト弱者。レンジ暗記は強いがturn/riverで受け身。",
+    "study_maturity": "M3",
+    "temperament": "calm",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.35,
+      "full_realistic": 0.25
+    },
+    "solver_fidelity_preflop": 0.795,
+    "postflop_avg_ev_loss_bb100": 0.806,
+    "target_stats": {
+      "VPIP": 23.0,
+      "PFR": 18.4,
+      "three_bet_pct": 7.2,
+      "AF": 2.46,
+      "WTSD": 28.6,
+      "fold_to_flop_bet": 28.9,
+      "fold_to_turn_bet": 35.4,
+      "fold_to_river_bet": 50.6
+    },
+    "style_notes": [
+      "レンジ暗記は強い",
+      "勝ち切れない中級",
+      "turnで受け身"
+    ],
+    "primary_leaks": [
+      "value取り逃し",
+      "river bluff-catch過多"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.04,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": 0.3,
+      "bb_defend_bias": -0.28
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.11,
+      "cbet_bias_wet": -0.01,
+      "xr_bias": -0.04,
+      "turn_barrel_bias": -0.06,
+      "river_bluff_bias": 0.22,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P040",
+    "display_name": "Nanami",
+    "cluster_code": "B2",
+    "cluster_name": "PreflopStrongPostWeak",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "プリフロップ秀才、ポスト弱者。レンジ暗記は強いがturn/riverで受け身。",
+    "study_maturity": "M3",
+    "temperament": "ego-driven",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.35,
+      "full_realistic": 0.25
+    },
+    "solver_fidelity_preflop": 0.777,
+    "postflop_avg_ev_loss_bb100": 0.973,
+    "target_stats": {
+      "VPIP": 23.2,
+      "PFR": 17.5,
+      "three_bet_pct": 6.8,
+      "AF": 1.87,
+      "WTSD": 29.4,
+      "fold_to_flop_bet": 20.5,
+      "fold_to_turn_bet": 33.9,
+      "fold_to_river_bet": 46.0
+    },
+    "style_notes": [
+      "turnで受け身",
+      "レンジ暗記は強い",
+      "勝ち切れない中級"
+    ],
+    "primary_leaks": [
+      "value取り逃し",
+      "river bluff-catch過多"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.82,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": -0.19,
+      "bb_defend_bias": -0.28
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.14,
+      "cbet_bias_wet": -0.05,
+      "xr_bias": 0.07,
+      "turn_barrel_bias": 0.07,
+      "river_bluff_bias": 0.01,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P041",
+    "display_name": "Kanna",
+    "cluster_code": "B2",
+    "cluster_name": "PreflopStrongPostWeak",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "プリフロップ秀才、ポスト弱者。レンジ暗記は強いがturn/riverで受け身。",
+    "study_maturity": "M3",
+    "temperament": "calm",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.35,
+      "full_realistic": 0.25
+    },
+    "solver_fidelity_preflop": 0.809,
+    "postflop_avg_ev_loss_bb100": 0.564,
+    "target_stats": {
+      "VPIP": 23.4,
+      "PFR": 17.7,
+      "three_bet_pct": 6.3,
+      "AF": 2.2,
+      "WTSD": 27.3,
+      "fold_to_flop_bet": 23.0,
+      "fold_to_turn_bet": 41.9,
+      "fold_to_river_bet": 43.9
+    },
+    "style_notes": [
+      "勝ち切れない中級",
+      "レンジ暗記は強い",
+      "turnで受け身"
+    ],
+    "primary_leaks": [
+      "turn underbluff",
+      "value取り逃し"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.05,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": -0.15,
+      "bb_defend_bias": -0.25
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.06,
+      "cbet_bias_wet": -0.24,
+      "xr_bias": -0.19,
+      "turn_barrel_bias": 0.14,
+      "river_bluff_bias": -0.21,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P042",
+    "display_name": "Sena",
+    "cluster_code": "B2",
+    "cluster_name": "PreflopStrongPostWeak",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "プリフロップ秀才、ポスト弱者。レンジ暗記は強いがturn/riverで受け身。",
+    "study_maturity": "M3",
+    "temperament": "calm",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.35,
+      "full_realistic": 0.25
+    },
+    "solver_fidelity_preflop": 0.783,
+    "postflop_avg_ev_loss_bb100": 0.878,
+    "target_stats": {
+      "VPIP": 21.5,
+      "PFR": 17.2,
+      "three_bet_pct": 7.5,
+      "AF": 2.17,
+      "WTSD": 30.7,
+      "fold_to_flop_bet": 27.2,
+      "fold_to_turn_bet": 29.7,
+      "fold_to_river_bet": 47.1
+    },
+    "style_notes": [
+      "turnで受け身",
+      "レンジ暗記は強い",
+      "勝ち切れない中級"
+    ],
+    "primary_leaks": [
+      "value取り逃し",
+      "turn underbluff"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.96,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": -0.26,
+      "bb_defend_bias": -0.06
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.04,
+      "cbet_bias_wet": 0.06,
+      "xr_bias": -0.0,
+      "turn_barrel_bias": 0.2,
+      "river_bluff_bias": -0.31,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P043",
+    "display_name": "Rikuo",
+    "cluster_code": "B2",
+    "cluster_name": "PreflopStrongPostWeak",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "プリフロップ秀才、ポスト弱者。レンジ暗記は強いがturn/riverで受け身。",
+    "study_maturity": "M3",
+    "temperament": "aggressive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.35,
+      "full_realistic": 0.25
+    },
+    "solver_fidelity_preflop": 0.769,
+    "postflop_avg_ev_loss_bb100": 0.997,
+    "target_stats": {
+      "VPIP": 22.8,
+      "PFR": 17.2,
+      "three_bet_pct": 6.6,
+      "AF": 2.24,
+      "WTSD": 29.7,
+      "fold_to_flop_bet": 27.4,
+      "fold_to_turn_bet": 35.3,
+      "fold_to_river_bet": 48.9
+    },
+    "style_notes": [
+      "turnで受け身",
+      "レンジ暗記は強い",
+      "勝ち切れない中級"
+    ],
+    "primary_leaks": [
+      "turn underbluff",
+      "value取り逃し"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.91,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": -0.05,
+      "bb_defend_bias": 0.15
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.04,
+      "cbet_bias_wet": 0.08,
+      "xr_bias": -0.07,
+      "turn_barrel_bias": -0.09,
+      "river_bluff_bias": -0.2,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P044",
+    "display_name": "Touma",
+    "cluster_code": "B2",
+    "cluster_name": "PreflopStrongPostWeak",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "プリフロップ秀才、ポスト弱者。レンジ暗記は強いがturn/riverで受け身。",
+    "study_maturity": "M3",
+    "temperament": "passive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.35,
+      "full_realistic": 0.25
+    },
+    "solver_fidelity_preflop": 0.806,
+    "postflop_avg_ev_loss_bb100": 0.896,
+    "target_stats": {
+      "VPIP": 23.8,
+      "PFR": 17.2,
+      "three_bet_pct": 7.7,
+      "AF": 1.87,
+      "WTSD": 27.5,
+      "fold_to_flop_bet": 27.8,
+      "fold_to_turn_bet": 37.4,
+      "fold_to_river_bet": 48.1
+    },
+    "style_notes": [
+      "勝ち切れない中級",
+      "レンジ暗記は強い",
+      "turnで受け身"
+    ],
+    "primary_leaks": [
+      "river bluff-catch過多",
+      "value取り逃し"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.02,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": -0.27,
+      "bb_defend_bias": -0.18
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.08,
+      "cbet_bias_wet": -0.2,
+      "xr_bias": 0.0,
+      "turn_barrel_bias": -0.17,
+      "river_bluff_bias": -0.06,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P045",
+    "display_name": "Haruya",
+    "cluster_code": "B2",
+    "cluster_name": "PreflopStrongPostWeak",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "プリフロップ秀才、ポスト弱者。レンジ暗記は強いがturn/riverで受け身。",
+    "study_maturity": "M3",
+    "temperament": "aggressive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.35,
+      "full_realistic": 0.25
+    },
+    "solver_fidelity_preflop": 0.816,
+    "postflop_avg_ev_loss_bb100": 0.986,
+    "target_stats": {
+      "VPIP": 23.5,
+      "PFR": 18.1,
+      "three_bet_pct": 7.5,
+      "AF": 2.2,
+      "WTSD": 31.0,
+      "fold_to_flop_bet": 31.5,
+      "fold_to_turn_bet": 37.8,
+      "fold_to_river_bet": 49.6
+    },
+    "style_notes": [
+      "勝ち切れない中級",
+      "turnで受け身",
+      "レンジ暗記は強い"
+    ],
+    "primary_leaks": [
+      "river bluff-catch過多",
+      "turn underbluff"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.85,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": 0.16,
+      "bb_defend_bias": 0.2
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.06,
+      "cbet_bias_wet": -0.17,
+      "xr_bias": -0.14,
+      "turn_barrel_bias": 0.08,
+      "river_bluff_bias": -0.31,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P046",
+    "display_name": "Mizuki",
+    "cluster_code": "B2",
+    "cluster_name": "PreflopStrongPostWeak",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "プリフロップ秀才、ポスト弱者。レンジ暗記は強いがturn/riverで受け身。",
+    "study_maturity": "M3",
+    "temperament": "calm",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.35,
+      "full_realistic": 0.25
+    },
+    "solver_fidelity_preflop": 0.805,
+    "postflop_avg_ev_loss_bb100": 0.877,
+    "target_stats": {
+      "VPIP": 23.2,
+      "PFR": 17.6,
+      "three_bet_pct": 6.8,
+      "AF": 2.04,
+      "WTSD": 28.9,
+      "fold_to_flop_bet": 27.9,
+      "fold_to_turn_bet": 29.4,
+      "fold_to_river_bet": 38.9
+    },
+    "style_notes": [
+      "勝ち切れない中級",
+      "turnで受け身",
+      "レンジ暗記は強い"
+    ],
+    "primary_leaks": [
+      "turn underbluff",
+      "river bluff-catch過多"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.91,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": -0.01,
+      "bb_defend_bias": -0.08
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.09,
+      "cbet_bias_wet": 0.09,
+      "xr_bias": -0.15,
+      "turn_barrel_bias": -0.04,
+      "river_bluff_bias": -0.18,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P047",
+    "display_name": "Aina",
+    "cluster_code": "B2",
+    "cluster_name": "PreflopStrongPostWeak",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "プリフロップ秀才、ポスト弱者。レンジ暗記は強いがturn/riverで受け身。",
+    "study_maturity": "M3",
+    "temperament": "ego-driven",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.35,
+      "full_realistic": 0.25
+    },
+    "solver_fidelity_preflop": 0.767,
+    "postflop_avg_ev_loss_bb100": 0.566,
+    "target_stats": {
+      "VPIP": 23.0,
+      "PFR": 17.1,
+      "three_bet_pct": 6.8,
+      "AF": 2.22,
+      "WTSD": 27.0,
+      "fold_to_flop_bet": 21.9,
+      "fold_to_turn_bet": 32.1,
+      "fold_to_river_bet": 43.9
+    },
+    "style_notes": [
+      "turnで受け身",
+      "勝ち切れない中級",
+      "レンジ暗記は強い"
+    ],
+    "primary_leaks": [
+      "river bluff-catch過多",
+      "turn underbluff"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.83,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": 0.12,
+      "bb_defend_bias": -0.05
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.13,
+      "cbet_bias_wet": 0.11,
+      "xr_bias": -0.17,
+      "turn_barrel_bias": 0.18,
+      "river_bluff_bias": -0.32,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P048",
+    "display_name": "Remi",
+    "cluster_code": "B3",
+    "cluster_name": "AggroExperimenter",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "アグレ実験家。性格が前のめりで、SB赤字が大きくなりやすい。",
+    "study_maturity": "M3",
+    "temperament": "curious",
+    "adaptation_level": "light",
+    "sb_strategy_style": "raise_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.2,
+      "practical": 0.45,
+      "full_realistic": 0.35
+    },
+    "solver_fidelity_preflop": 0.73,
+    "postflop_avg_ev_loss_bb100": 0.619,
+    "target_stats": {
+      "VPIP": 27.7,
+      "PFR": 22.4,
+      "three_bet_pct": 8.9,
+      "AF": 3.49,
+      "WTSD": 26.5,
+      "fold_to_flop_bet": 18.2,
+      "fold_to_turn_bet": 27.9,
+      "fold_to_river_bet": 45.2
+    },
+    "style_notes": [
+      "SB赤字が出やすい",
+      "XR多め",
+      "アグレ実験好き"
+    ],
+    "primary_leaks": [
+      "SB loss過大",
+      "wet board overbluff"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.91,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": -0.15,
+      "bb_defend_bias": 0.0
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.01,
+      "cbet_bias_wet": -0.07,
+      "xr_bias": -0.08,
+      "turn_barrel_bias": -0.08,
+      "river_bluff_bias": -0.15,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P049",
+    "display_name": "Saki",
+    "cluster_code": "B3",
+    "cluster_name": "AggroExperimenter",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "アグレ実験家。性格が前のめりで、SB赤字が大きくなりやすい。",
+    "study_maturity": "M3",
+    "temperament": "calm",
+    "adaptation_level": "light",
+    "sb_strategy_style": "raise_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.2,
+      "practical": 0.45,
+      "full_realistic": 0.35
+    },
+    "solver_fidelity_preflop": 0.767,
+    "postflop_avg_ev_loss_bb100": 1.041,
+    "target_stats": {
+      "VPIP": 26.0,
+      "PFR": 19.5,
+      "three_bet_pct": 8.8,
+      "AF": 3.89,
+      "WTSD": 24.7,
+      "fold_to_flop_bet": 25.3,
+      "fold_to_turn_bet": 26.8,
+      "fold_to_river_bet": 36.1
+    },
+    "style_notes": [
+      "XR多め",
+      "アグレ実験好き",
+      "SB赤字が出やすい"
+    ],
+    "primary_leaks": [
+      "SB loss過大",
+      "wet board overbluff"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.84,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": -0.0,
+      "bb_defend_bias": 0.1
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.1,
+      "cbet_bias_wet": -0.05,
+      "xr_bias": 0.17,
+      "turn_barrel_bias": 0.03,
+      "river_bluff_bias": 0.03,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P050",
+    "display_name": "Haruhi",
+    "cluster_code": "B3",
+    "cluster_name": "AggroExperimenter",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "アグレ実験家。性格が前のめりで、SB赤字が大きくなりやすい。",
+    "study_maturity": "M3",
+    "temperament": "passive",
+    "adaptation_level": "light",
+    "sb_strategy_style": "raise_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.2,
+      "practical": 0.45,
+      "full_realistic": 0.35
+    },
+    "solver_fidelity_preflop": 0.751,
+    "postflop_avg_ev_loss_bb100": 0.761,
+    "target_stats": {
+      "VPIP": 25.3,
+      "PFR": 20.8,
+      "three_bet_pct": 8.7,
+      "AF": 3.56,
+      "WTSD": 27.0,
+      "fold_to_flop_bet": 18.7,
+      "fold_to_turn_bet": 29.5,
+      "fold_to_river_bet": 34.5
+    },
+    "style_notes": [
+      "アグレ実験好き",
+      "XR多め",
+      "SB赤字が出やすい"
+    ],
+    "primary_leaks": [
+      "XR過多",
+      "SB loss過大"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.92,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": 0.27,
+      "bb_defend_bias": 0.09
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.18,
+      "cbet_bias_wet": 0.16,
+      "xr_bias": 0.03,
+      "turn_barrel_bias": -0.16,
+      "river_bluff_bias": 0.01,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P051",
+    "display_name": "Daichi",
+    "cluster_code": "B3",
+    "cluster_name": "AggroExperimenter",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "アグレ実験家。性格が前のめりで、SB赤字が大きくなりやすい。",
+    "study_maturity": "M3",
+    "temperament": "calm",
+    "adaptation_level": "light",
+    "sb_strategy_style": "raise_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.2,
+      "practical": 0.45,
+      "full_realistic": 0.35
+    },
+    "solver_fidelity_preflop": 0.758,
+    "postflop_avg_ev_loss_bb100": 0.573,
+    "target_stats": {
+      "VPIP": 25.8,
+      "PFR": 22.2,
+      "three_bet_pct": 9.6,
+      "AF": 3.98,
+      "WTSD": 23.4,
+      "fold_to_flop_bet": 24.4,
+      "fold_to_turn_bet": 35.9,
+      "fold_to_river_bet": 41.3
+    },
+    "style_notes": [
+      "アグレ実験好き",
+      "XR多め",
+      "SB赤字が出やすい"
+    ],
+    "primary_leaks": [
+      "SB loss過大",
+      "wet board overbluff"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.9,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": 0.11,
+      "bb_defend_bias": -0.32
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.05,
+      "cbet_bias_wet": -0.1,
+      "xr_bias": -0.07,
+      "turn_barrel_bias": 0.03,
+      "river_bluff_bias": -0.12,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P052",
+    "display_name": "Hayato",
+    "cluster_code": "B3",
+    "cluster_name": "AggroExperimenter",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "アグレ実験家。性格が前のめりで、SB赤字が大きくなりやすい。",
+    "study_maturity": "M3",
+    "temperament": "passive",
+    "adaptation_level": "light",
+    "sb_strategy_style": "raise_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.2,
+      "practical": 0.45,
+      "full_realistic": 0.35
+    },
+    "solver_fidelity_preflop": 0.76,
+    "postflop_avg_ev_loss_bb100": 1.1,
+    "target_stats": {
+      "VPIP": 27.4,
+      "PFR": 22.9,
+      "three_bet_pct": 9.0,
+      "AF": 2.98,
+      "WTSD": 23.4,
+      "fold_to_flop_bet": 20.8,
+      "fold_to_turn_bet": 31.9,
+      "fold_to_river_bet": 43.3
+    },
+    "style_notes": [
+      "SB赤字が出やすい",
+      "XR多め",
+      "アグレ実験好き"
+    ],
+    "primary_leaks": [
+      "SB loss過大",
+      "XR過多"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.94,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": 0.17,
+      "bb_defend_bias": 0.14
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.07,
+      "cbet_bias_wet": 0.12,
+      "xr_bias": 0.1,
+      "turn_barrel_bias": 0.09,
+      "river_bluff_bias": -0.03,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P053",
+    "display_name": "Kakeru",
+    "cluster_code": "B3",
+    "cluster_name": "AggroExperimenter",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "アグレ実験家。性格が前のめりで、SB赤字が大きくなりやすい。",
+    "study_maturity": "M3",
+    "temperament": "ego-driven",
+    "adaptation_level": "light",
+    "sb_strategy_style": "raise_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.2,
+      "practical": 0.45,
+      "full_realistic": 0.35
+    },
+    "solver_fidelity_preflop": 0.738,
+    "postflop_avg_ev_loss_bb100": 0.686,
+    "target_stats": {
+      "VPIP": 25.4,
+      "PFR": 20.5,
+      "three_bet_pct": 8.0,
+      "AF": 3.06,
+      "WTSD": 27.7,
+      "fold_to_flop_bet": 19.2,
+      "fold_to_turn_bet": 24.9,
+      "fold_to_river_bet": 45.8
+    },
+    "style_notes": [
+      "XR多め",
+      "SB赤字が出やすい",
+      "アグレ実験好き"
+    ],
+    "primary_leaks": [
+      "wet board overbluff",
+      "SB loss過大"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.02,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": -0.22,
+      "bb_defend_bias": -0.12
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.14,
+      "cbet_bias_wet": 0.12,
+      "xr_bias": 0.11,
+      "turn_barrel_bias": 0.15,
+      "river_bluff_bias": -0.25,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P054",
+    "display_name": "Naoki",
+    "cluster_code": "B3",
+    "cluster_name": "AggroExperimenter",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "アグレ実験家。性格が前のめりで、SB赤字が大きくなりやすい。",
+    "study_maturity": "M3",
+    "temperament": "calm",
+    "adaptation_level": "light",
+    "sb_strategy_style": "raise_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.2,
+      "practical": 0.45,
+      "full_realistic": 0.35
+    },
+    "solver_fidelity_preflop": 0.77,
+    "postflop_avg_ev_loss_bb100": 0.819,
+    "target_stats": {
+      "VPIP": 25.6,
+      "PFR": 21.7,
+      "three_bet_pct": 8.1,
+      "AF": 3.33,
+      "WTSD": 24.4,
+      "fold_to_flop_bet": 22.8,
+      "fold_to_turn_bet": 27.7,
+      "fold_to_river_bet": 45.3
+    },
+    "style_notes": [
+      "SB赤字が出やすい",
+      "XR多め",
+      "アグレ実験好き"
+    ],
+    "primary_leaks": [
+      "SB loss過大",
+      "wet board overbluff"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.99,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": 0.0,
+      "bb_defend_bias": -0.1
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.14,
+      "cbet_bias_wet": -0.16,
+      "xr_bias": 0.04,
+      "turn_barrel_bias": 0.19,
+      "river_bluff_bias": -0.32,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P055",
+    "display_name": "Masato",
+    "cluster_code": "B3",
+    "cluster_name": "AggroExperimenter",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "アグレ実験家。性格が前のめりで、SB赤字が大きくなりやすい。",
+    "study_maturity": "M3",
+    "temperament": "aggressive",
+    "adaptation_level": "light",
+    "sb_strategy_style": "raise_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.2,
+      "practical": 0.45,
+      "full_realistic": 0.35
+    },
+    "solver_fidelity_preflop": 0.772,
+    "postflop_avg_ev_loss_bb100": 0.714,
+    "target_stats": {
+      "VPIP": 26.2,
+      "PFR": 19.4,
+      "three_bet_pct": 9.6,
+      "AF": 3.82,
+      "WTSD": 24.4,
+      "fold_to_flop_bet": 26.1,
+      "fold_to_turn_bet": 25.8,
+      "fold_to_river_bet": 40.1
+    },
+    "style_notes": [
+      "アグレ実験好き",
+      "XR多め",
+      "SB赤字が出やすい"
+    ],
+    "primary_leaks": [
+      "SB loss過大",
+      "XR過多"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.81,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": -0.08,
+      "bb_defend_bias": -0.12
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.17,
+      "cbet_bias_wet": -0.15,
+      "xr_bias": -0.07,
+      "turn_barrel_bias": -0.2,
+      "river_bluff_bias": 0.08,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P056",
+    "display_name": "Souta",
+    "cluster_code": "B4",
+    "cluster_name": "CautiousImprover",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "慎重改善型。大事故は少ないが、3bet不足・BB defend不足で勝ち切れない。",
+    "study_maturity": "M3",
+    "temperament": "balanced",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.3,
+      "practical": 0.5,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.751,
+    "postflop_avg_ev_loss_bb100": 0.697,
+    "target_stats": {
+      "VPIP": 18.6,
+      "PFR": 15.1,
+      "three_bet_pct": 6.2,
+      "AF": 2.19,
+      "WTSD": 24.7,
+      "fold_to_flop_bet": 28.1,
+      "fold_to_turn_bet": 37.0,
+      "fold_to_river_bet": 48.3
+    },
+    "style_notes": [
+      "3bet不足",
+      "慎重",
+      "大事故は少ない"
+    ],
+    "primary_leaks": [
+      "3bet不足",
+      "large/overbet不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.99,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": -0.12,
+      "bb_defend_bias": -0.32
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.03,
+      "cbet_bias_wet": 0.11,
+      "xr_bias": -0.02,
+      "turn_barrel_bias": -0.19,
+      "river_bluff_bias": 0.19,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P057",
+    "display_name": "Manami",
+    "cluster_code": "B4",
+    "cluster_name": "CautiousImprover",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "慎重改善型。大事故は少ないが、3bet不足・BB defend不足で勝ち切れない。",
+    "study_maturity": "M3",
+    "temperament": "passive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.3,
+      "practical": 0.5,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.704,
+    "postflop_avg_ev_loss_bb100": 0.679,
+    "target_stats": {
+      "VPIP": 20.1,
+      "PFR": 15.0,
+      "three_bet_pct": 4.8,
+      "AF": 2.0,
+      "WTSD": 27.1,
+      "fold_to_flop_bet": 34.6,
+      "fold_to_turn_bet": 37.0,
+      "fold_to_river_bet": 57.7
+    },
+    "style_notes": [
+      "3bet不足",
+      "慎重",
+      "大事故は少ない"
+    ],
+    "primary_leaks": [
+      "overfold",
+      "3bet不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.02,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.08,
+      "bb_defend_bias": 0.24
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.1,
+      "cbet_bias_wet": -0.24,
+      "xr_bias": 0.12,
+      "turn_barrel_bias": -0.08,
+      "river_bluff_bias": 0.09,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P058",
+    "display_name": "Rena",
+    "cluster_code": "B4",
+    "cluster_name": "CautiousImprover",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "慎重改善型。大事故は少ないが、3bet不足・BB defend不足で勝ち切れない。",
+    "study_maturity": "M3",
+    "temperament": "ego-driven",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.3,
+      "practical": 0.5,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.698,
+    "postflop_avg_ev_loss_bb100": 0.879,
+    "target_stats": {
+      "VPIP": 20.9,
+      "PFR": 15.3,
+      "three_bet_pct": 4.6,
+      "AF": 2.08,
+      "WTSD": 28.1,
+      "fold_to_flop_bet": 32.6,
+      "fold_to_turn_bet": 44.3,
+      "fold_to_river_bet": 53.2
+    },
+    "style_notes": [
+      "慎重",
+      "3bet不足",
+      "大事故は少ない"
+    ],
+    "primary_leaks": [
+      "large/overbet不足",
+      "overfold"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.87,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.17,
+      "bb_defend_bias": 0.18
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.07,
+      "cbet_bias_wet": -0.11,
+      "xr_bias": -0.04,
+      "turn_barrel_bias": 0.16,
+      "river_bluff_bias": -0.07,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P059",
+    "display_name": "Mina",
+    "cluster_code": "B4",
+    "cluster_name": "CautiousImprover",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "慎重改善型。大事故は少ないが、3bet不足・BB defend不足で勝ち切れない。",
+    "study_maturity": "M3",
+    "temperament": "passive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.3,
+      "practical": 0.5,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.692,
+    "postflop_avg_ev_loss_bb100": 0.652,
+    "target_stats": {
+      "VPIP": 18.8,
+      "PFR": 15.4,
+      "three_bet_pct": 6.1,
+      "AF": 2.31,
+      "WTSD": 25.7,
+      "fold_to_flop_bet": 36.9,
+      "fold_to_turn_bet": 44.9,
+      "fold_to_river_bet": 56.6
+    },
+    "style_notes": [
+      "3bet不足",
+      "大事故は少ない",
+      "慎重"
+    ],
+    "primary_leaks": [
+      "overfold",
+      "large/overbet不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.89,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": -0.14,
+      "bb_defend_bias": -0.3
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.03,
+      "cbet_bias_wet": -0.06,
+      "xr_bias": 0.2,
+      "turn_barrel_bias": -0.16,
+      "river_bluff_bias": -0.17,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P060",
+    "display_name": "Arisa",
+    "cluster_code": "B4",
+    "cluster_name": "CautiousImprover",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "慎重改善型。大事故は少ないが、3bet不足・BB defend不足で勝ち切れない。",
+    "study_maturity": "M3",
+    "temperament": "calm",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.3,
+      "practical": 0.5,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.724,
+    "postflop_avg_ev_loss_bb100": 0.696,
+    "target_stats": {
+      "VPIP": 19.3,
+      "PFR": 15.2,
+      "three_bet_pct": 5.4,
+      "AF": 2.2,
+      "WTSD": 24.8,
+      "fold_to_flop_bet": 35.3,
+      "fold_to_turn_bet": 46.9,
+      "fold_to_river_bet": 53.0
+    },
+    "style_notes": [
+      "慎重",
+      "大事故は少ない",
+      "3bet不足"
+    ],
+    "primary_leaks": [
+      "overfold",
+      "large/overbet不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.97,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": -0.08,
+      "bb_defend_bias": 0.13
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.07,
+      "cbet_bias_wet": 0.18,
+      "xr_bias": -0.14,
+      "turn_barrel_bias": 0.05,
+      "river_bluff_bias": 0.12,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P061",
+    "display_name": "Yukina",
+    "cluster_code": "B4",
+    "cluster_name": "CautiousImprover",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "慎重改善型。大事故は少ないが、3bet不足・BB defend不足で勝ち切れない。",
+    "study_maturity": "M3",
+    "temperament": "balanced",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.3,
+      "practical": 0.5,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.741,
+    "postflop_avg_ev_loss_bb100": 0.823,
+    "target_stats": {
+      "VPIP": 18.3,
+      "PFR": 17.1,
+      "three_bet_pct": 5.2,
+      "AF": 1.97,
+      "WTSD": 26.8,
+      "fold_to_flop_bet": 37.5,
+      "fold_to_turn_bet": 40.5,
+      "fold_to_river_bet": 54.9
+    },
+    "style_notes": [
+      "大事故は少ない",
+      "3bet不足",
+      "慎重"
+    ],
+    "primary_leaks": [
+      "3bet不足",
+      "overfold"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.88,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": -0.15,
+      "bb_defend_bias": -0.28
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.09,
+      "cbet_bias_wet": -0.03,
+      "xr_bias": -0.05,
+      "turn_barrel_bias": 0.03,
+      "river_bluff_bias": -0.19,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P062",
+    "display_name": "Fumi",
+    "cluster_code": "B4",
+    "cluster_name": "CautiousImprover",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "慎重改善型。大事故は少ないが、3bet不足・BB defend不足で勝ち切れない。",
+    "study_maturity": "M3",
+    "temperament": "passive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.3,
+      "practical": 0.5,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.692,
+    "postflop_avg_ev_loss_bb100": 0.919,
+    "target_stats": {
+      "VPIP": 19.8,
+      "PFR": 18.0,
+      "three_bet_pct": 5.1,
+      "AF": 2.34,
+      "WTSD": 26.5,
+      "fold_to_flop_bet": 32.5,
+      "fold_to_turn_bet": 46.8,
+      "fold_to_river_bet": 50.8
+    },
+    "style_notes": [
+      "大事故は少ない",
+      "3bet不足",
+      "慎重"
+    ],
+    "primary_leaks": [
+      "overfold",
+      "large/overbet不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.94,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": 0.23,
+      "bb_defend_bias": 0.16
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.08,
+      "cbet_bias_wet": 0.17,
+      "xr_bias": 0.06,
+      "turn_barrel_bias": 0.15,
+      "river_bluff_bias": -0.04,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P063",
+    "display_name": "Ayane",
+    "cluster_code": "B4",
+    "cluster_name": "CautiousImprover",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "慎重改善型。大事故は少ないが、3bet不足・BB defend不足で勝ち切れない。",
+    "study_maturity": "M3",
+    "temperament": "balanced",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.3,
+      "practical": 0.5,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.727,
+    "postflop_avg_ev_loss_bb100": 0.991,
+    "target_stats": {
+      "VPIP": 21.2,
+      "PFR": 14.9,
+      "three_bet_pct": 5.5,
+      "AF": 1.95,
+      "WTSD": 26.9,
+      "fold_to_flop_bet": 29.3,
+      "fold_to_turn_bet": 46.6,
+      "fold_to_river_bet": 45.9
+    },
+    "style_notes": [
+      "大事故は少ない",
+      "慎重",
+      "3bet不足"
+    ],
+    "primary_leaks": [
+      "3bet不足",
+      "overfold"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.01,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": -0.22,
+      "bb_defend_bias": -0.16
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.17,
+      "cbet_bias_wet": -0.04,
+      "xr_bias": 0.01,
+      "turn_barrel_bias": -0.19,
+      "river_bluff_bias": 0.15,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P064",
+    "display_name": "Shiori",
+    "cluster_code": "B4",
+    "cluster_name": "CautiousImprover",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "慎重改善型。大事故は少ないが、3bet不足・BB defend不足で勝ち切れない。",
+    "study_maturity": "M3",
+    "temperament": "balanced",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.3,
+      "practical": 0.5,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.696,
+    "postflop_avg_ev_loss_bb100": 0.627,
+    "target_stats": {
+      "VPIP": 19.7,
+      "PFR": 17.6,
+      "three_bet_pct": 4.6,
+      "AF": 1.79,
+      "WTSD": 24.8,
+      "fold_to_flop_bet": 35.1,
+      "fold_to_turn_bet": 40.2,
+      "fold_to_river_bet": 57.2
+    },
+    "style_notes": [
+      "慎重",
+      "3bet不足",
+      "大事故は少ない"
+    ],
+    "primary_leaks": [
+      "overfold",
+      "large/overbet不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.83,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": 0.07,
+      "bb_defend_bias": -0.29
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.06,
+      "cbet_bias_wet": 0.02,
+      "xr_bias": 0.03,
+      "turn_barrel_bias": -0.16,
+      "river_bluff_bias": 0.02,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P065",
+    "display_name": "Miku",
+    "cluster_code": "B5",
+    "cluster_name": "VideoLearner",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "動画学習型。一部の定石だけ妙に正しいが、例外処理や特殊textureで崩れる。",
+    "study_maturity": "M3",
+    "temperament": "ego-driven",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.4,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.726,
+    "postflop_avg_ev_loss_bb100": 0.616,
+    "target_stats": {
+      "VPIP": 21.1,
+      "PFR": 19.6,
+      "three_bet_pct": 5.7,
+      "AF": 2.76,
+      "WTSD": 28.9,
+      "fold_to_flop_bet": 28.0,
+      "fold_to_turn_bet": 37.9,
+      "fold_to_river_bet": 38.5
+    },
+    "style_notes": [
+      "monotone/pairedで崩れる",
+      "例外処理に弱い",
+      "動画で学んだ定石が強い"
+    ],
+    "primary_leaks": [
+      "overbet node弱い",
+      "monotone/pairedで崩れる"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.86,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": -0.06,
+      "bb_defend_bias": -0.08
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.08,
+      "cbet_bias_wet": -0.18,
+      "xr_bias": -0.03,
+      "turn_barrel_bias": -0.02,
+      "river_bluff_bias": -0.15,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P066",
+    "display_name": "Nao",
+    "cluster_code": "B5",
+    "cluster_name": "VideoLearner",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "動画学習型。一部の定石だけ妙に正しいが、例外処理や特殊textureで崩れる。",
+    "study_maturity": "M3",
+    "temperament": "aggressive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.4,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.776,
+    "postflop_avg_ev_loss_bb100": 0.783,
+    "target_stats": {
+      "VPIP": 23.6,
+      "PFR": 18.0,
+      "three_bet_pct": 7.5,
+      "AF": 2.28,
+      "WTSD": 27.0,
+      "fold_to_flop_bet": 21.5,
+      "fold_to_turn_bet": 31.9,
+      "fold_to_river_bet": 40.2
+    },
+    "style_notes": [
+      "monotone/pairedで崩れる",
+      "動画で学んだ定石が強い",
+      "例外処理に弱い"
+    ],
+    "primary_leaks": [
+      "暗記外のlineで停止",
+      "overbet node弱い"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.87,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": 0.22,
+      "bb_defend_bias": -0.1
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.19,
+      "cbet_bias_wet": 0.16,
+      "xr_bias": 0.13,
+      "turn_barrel_bias": 0.22,
+      "river_bluff_bias": 0.08,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P067",
+    "display_name": "Risa",
+    "cluster_code": "B5",
+    "cluster_name": "VideoLearner",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "動画学習型。一部の定石だけ妙に正しいが、例外処理や特殊textureで崩れる。",
+    "study_maturity": "M3",
+    "temperament": "balanced",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.4,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.795,
+    "postflop_avg_ev_loss_bb100": 0.778,
+    "target_stats": {
+      "VPIP": 22.5,
+      "PFR": 18.5,
+      "three_bet_pct": 6.5,
+      "AF": 2.25,
+      "WTSD": 25.1,
+      "fold_to_flop_bet": 33.5,
+      "fold_to_turn_bet": 31.4,
+      "fold_to_river_bet": 44.4
+    },
+    "style_notes": [
+      "動画で学んだ定石が強い",
+      "monotone/pairedで崩れる",
+      "例外処理に弱い"
+    ],
+    "primary_leaks": [
+      "暗記外のlineで停止",
+      "monotone/pairedで崩れる"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.93,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": -0.04,
+      "bb_defend_bias": 0.18
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.09,
+      "cbet_bias_wet": 0.09,
+      "xr_bias": -0.05,
+      "turn_barrel_bias": -0.05,
+      "river_bluff_bias": -0.01,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P068",
+    "display_name": "Momoka",
+    "cluster_code": "B5",
+    "cluster_name": "VideoLearner",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "動画学習型。一部の定石だけ妙に正しいが、例外処理や特殊textureで崩れる。",
+    "study_maturity": "M3",
+    "temperament": "aggressive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.4,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.799,
+    "postflop_avg_ev_loss_bb100": 0.874,
+    "target_stats": {
+      "VPIP": 22.7,
+      "PFR": 17.2,
+      "three_bet_pct": 6.5,
+      "AF": 2.61,
+      "WTSD": 26.4,
+      "fold_to_flop_bet": 21.7,
+      "fold_to_turn_bet": 43.6,
+      "fold_to_river_bet": 45.1
+    },
+    "style_notes": [
+      "動画で学んだ定石が強い",
+      "例外処理に弱い",
+      "monotone/pairedで崩れる"
+    ],
+    "primary_leaks": [
+      "overbet node弱い",
+      "暗記外のlineで停止"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.95,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": 0.0,
+      "bb_defend_bias": -0.32
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.15,
+      "cbet_bias_wet": -0.1,
+      "xr_bias": -0.01,
+      "turn_barrel_bias": -0.02,
+      "river_bluff_bias": 0.01,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P069",
+    "display_name": "Kureha",
+    "cluster_code": "B5",
+    "cluster_name": "VideoLearner",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "動画学習型。一部の定石だけ妙に正しいが、例外処理や特殊textureで崩れる。",
+    "study_maturity": "M3",
+    "temperament": "aggressive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.4,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.759,
+    "postflop_avg_ev_loss_bb100": 0.779,
+    "target_stats": {
+      "VPIP": 23.8,
+      "PFR": 18.0,
+      "three_bet_pct": 6.3,
+      "AF": 2.49,
+      "WTSD": 29.2,
+      "fold_to_flop_bet": 27.1,
+      "fold_to_turn_bet": 35.8,
+      "fold_to_river_bet": 48.1
+    },
+    "style_notes": [
+      "monotone/pairedで崩れる",
+      "例外処理に弱い",
+      "動画で学んだ定石が強い"
+    ],
+    "primary_leaks": [
+      "overbet node弱い",
+      "暗記外のlineで停止"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.04,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": -0.12,
+      "bb_defend_bias": 0.19
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.15,
+      "cbet_bias_wet": 0.03,
+      "xr_bias": 0.04,
+      "turn_barrel_bias": -0.12,
+      "river_bluff_bias": 0.04,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P070",
+    "display_name": "Tomoya",
+    "cluster_code": "B5",
+    "cluster_name": "VideoLearner",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "動画学習型。一部の定石だけ妙に正しいが、例外処理や特殊textureで崩れる。",
+    "study_maturity": "M3",
+    "temperament": "passive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.4,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.738,
+    "postflop_avg_ev_loss_bb100": 0.952,
+    "target_stats": {
+      "VPIP": 21.2,
+      "PFR": 18.4,
+      "three_bet_pct": 6.5,
+      "AF": 2.58,
+      "WTSD": 28.9,
+      "fold_to_flop_bet": 23.4,
+      "fold_to_turn_bet": 37.2,
+      "fold_to_river_bet": 50.6
+    },
+    "style_notes": [
+      "動画で学んだ定石が強い",
+      "monotone/pairedで崩れる",
+      "例外処理に弱い"
+    ],
+    "primary_leaks": [
+      "monotone/pairedで崩れる",
+      "暗記外のlineで停止"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.84,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": -0.18,
+      "bb_defend_bias": -0.05
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.04,
+      "cbet_bias_wet": -0.04,
+      "xr_bias": 0.14,
+      "turn_barrel_bias": 0.11,
+      "river_bluff_bias": 0.07,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P071",
+    "display_name": "Jun",
+    "cluster_code": "B5",
+    "cluster_name": "VideoLearner",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "動画学習型。一部の定石だけ妙に正しいが、例外処理や特殊textureで崩れる。",
+    "study_maturity": "M3",
+    "temperament": "ego-driven",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.4,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.791,
+    "postflop_avg_ev_loss_bb100": 0.688,
+    "target_stats": {
+      "VPIP": 22.0,
+      "PFR": 19.0,
+      "three_bet_pct": 6.6,
+      "AF": 2.25,
+      "WTSD": 25.9,
+      "fold_to_flop_bet": 25.0,
+      "fold_to_turn_bet": 40.4,
+      "fold_to_river_bet": 51.0
+    },
+    "style_notes": [
+      "動画で学んだ定石が強い",
+      "monotone/pairedで崩れる",
+      "例外処理に弱い"
+    ],
+    "primary_leaks": [
+      "overbet node弱い",
+      "暗記外のlineで停止"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 1.04,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": 0.03,
+      "bb_defend_bias": -0.22
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.19,
+      "cbet_bias_wet": -0.12,
+      "xr_bias": -0.08,
+      "turn_barrel_bias": -0.15,
+      "river_bluff_bias": 0.07,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P072",
+    "display_name": "Koji",
+    "cluster_code": "B5",
+    "cluster_name": "VideoLearner",
+    "tier": "Intermediate",
+    "subtype": "B",
+    "summary": "動画学習型。一部の定石だけ妙に正しいが、例外処理や特殊textureで崩れる。",
+    "study_maturity": "M3",
+    "temperament": "curious",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.4,
+      "practical": 0.4,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.768,
+    "postflop_avg_ev_loss_bb100": 0.709,
+    "target_stats": {
+      "VPIP": 22.0,
+      "PFR": 19.8,
+      "three_bet_pct": 7.1,
+      "AF": 2.22,
+      "WTSD": 25.6,
+      "fold_to_flop_bet": 33.7,
+      "fold_to_turn_bet": 41.1,
+      "fold_to_river_bet": 55.2
+    },
+    "style_notes": [
+      "例外処理に弱い",
+      "monotone/pairedで崩れる",
+      "動画で学んだ定石が強い"
+    ],
+    "primary_leaks": [
+      "暗記外のlineで停止",
+      "overbet node弱い"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.89,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": 0.09,
+      "bb_defend_bias": 0.1
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.11,
+      "cbet_bias_wet": 0.12,
+      "xr_bias": -0.09,
+      "turn_barrel_bias": 0.03,
+      "river_bluff_bias": -0.19,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P073",
+    "display_name": "Takumi",
+    "cluster_code": "C1",
+    "cluster_name": "LoosePassiveStation",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "ルースパッシブ・コーリングステーション。学習価値を落とす現行課題の中心再現タイプ。",
+    "study_maturity": "M1",
+    "temperament": "ego-driven",
+    "adaptation_level": "none",
+    "sb_strategy_style": "limp_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.1,
+      "practical": 0.6,
+      "full_realistic": 0.3
+    },
+    "solver_fidelity_preflop": 0.49,
+    "postflop_avg_ev_loss_bb100": 1.38,
+    "target_stats": {
+      "VPIP": 41.6,
+      "PFR": 9.4,
+      "three_bet_pct": 1.6,
+      "AF": 1.52,
+      "WTSD": 34.6,
+      "fold_to_flop_bet": 15.3,
+      "fold_to_turn_bet": 23.7,
+      "fold_to_river_bet": 35.2
+    },
+    "style_notes": [
+      "コーリングステーション",
+      "ブラフが効かない",
+      "WTSDが高い"
+    ],
+    "primary_leaks": [
+      "river call-down過多",
+      "ブラフが効きにくい"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.86,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": -0.01,
+      "bb_defend_bias": -0.23
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.19,
+      "cbet_bias_wet": -0.11,
+      "xr_bias": 0.06,
+      "turn_barrel_bias": 0.2,
+      "river_bluff_bias": -0.3,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P074",
+    "display_name": "Shota",
+    "cluster_code": "C1",
+    "cluster_name": "LoosePassiveStation",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "ルースパッシブ・コーリングステーション。学習価値を落とす現行課題の中心再現タイプ。",
+    "study_maturity": "M1",
+    "temperament": "ego-driven",
+    "adaptation_level": "none",
+    "sb_strategy_style": "limp_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.1,
+      "practical": 0.6,
+      "full_realistic": 0.3
+    },
+    "solver_fidelity_preflop": 0.592,
+    "postflop_avg_ev_loss_bb100": 2.881,
+    "target_stats": {
+      "VPIP": 41.6,
+      "PFR": 13.1,
+      "three_bet_pct": 1.6,
+      "AF": 1.54,
+      "WTSD": 35.9,
+      "fold_to_flop_bet": 12.4,
+      "fold_to_turn_bet": 28.0,
+      "fold_to_river_bet": 36.8
+    },
+    "style_notes": [
+      "コーリングステーション",
+      "WTSDが高い",
+      "ブラフが効かない"
+    ],
+    "primary_leaks": [
+      "ブラフが効きにくい",
+      "river call-down過多"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.83,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.26,
+      "bb_defend_bias": -0.15
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.02,
+      "cbet_bias_wet": 0.04,
+      "xr_bias": 0.01,
+      "turn_barrel_bias": 0.19,
+      "river_bluff_bias": -0.27,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P075",
+    "display_name": "Ryota",
+    "cluster_code": "C1",
+    "cluster_name": "LoosePassiveStation",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "ルースパッシブ・コーリングステーション。学習価値を落とす現行課題の中心再現タイプ。",
+    "study_maturity": "M1",
+    "temperament": "aggressive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "limp_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.1,
+      "practical": 0.6,
+      "full_realistic": 0.3
+    },
+    "solver_fidelity_preflop": 0.482,
+    "postflop_avg_ev_loss_bb100": 2.526,
+    "target_stats": {
+      "VPIP": 34.5,
+      "PFR": 8.7,
+      "three_bet_pct": 1.9,
+      "AF": 1.17,
+      "WTSD": 34.8,
+      "fold_to_flop_bet": 19.9,
+      "fold_to_turn_bet": 24.8,
+      "fold_to_river_bet": 36.4
+    },
+    "style_notes": [
+      "WTSDが高い",
+      "コーリングステーション",
+      "ブラフが効かない"
+    ],
+    "primary_leaks": [
+      "river call-down過多",
+      "flop/turn fold不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.81,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": -0.06,
+      "bb_defend_bias": -0.29
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.19,
+      "cbet_bias_wet": -0.04,
+      "xr_bias": 0.17,
+      "turn_barrel_bias": -0.25,
+      "river_bluff_bias": -0.12,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P076",
+    "display_name": "Yudai",
+    "cluster_code": "C1",
+    "cluster_name": "LoosePassiveStation",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "ルースパッシブ・コーリングステーション。学習価値を落とす現行課題の中心再現タイプ。",
+    "study_maturity": "M1",
+    "temperament": "aggressive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "limp_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.1,
+      "practical": 0.6,
+      "full_realistic": 0.3
+    },
+    "solver_fidelity_preflop": 0.568,
+    "postflop_avg_ev_loss_bb100": 1.312,
+    "target_stats": {
+      "VPIP": 44.4,
+      "PFR": 9.8,
+      "three_bet_pct": 3.3,
+      "AF": 0.81,
+      "WTSD": 37.6,
+      "fold_to_flop_bet": 13.2,
+      "fold_to_turn_bet": 21.7,
+      "fold_to_river_bet": 31.1
+    },
+    "style_notes": [
+      "コーリングステーション",
+      "WTSDが高い",
+      "ブラフが効かない"
+    ],
+    "primary_leaks": [
+      "river call-down過多",
+      "flop/turn fold不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.75,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": -0.17,
+      "bb_defend_bias": -0.27
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.14,
+      "cbet_bias_wet": 0.09,
+      "xr_bias": 0.04,
+      "turn_barrel_bias": -0.04,
+      "river_bluff_bias": -0.02,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P077",
+    "display_name": "Misaki",
+    "cluster_code": "C1",
+    "cluster_name": "LoosePassiveStation",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "ルースパッシブ・コーリングステーション。学習価値を落とす現行課題の中心再現タイプ。",
+    "study_maturity": "M1",
+    "temperament": "ego-driven",
+    "adaptation_level": "none",
+    "sb_strategy_style": "limp_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.1,
+      "practical": 0.6,
+      "full_realistic": 0.3
+    },
+    "solver_fidelity_preflop": 0.584,
+    "postflop_avg_ev_loss_bb100": 2.146,
+    "target_stats": {
+      "VPIP": 42.4,
+      "PFR": 13.0,
+      "three_bet_pct": 3.4,
+      "AF": 1.34,
+      "WTSD": 37.2,
+      "fold_to_flop_bet": 17.3,
+      "fold_to_turn_bet": 22.3,
+      "fold_to_river_bet": 38.8
+    },
+    "style_notes": [
+      "WTSDが高い",
+      "ブラフが効かない",
+      "コーリングステーション"
+    ],
+    "primary_leaks": [
+      "flop/turn fold不足",
+      "ブラフが効きにくい"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.67,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": -0.03,
+      "bb_defend_bias": 0.06
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.09,
+      "cbet_bias_wet": -0.03,
+      "xr_bias": 0.16,
+      "turn_barrel_bias": -0.03,
+      "river_bluff_bias": -0.32,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P078",
+    "display_name": "Kasumi",
+    "cluster_code": "C1",
+    "cluster_name": "LoosePassiveStation",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "ルースパッシブ・コーリングステーション。学習価値を落とす現行課題の中心再現タイプ。",
+    "study_maturity": "M1",
+    "temperament": "ego-driven",
+    "adaptation_level": "none",
+    "sb_strategy_style": "limp_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.1,
+      "practical": 0.6,
+      "full_realistic": 0.3
+    },
+    "solver_fidelity_preflop": 0.454,
+    "postflop_avg_ev_loss_bb100": 1.658,
+    "target_stats": {
+      "VPIP": 37.4,
+      "PFR": 11.4,
+      "three_bet_pct": 2.9,
+      "AF": 1.34,
+      "WTSD": 35.2,
+      "fold_to_flop_bet": 12.0,
+      "fold_to_turn_bet": 20.6,
+      "fold_to_river_bet": 26.1
+    },
+    "style_notes": [
+      "ブラフが効かない",
+      "WTSDが高い",
+      "コーリングステーション"
+    ],
+    "primary_leaks": [
+      "flop/turn fold不足",
+      "river call-down過多"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.97,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.29,
+      "bb_defend_bias": -0.07
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.09,
+      "cbet_bias_wet": -0.17,
+      "xr_bias": -0.15,
+      "turn_barrel_bias": 0.07,
+      "river_bluff_bias": 0.09,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P079",
+    "display_name": "Mami",
+    "cluster_code": "C1",
+    "cluster_name": "LoosePassiveStation",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "ルースパッシブ・コーリングステーション。学習価値を落とす現行課題の中心再現タイプ。",
+    "study_maturity": "M1",
+    "temperament": "aggressive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "limp_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.1,
+      "practical": 0.6,
+      "full_realistic": 0.3
+    },
+    "solver_fidelity_preflop": 0.566,
+    "postflop_avg_ev_loss_bb100": 2.391,
+    "target_stats": {
+      "VPIP": 44.9,
+      "PFR": 10.3,
+      "three_bet_pct": 3.7,
+      "AF": 1.53,
+      "WTSD": 35.6,
+      "fold_to_flop_bet": 17.4,
+      "fold_to_turn_bet": 25.8,
+      "fold_to_river_bet": 30.2
+    },
+    "style_notes": [
+      "コーリングステーション",
+      "WTSDが高い",
+      "ブラフが効かない"
+    ],
+    "primary_leaks": [
+      "flop/turn fold不足",
+      "ブラフが効きにくい"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.93,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.29,
+      "bb_defend_bias": -0.07
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.09,
+      "cbet_bias_wet": -0.06,
+      "xr_bias": -0.05,
+      "turn_barrel_bias": -0.14,
+      "river_bluff_bias": -0.07,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P080",
+    "display_name": "Airi",
+    "cluster_code": "C1",
+    "cluster_name": "LoosePassiveStation",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "ルースパッシブ・コーリングステーション。学習価値を落とす現行課題の中心再現タイプ。",
+    "study_maturity": "M1",
+    "temperament": "aggressive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "limp_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.1,
+      "practical": 0.6,
+      "full_realistic": 0.3
+    },
+    "solver_fidelity_preflop": 0.555,
+    "postflop_avg_ev_loss_bb100": 2.885,
+    "target_stats": {
+      "VPIP": 34.5,
+      "PFR": 13.3,
+      "three_bet_pct": 3.4,
+      "AF": 0.83,
+      "WTSD": 37.6,
+      "fold_to_flop_bet": 20.9,
+      "fold_to_turn_bet": 20.9,
+      "fold_to_river_bet": 26.0
+    },
+    "style_notes": [
+      "コーリングステーション",
+      "WTSDが高い",
+      "ブラフが効かない"
+    ],
+    "primary_leaks": [
+      "river call-down過多",
+      "ブラフが効きにくい"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.9,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": -0.04,
+      "bb_defend_bias": -0.03
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.1,
+      "cbet_bias_wet": 0.1,
+      "xr_bias": -0.14,
+      "turn_barrel_bias": 0.25,
+      "river_bluff_bias": -0.21,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P081",
+    "display_name": "Yoshiki",
+    "cluster_code": "C1",
+    "cluster_name": "LoosePassiveStation",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "ルースパッシブ・コーリングステーション。学習価値を落とす現行課題の中心再現タイプ。",
+    "study_maturity": "M1",
+    "temperament": "ego-driven",
+    "adaptation_level": "none",
+    "sb_strategy_style": "limp_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.1,
+      "practical": 0.6,
+      "full_realistic": 0.3
+    },
+    "solver_fidelity_preflop": 0.562,
+    "postflop_avg_ev_loss_bb100": 1.598,
+    "target_stats": {
+      "VPIP": 39.8,
+      "PFR": 12.0,
+      "three_bet_pct": 2.3,
+      "AF": 1.04,
+      "WTSD": 34.0,
+      "fold_to_flop_bet": 15.0,
+      "fold_to_turn_bet": 18.7,
+      "fold_to_river_bet": 39.2
+    },
+    "style_notes": [
+      "WTSDが高い",
+      "コーリングステーション",
+      "ブラフが効かない"
+    ],
+    "primary_leaks": [
+      "flop/turn fold不足",
+      "ブラフが効きにくい"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.62,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": 0.26,
+      "bb_defend_bias": 0.05
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.11,
+      "cbet_bias_wet": -0.11,
+      "xr_bias": -0.03,
+      "turn_barrel_bias": -0.18,
+      "river_bluff_bias": -0.12,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P082",
+    "display_name": "Teppei",
+    "cluster_code": "C1",
+    "cluster_name": "LoosePassiveStation",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "ルースパッシブ・コーリングステーション。学習価値を落とす現行課題の中心再現タイプ。",
+    "study_maturity": "M1",
+    "temperament": "balanced",
+    "adaptation_level": "none",
+    "sb_strategy_style": "limp_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.1,
+      "practical": 0.6,
+      "full_realistic": 0.3
+    },
+    "solver_fidelity_preflop": 0.546,
+    "postflop_avg_ev_loss_bb100": 2.942,
+    "target_stats": {
+      "VPIP": 43.0,
+      "PFR": 9.8,
+      "three_bet_pct": 3.3,
+      "AF": 1.44,
+      "WTSD": 39.4,
+      "fold_to_flop_bet": 17.6,
+      "fold_to_turn_bet": 19.6,
+      "fold_to_river_bet": 28.6
+    },
+    "style_notes": [
+      "コーリングステーション",
+      "WTSDが高い",
+      "ブラフが効かない"
+    ],
+    "primary_leaks": [
+      "flop/turn fold不足",
+      "ブラフが効きにくい"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.94,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.02,
+      "bb_defend_bias": 0.15
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.18,
+      "cbet_bias_wet": -0.08,
+      "xr_bias": 0.04,
+      "turn_barrel_bias": -0.23,
+      "river_bluff_bias": -0.31,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P083",
+    "display_name": "Ryo",
+    "cluster_code": "C2",
+    "cluster_name": "RecklessAggro",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "無謀アグロ。ブラフやraiseはするがレンジ理解が薄く、大勝大敗型。",
+    "study_maturity": "M1",
+    "temperament": "curious",
+    "adaptation_level": "none",
+    "sb_strategy_style": "raise_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.05,
+      "practical": 0.55,
+      "full_realistic": 0.4
+    },
+    "solver_fidelity_preflop": 0.434,
+    "postflop_avg_ev_loss_bb100": 2.735,
+    "target_stats": {
+      "VPIP": 27.7,
+      "PFR": 21.3,
+      "three_bet_pct": 4.9,
+      "AF": 4.32,
+      "WTSD": 23.7,
+      "fold_to_flop_bet": 30.7,
+      "fold_to_turn_bet": 39.1,
+      "fold_to_river_bet": 53.0
+    },
+    "style_notes": [
+      "3bet/jamが雑",
+      "無謀なブラフ",
+      "一撃勝負型"
+    ],
+    "primary_leaks": [
+      "jam雑",
+      "river overbluff"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.97,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": -0.11,
+      "bb_defend_bias": -0.18
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.01,
+      "cbet_bias_wet": 0.04,
+      "xr_bias": -0.08,
+      "turn_barrel_bias": -0.07,
+      "river_bluff_bias": 0.18,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P084",
+    "display_name": "Kazuki",
+    "cluster_code": "C2",
+    "cluster_name": "RecklessAggro",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "無謀アグロ。ブラフやraiseはするがレンジ理解が薄く、大勝大敗型。",
+    "study_maturity": "M1",
+    "temperament": "calm",
+    "adaptation_level": "none",
+    "sb_strategy_style": "raise_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.05,
+      "practical": 0.55,
+      "full_realistic": 0.4
+    },
+    "solver_fidelity_preflop": 0.456,
+    "postflop_avg_ev_loss_bb100": 1.482,
+    "target_stats": {
+      "VPIP": 32.4,
+      "PFR": 20.1,
+      "three_bet_pct": 6.3,
+      "AF": 3.14,
+      "WTSD": 23.6,
+      "fold_to_flop_bet": 32.7,
+      "fold_to_turn_bet": 38.8,
+      "fold_to_river_bet": 32.4
+    },
+    "style_notes": [
+      "無謀なブラフ",
+      "3bet/jamが雑",
+      "一撃勝負型"
+    ],
+    "primary_leaks": [
+      "jam雑",
+      "river overbluff"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.66,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": -0.16,
+      "bb_defend_bias": -0.01
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.1,
+      "cbet_bias_wet": -0.0,
+      "xr_bias": 0.18,
+      "turn_barrel_bias": -0.08,
+      "river_bluff_bias": 0.11,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P085",
+    "display_name": "Takeru",
+    "cluster_code": "C2",
+    "cluster_name": "RecklessAggro",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "無謀アグロ。ブラフやraiseはするがレンジ理解が薄く、大勝大敗型。",
+    "study_maturity": "M1",
+    "temperament": "passive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "raise_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.05,
+      "practical": 0.55,
+      "full_realistic": 0.4
+    },
+    "solver_fidelity_preflop": 0.53,
+    "postflop_avg_ev_loss_bb100": 2.279,
+    "target_stats": {
+      "VPIP": 31.1,
+      "PFR": 18.4,
+      "three_bet_pct": 4.5,
+      "AF": 4.09,
+      "WTSD": 23.4,
+      "fold_to_flop_bet": 33.6,
+      "fold_to_turn_bet": 34.8,
+      "fold_to_river_bet": 46.8
+    },
+    "style_notes": [
+      "3bet/jamが雑",
+      "一撃勝負型",
+      "無謀なブラフ"
+    ],
+    "primary_leaks": [
+      "jam雑",
+      "river overbluff"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.91,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": -0.22,
+      "bb_defend_bias": 0.03
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.17,
+      "cbet_bias_wet": -0.18,
+      "xr_bias": -0.11,
+      "turn_barrel_bias": -0.02,
+      "river_bluff_bias": -0.31,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P086",
+    "display_name": "Ichika",
+    "cluster_code": "C2",
+    "cluster_name": "RecklessAggro",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "無謀アグロ。ブラフやraiseはするがレンジ理解が薄く、大勝大敗型。",
+    "study_maturity": "M1",
+    "temperament": "passive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "raise_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.05,
+      "practical": 0.55,
+      "full_realistic": 0.4
+    },
+    "solver_fidelity_preflop": 0.449,
+    "postflop_avg_ev_loss_bb100": 3.159,
+    "target_stats": {
+      "VPIP": 29.9,
+      "PFR": 15.0,
+      "three_bet_pct": 5.7,
+      "AF": 2.52,
+      "WTSD": 26.2,
+      "fold_to_flop_bet": 18.3,
+      "fold_to_turn_bet": 40.3,
+      "fold_to_river_bet": 47.5
+    },
+    "style_notes": [
+      "無謀なブラフ",
+      "3bet/jamが雑",
+      "一撃勝負型"
+    ],
+    "primary_leaks": [
+      "jam雑",
+      "river overbluff"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.68,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": -0.15,
+      "bb_defend_bias": -0.14
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.12,
+      "cbet_bias_wet": -0.21,
+      "xr_bias": 0.18,
+      "turn_barrel_bias": -0.02,
+      "river_bluff_bias": -0.2,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P087",
+    "display_name": "Suzune",
+    "cluster_code": "C2",
+    "cluster_name": "RecklessAggro",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "無謀アグロ。ブラフやraiseはするがレンジ理解が薄く、大勝大敗型。",
+    "study_maturity": "M1",
+    "temperament": "aggressive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "raise_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.05,
+      "practical": 0.55,
+      "full_realistic": 0.4
+    },
+    "solver_fidelity_preflop": 0.417,
+    "postflop_avg_ev_loss_bb100": 2.083,
+    "target_stats": {
+      "VPIP": 31.5,
+      "PFR": 20.9,
+      "three_bet_pct": 6.0,
+      "AF": 4.22,
+      "WTSD": 28.1,
+      "fold_to_flop_bet": 27.4,
+      "fold_to_turn_bet": 25.1,
+      "fold_to_river_bet": 32.2
+    },
+    "style_notes": [
+      "無謀なブラフ",
+      "一撃勝負型",
+      "3bet/jamが雑"
+    ],
+    "primary_leaks": [
+      "jam雑",
+      "blocker無視"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.83,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.24,
+      "bb_defend_bias": 0.2
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.11,
+      "cbet_bias_wet": 0.16,
+      "xr_bias": 0.08,
+      "turn_barrel_bias": 0.03,
+      "river_bluff_bias": -0.19,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P088",
+    "display_name": "Mahiro",
+    "cluster_code": "C2",
+    "cluster_name": "RecklessAggro",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "無謀アグロ。ブラフやraiseはするがレンジ理解が薄く、大勝大敗型。",
+    "study_maturity": "M1",
+    "temperament": "passive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "raise_heavy",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.05,
+      "practical": 0.55,
+      "full_realistic": 0.4
+    },
+    "solver_fidelity_preflop": 0.457,
+    "postflop_avg_ev_loss_bb100": 3.131,
+    "target_stats": {
+      "VPIP": 33.4,
+      "PFR": 21.3,
+      "three_bet_pct": 5.7,
+      "AF": 2.57,
+      "WTSD": 29.4,
+      "fold_to_flop_bet": 28.0,
+      "fold_to_turn_bet": 39.0,
+      "fold_to_river_bet": 48.4
+    },
+    "style_notes": [
+      "一撃勝負型",
+      "3bet/jamが雑",
+      "無謀なブラフ"
+    ],
+    "primary_leaks": [
+      "river overbluff",
+      "jam雑"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.83,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": 0.11,
+      "bb_defend_bias": -0.03
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.05,
+      "cbet_bias_wet": 0.08,
+      "xr_bias": 0.12,
+      "turn_barrel_bias": 0.09,
+      "river_bluff_bias": -0.3,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P089",
+    "display_name": "Honoka",
+    "cluster_code": "C3",
+    "cluster_name": "NewLearner",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "学習開始直後。プリフロップ表を少し見て改善中だが、SB/BBとturn以降が壊れやすい。",
+    "study_maturity": "M2",
+    "temperament": "calm",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.25,
+      "practical": 0.55,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.603,
+    "postflop_avg_ev_loss_bb100": 2.453,
+    "target_stats": {
+      "VPIP": 24.6,
+      "PFR": 15.2,
+      "three_bet_pct": 3.2,
+      "AF": 2.11,
+      "WTSD": 31.7,
+      "fold_to_flop_bet": 23.5,
+      "fold_to_turn_bet": 36.7,
+      "fold_to_river_bet": 50.0
+    },
+    "style_notes": [
+      "一部だけ正しい",
+      "学習開始直後",
+      "SB/BBの理解が浅い"
+    ],
+    "primary_leaks": [
+      "semibluffとpure bluffの区別が曖昧",
+      "thin value不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.77,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": 0.05,
+      "bb_defend_bias": -0.12
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.11,
+      "cbet_bias_wet": -0.12,
+      "xr_bias": -0.1,
+      "turn_barrel_bias": -0.21,
+      "river_bluff_bias": -0.19,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P090",
+    "display_name": "Rika",
+    "cluster_code": "C3",
+    "cluster_name": "NewLearner",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "学習開始直後。プリフロップ表を少し見て改善中だが、SB/BBとturn以降が壊れやすい。",
+    "study_maturity": "M2",
+    "temperament": "passive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.25,
+      "practical": 0.55,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.652,
+    "postflop_avg_ev_loss_bb100": 1.667,
+    "target_stats": {
+      "VPIP": 28.7,
+      "PFR": 14.8,
+      "three_bet_pct": 4.0,
+      "AF": 1.86,
+      "WTSD": 28.5,
+      "fold_to_flop_bet": 30.9,
+      "fold_to_turn_bet": 26.0,
+      "fold_to_river_bet": 34.0
+    },
+    "style_notes": [
+      "SB/BBの理解が浅い",
+      "学習開始直後",
+      "一部だけ正しい"
+    ],
+    "primary_leaks": [
+      "thin value不足",
+      "BB defend後に降り遅い"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.61,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": 0.03,
+      "bb_defend_bias": 0.01
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.11,
+      "cbet_bias_wet": 0.14,
+      "xr_bias": -0.2,
+      "turn_barrel_bias": -0.04,
+      "river_bluff_bias": 0.12,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P091",
+    "display_name": "Fuka",
+    "cluster_code": "C3",
+    "cluster_name": "NewLearner",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "学習開始直後。プリフロップ表を少し見て改善中だが、SB/BBとturn以降が壊れやすい。",
+    "study_maturity": "M2",
+    "temperament": "ego-driven",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.25,
+      "practical": 0.55,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.54,
+    "postflop_avg_ev_loss_bb100": 1.251,
+    "target_stats": {
+      "VPIP": 27.1,
+      "PFR": 17.4,
+      "three_bet_pct": 3.4,
+      "AF": 1.77,
+      "WTSD": 29.6,
+      "fold_to_flop_bet": 22.7,
+      "fold_to_turn_bet": 30.0,
+      "fold_to_river_bet": 50.0
+    },
+    "style_notes": [
+      "一部だけ正しい",
+      "SB/BBの理解が浅い",
+      "学習開始直後"
+    ],
+    "primary_leaks": [
+      "thin value不足",
+      "BB defend後に降り遅い"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.78,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": -0.12,
+      "bb_defend_bias": 0.22
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.07,
+      "cbet_bias_wet": 0.03,
+      "xr_bias": 0.12,
+      "turn_barrel_bias": -0.09,
+      "river_bluff_bias": -0.15,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P092",
+    "display_name": "Karin",
+    "cluster_code": "C3",
+    "cluster_name": "NewLearner",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "学習開始直後。プリフロップ表を少し見て改善中だが、SB/BBとturn以降が壊れやすい。",
+    "study_maturity": "M2",
+    "temperament": "aggressive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.25,
+      "practical": 0.55,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.656,
+    "postflop_avg_ev_loss_bb100": 1.437,
+    "target_stats": {
+      "VPIP": 25.9,
+      "PFR": 18.7,
+      "three_bet_pct": 3.5,
+      "AF": 1.81,
+      "WTSD": 33.8,
+      "fold_to_flop_bet": 29.8,
+      "fold_to_turn_bet": 33.8,
+      "fold_to_river_bet": 45.2
+    },
+    "style_notes": [
+      "一部だけ正しい",
+      "SB/BBの理解が浅い",
+      "学習開始直後"
+    ],
+    "primary_leaks": [
+      "semibluffとpure bluffの区別が曖昧",
+      "BB defend後に降り遅い"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.75,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": -0.18,
+      "bb_defend_bias": 0.25
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.13,
+      "cbet_bias_wet": 0.1,
+      "xr_bias": -0.19,
+      "turn_barrel_bias": 0.11,
+      "river_bluff_bias": 0.22,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P093",
+    "display_name": "Natsuki",
+    "cluster_code": "C3",
+    "cluster_name": "NewLearner",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "学習開始直後。プリフロップ表を少し見て改善中だが、SB/BBとturn以降が壊れやすい。",
+    "study_maturity": "M2",
+    "temperament": "curious",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.25,
+      "practical": 0.55,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.614,
+    "postflop_avg_ev_loss_bb100": 1.209,
+    "target_stats": {
+      "VPIP": 28.8,
+      "PFR": 18.2,
+      "three_bet_pct": 3.2,
+      "AF": 2.35,
+      "WTSD": 32.8,
+      "fold_to_flop_bet": 23.1,
+      "fold_to_turn_bet": 29.1,
+      "fold_to_river_bet": 35.5
+    },
+    "style_notes": [
+      "SB/BBの理解が浅い",
+      "学習開始直後",
+      "一部だけ正しい"
+    ],
+    "primary_leaks": [
+      "BB defend後に降り遅い",
+      "semibluffとpure bluffの区別が曖昧"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.83,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": 0.0,
+      "bb_defend_bias": 0.2
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.08,
+      "cbet_bias_wet": -0.01,
+      "xr_bias": 0.12,
+      "turn_barrel_bias": -0.07,
+      "river_bluff_bias": 0.19,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P094",
+    "display_name": "Mirei",
+    "cluster_code": "C3",
+    "cluster_name": "NewLearner",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "学習開始直後。プリフロップ表を少し見て改善中だが、SB/BBとturn以降が壊れやすい。",
+    "study_maturity": "M2",
+    "temperament": "calm",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.25,
+      "practical": 0.55,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.658,
+    "postflop_avg_ev_loss_bb100": 2.016,
+    "target_stats": {
+      "VPIP": 28.6,
+      "PFR": 17.3,
+      "three_bet_pct": 3.9,
+      "AF": 2.15,
+      "WTSD": 28.3,
+      "fold_to_flop_bet": 24.8,
+      "fold_to_turn_bet": 39.1,
+      "fold_to_river_bet": 54.2
+    },
+    "style_notes": [
+      "一部だけ正しい",
+      "SB/BBの理解が浅い",
+      "学習開始直後"
+    ],
+    "primary_leaks": [
+      "semibluffとpure bluffの区別が曖昧",
+      "thin value不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.69,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": 0.01,
+      "bb_defend_bias": -0.0
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.03,
+      "cbet_bias_wet": -0.05,
+      "xr_bias": -0.04,
+      "turn_barrel_bias": 0.14,
+      "river_bluff_bias": 0.0,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P095",
+    "display_name": "Ayumi",
+    "cluster_code": "C3",
+    "cluster_name": "NewLearner",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "学習開始直後。プリフロップ表を少し見て改善中だが、SB/BBとturn以降が壊れやすい。",
+    "study_maturity": "M2",
+    "temperament": "aggressive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.25,
+      "practical": 0.55,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.636,
+    "postflop_avg_ev_loss_bb100": 2.095,
+    "target_stats": {
+      "VPIP": 30.0,
+      "PFR": 16.4,
+      "three_bet_pct": 3.7,
+      "AF": 2.42,
+      "WTSD": 28.5,
+      "fold_to_flop_bet": 23.9,
+      "fold_to_turn_bet": 30.9,
+      "fold_to_river_bet": 50.0
+    },
+    "style_notes": [
+      "学習開始直後",
+      "SB/BBの理解が浅い",
+      "一部だけ正しい"
+    ],
+    "primary_leaks": [
+      "thin value不足",
+      "semibluffとpure bluffの区別が曖昧"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.78,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": -0.03,
+      "bb_defend_bias": -0.31
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.18,
+      "cbet_bias_wet": 0.07,
+      "xr_bias": -0.19,
+      "turn_barrel_bias": -0.08,
+      "river_bluff_bias": -0.28,
+      "size_preference": "small_heavy"
+    }
+  },
+  {
+    "id": "P096",
+    "display_name": "Satsuki",
+    "cluster_code": "C3",
+    "cluster_name": "NewLearner",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "学習開始直後。プリフロップ表を少し見て改善中だが、SB/BBとturn以降が壊れやすい。",
+    "study_maturity": "M2",
+    "temperament": "passive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "mixed_limp_raise",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.25,
+      "practical": 0.55,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.552,
+    "postflop_avg_ev_loss_bb100": 1.608,
+    "target_stats": {
+      "VPIP": 25.5,
+      "PFR": 14.9,
+      "three_bet_pct": 3.4,
+      "AF": 2.06,
+      "WTSD": 33.8,
+      "fold_to_flop_bet": 21.1,
+      "fold_to_turn_bet": 36.8,
+      "fold_to_river_bet": 41.9
+    },
+    "style_notes": [
+      "学習開始直後",
+      "一部だけ正しい",
+      "SB/BBの理解が浅い"
+    ],
+    "primary_leaks": [
+      "semibluffとpure bluffの区別が曖昧",
+      "thin value不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.76,
+      "cold_call_permissiveness": "high",
+      "three_bet_aggression_bias": -0.17,
+      "bb_defend_bias": -0.18
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.08,
+      "cbet_bias_wet": 0.11,
+      "xr_bias": 0.03,
+      "turn_barrel_bias": 0.15,
+      "river_bluff_bias": -0.03,
+      "size_preference": "medium_heavy"
+    }
+  },
+  {
+    "id": "P097",
+    "display_name": "Kanon",
+    "cluster_code": "C4",
+    "cluster_name": "UltraNitty",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "超慎重型。負け額は小さいが勝てない。open不足・3bet不足・bluff不足。",
+    "study_maturity": "M1",
+    "temperament": "aggressive",
+    "adaptation_level": "none",
+    "sb_strategy_style": "raise_only",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.15,
+      "practical": 0.65,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.447,
+    "postflop_avg_ev_loss_bb100": 1.822,
+    "target_stats": {
+      "VPIP": 15.0,
+      "PFR": 10.6,
+      "three_bet_pct": 2.5,
+      "AF": 1.39,
+      "WTSD": 32.8,
+      "fold_to_flop_bet": 35.9,
+      "fold_to_turn_bet": 41.7,
+      "fold_to_river_bet": 52.9
+    },
+    "style_notes": [
+      "超慎重",
+      "負けにくいが勝てない",
+      "open不足"
+    ],
+    "primary_leaks": [
+      "価値の取り逃し",
+      "open不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.87,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": -0.23,
+      "bb_defend_bias": -0.17
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.13,
+      "cbet_bias_wet": 0.06,
+      "xr_bias": 0.0,
+      "turn_barrel_bias": -0.04,
+      "river_bluff_bias": -0.27,
+      "size_preference": "large_polar"
+    }
+  },
+  {
+    "id": "P098",
+    "display_name": "Miharu",
+    "cluster_code": "C4",
+    "cluster_name": "UltraNitty",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "超慎重型。負け額は小さいが勝てない。open不足・3bet不足・bluff不足。",
+    "study_maturity": "M1",
+    "temperament": "curious",
+    "adaptation_level": "none",
+    "sb_strategy_style": "raise_only",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.15,
+      "practical": 0.65,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.483,
+    "postflop_avg_ev_loss_bb100": 1.983,
+    "target_stats": {
+      "VPIP": 14.9,
+      "PFR": 13.2,
+      "three_bet_pct": 2.5,
+      "AF": 1.52,
+      "WTSD": 33.0,
+      "fold_to_flop_bet": 32.1,
+      "fold_to_turn_bet": 44.7,
+      "fold_to_river_bet": 54.3
+    },
+    "style_notes": [
+      "open不足",
+      "負けにくいが勝てない",
+      "超慎重"
+    ],
+    "primary_leaks": [
+      "価値の取り逃し",
+      "open不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.68,
+      "cold_call_permissiveness": "medium",
+      "three_bet_aggression_bias": 0.28,
+      "bb_defend_bias": -0.05
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.0,
+      "cbet_bias_wet": 0.06,
+      "xr_bias": -0.03,
+      "turn_barrel_bias": 0.17,
+      "river_bluff_bias": -0.06,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P099",
+    "display_name": "Suzu",
+    "cluster_code": "C4",
+    "cluster_name": "UltraNitty",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "超慎重型。負け額は小さいが勝てない。open不足・3bet不足・bluff不足。",
+    "study_maturity": "M1",
+    "temperament": "ego-driven",
+    "adaptation_level": "none",
+    "sb_strategy_style": "raise_only",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.15,
+      "practical": 0.65,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.425,
+    "postflop_avg_ev_loss_bb100": 1.932,
+    "target_stats": {
+      "VPIP": 14.2,
+      "PFR": 13.2,
+      "three_bet_pct": 1.9,
+      "AF": 1.22,
+      "WTSD": 29.8,
+      "fold_to_flop_bet": 41.1,
+      "fold_to_turn_bet": 51.5,
+      "fold_to_river_bet": 55.7
+    },
+    "style_notes": [
+      "負けにくいが勝てない",
+      "open不足",
+      "超慎重"
+    ],
+    "primary_leaks": [
+      "overfold",
+      "open不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.82,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.16,
+      "bb_defend_bias": -0.09
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": -0.11,
+      "cbet_bias_wet": -0.06,
+      "xr_bias": 0.09,
+      "turn_barrel_bias": 0.08,
+      "river_bluff_bias": -0.2,
+      "size_preference": "solver_mixed"
+    }
+  },
+  {
+    "id": "P100",
+    "display_name": "Yori",
+    "cluster_code": "C4",
+    "cluster_name": "UltraNitty",
+    "tier": "Beginner",
+    "subtype": "C",
+    "summary": "超慎重型。負け額は小さいが勝てない。open不足・3bet不足・bluff不足。",
+    "study_maturity": "M1",
+    "temperament": "curious",
+    "adaptation_level": "none",
+    "sb_strategy_style": "raise_only",
+    "preflop_tree_mix": {
+      "solver_simplified": 0.15,
+      "practical": 0.65,
+      "full_realistic": 0.2
+    },
+    "solver_fidelity_preflop": 0.522,
+    "postflop_avg_ev_loss_bb100": 1.536,
+    "target_stats": {
+      "VPIP": 15.3,
+      "PFR": 14.3,
+      "three_bet_pct": 1.6,
+      "AF": 1.69,
+      "WTSD": 26.8,
+      "fold_to_flop_bet": 41.1,
+      "fold_to_turn_bet": 50.3,
+      "fold_to_river_bet": 60.1
+    },
+    "style_notes": [
+      "超慎重",
+      "open不足",
+      "負けにくいが勝てない"
+    ],
+    "primary_leaks": [
+      "価値の取り逃し",
+      "open不足"
+    ],
+    "preflop_profile": {
+      "rfi_multiplier_vs_baseline": 0.93,
+      "cold_call_permissiveness": "low",
+      "three_bet_aggression_bias": 0.04,
+      "bb_defend_bias": -0.03
+    },
+    "postflop_profile": {
+      "cbet_bias_dry": 0.04,
+      "cbet_bias_wet": -0.17,
+      "xr_bias": 0.19,
+      "turn_barrel_bias": -0.1,
+      "river_bluff_bias": -0.01,
+      "size_preference": "solver_mixed"
+    }
+  }
+]

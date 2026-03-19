@@ -1,0 +1,47 @@
+id: P033
+display_name: Tsubasa
+cluster_code: B1
+cluster_name: RisingScholar
+tier: Intermediate
+subtype: B
+summary: 伸びる優等生。あと10万ハンドでAdvanced入り候補。プリフロップはかなり整っている。
+study_maturity: M4
+temperament: aggressive
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.35
+  practical: 0.45
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.793
+postflop_avg_ev_loss_bb100: 0.493
+target_stats:
+  VPIP: 24.6
+  PFR: 20.9
+  three_bet_pct: 7.0
+  AF: 2.51
+  WTSD: 28.4
+  fold_to_flop_bet: 26.6
+  fold_to_turn_bet: 42.6
+  fold_to_river_bet: 44.9
+style_notes:
+- あと10万ハンドで上級候補
+- プリフロップ整備済み
+- riverだけ甘い
+primary_leaks:
+- turn barrel選定が甘い
+- monotone/pairedで精度低下
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.93
+  cold_call_permissiveness: high
+  three_bet_aggression_bias: -0.1
+  bb_defend_bias: -0.29
+postflop_profile:
+  cbet_bias_dry: 0.14
+  cbet_bias_wet: -0.21
+  xr_bias: 0.16
+  turn_barrel_bias: -0.24
+  river_bluff_bias: -0.26
+  size_preference: small_heavy
+persona_prompt_excerpt: 'Tsubasa is a Intermediate RisingScholar persona. Prioritize
+  あと10万ハンドで上級候補, プリフロップ整備済み. Preserve leaks: turn barrel選定が甘い, monotone/pairedで精度低下.'

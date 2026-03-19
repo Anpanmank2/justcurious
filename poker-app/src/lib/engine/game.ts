@@ -7,6 +7,10 @@ import { Shoe, type Card } from './deck';
 import { evaluateHand, compareHands, HAND_NAMES, type EvaluatedHand, HandRank } from './evaluator';
 import { calculateEquity, preflopEquity, type EquityResult } from './equity';
 import { gameConfig } from '../../config/game';
+import { makePersonaDecision } from './ai-decision';
+import { selectTablePersonas } from './personas';
+import { runAllGuardrailChecks } from './guardrails';
+import type { Persona } from '../../types/persona';
 
 export type Phase = 'waiting' | 'preflop' | 'flop' | 'turn' | 'river' | 'showdown' | 'finished';
 export type PlayerAction = 'fold' | 'check' | 'call' | 'raise' | 'allin';
@@ -35,6 +39,12 @@ export interface SeatPlayer {
 	pfr: number;
 	handsPlayed: number;
 	winRate: number; // bb/100
+
+	// Persona (AI players only)
+	persona?: Persona;
+
+	// Track raises this street for pot type classification
+	numRaisesThisStreet: number;
 }
 
 export interface PotInfo {
@@ -158,7 +168,7 @@ function getSeatForPosition(position: PositionName, btnSeatIndex: number): numbe
 // ========================================
 // Create initial game state
 // ========================================
-export function createGame(): GameState {
+export function createGame(providedPersonas?: Persona[]): GameState {
 	const shoe = new Shoe();
 	const seats: (SeatPlayer | null)[] = [];
 
@@ -180,20 +190,17 @@ export function createGame(): GameState {
 		pfr: 19.8,
 		handsPlayed: 0,
 		winRate: 0,
+		numRaisesThisStreet: 0,
 	});
 
-	// 5 AI players — all start at 100bb
-	const usedNames = new Set<string>();
+	// 5 AI players — use provided personas (from league) or fallback to QA21 pool
+	const tablePersonas = providedPersonas ?? selectTablePersonas(5);
 	for (let i = 1; i <= 5; i++) {
-		let name: string;
-		do {
-			name = AI_NAMES[Math.floor(Math.random() * AI_NAMES.length)];
-		} while (usedNames.has(name));
-		usedNames.add(name);
+		const persona = tablePersonas[i - 1];
 
 		seats.push({
-			id: `ai_${i}`,
-			name,
+			id: persona.id,
+			name: persona.display_name,
 			stack: gameConfig.rules.defaultStackBb,
 			holeCards: [],
 			bet: 0,
@@ -204,15 +211,20 @@ export function createGame(): GameState {
 			seatIndex: i,
 			position: 'SB', // will be set properly on deal
 			actedThisStreet: false,
-			vpip: gameConfig.ai.vpipRange.min + Math.random() * (gameConfig.ai.vpipRange.max - gameConfig.ai.vpipRange.min),
-			pfr: gameConfig.ai.pfrRange.min + Math.random() * (gameConfig.ai.pfrRange.max - gameConfig.ai.pfrRange.min),
+			vpip: persona.target_stats.VPIP,
+			pfr: persona.target_stats.PFR,
 			handsPlayed: Math.floor(
 				gameConfig.ai.startingHandsPlayedRange.min +
 				Math.random() * (gameConfig.ai.startingHandsPlayedRange.max - gameConfig.ai.startingHandsPlayedRange.min)
 			),
 			winRate: gameConfig.ai.startingWinRateRange.min + Math.random() * (gameConfig.ai.startingWinRateRange.max - gameConfig.ai.startingWinRateRange.min),
+			persona,
+			numRaisesThisStreet: 0,
 		});
 	}
+
+	// Run guardrail checks on assigned personas
+	runAllGuardrailChecks(tablePersonas);
 
 	// Start BTN at a random seat
 	const btnSeatIndex = Math.floor(Math.random() * 6);
@@ -310,6 +322,7 @@ export function dealNewHand(state: GameState): GameState {
 			seat.allIn = false;
 			seat.lastAction = undefined;
 			seat.actedThisStreet = false;
+			seat.numRaisesThisStreet = 0;
 			seat.position = getPositionForSeat(seat.seatIndex, s.btnSeatIndex);
 			seat.stack = gameConfig.rules.defaultStackBb;
 		}
@@ -950,15 +963,61 @@ function resolveHand(state: GameState): GameState {
 }
 
 // ========================================
-// AI Decision Making
+// AI Decision Making — Persona-based Engine
 // ========================================
 export function makeAIDecision(state: GameState): { action: PlayerAction; amount?: number } {
 	const player = state.seats[state.activeIndex];
 	if (!player || player.isHero) return { action: 'check' };
 
+	// Determine current street
+	const street = state.phase as 'preflop' | 'flop' | 'turn' | 'river';
+	if (street !== 'preflop' && street !== 'flop' && street !== 'turn' && street !== 'river') {
+		return { action: 'check' };
+	}
+
+	// Find opener position for preflop context
+	let openerPosition: string | undefined;
+	if (street === 'preflop') {
+		for (const seat of state.seats) {
+			if (seat && seat.lastAction === 'raise' && !seat.folded) {
+				openerPosition = seat.position;
+				break;
+			}
+		}
+	}
+
+	// Count raises this street
+	let numRaises = 0;
+	for (const seat of state.seats) {
+		if (seat && seat.lastAction === 'raise') numRaises++;
+	}
+
+	// If player has a persona, use persona-based decision
+	if (player.persona) {
+		return makePersonaDecision(
+			player.persona,
+			street,
+			player.position,
+			player.holeCards,
+			state.board,
+			state.pot,
+			state.currentBet,
+			player.bet,
+			player.stack,
+			state.bigBlind,
+			numRaises,
+			openerPosition,
+		);
+	}
+
+	// Fallback for players without persona (legacy compatibility)
+	return makeBasicAIDecision(state, player);
+}
+
+/** Legacy fallback AI decision for players without a persona */
+function makeBasicAIDecision(state: GameState, player: SeatPlayer): { action: PlayerAction; amount?: number } {
 	const toCall = state.currentBet - player.bet;
 
-	// Hand strength estimation
 	let handStrength = 0.5;
 	if (player.holeCards.length === 2) {
 		handStrength = preflopEquity(player.holeCards[0], player.holeCards[1]);

@@ -1,0 +1,47 @@
+id: P100
+display_name: Yori
+cluster_code: C4
+cluster_name: UltraNitty
+tier: Beginner
+subtype: C
+summary: 超慎重型。負け額は小さいが勝てない。open不足・3bet不足・bluff不足。
+study_maturity: M1
+temperament: curious
+adaptation_level: none
+sb_strategy_style: raise_only
+preflop_tree_mix:
+  solver_simplified: 0.15
+  practical: 0.65
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.522
+postflop_avg_ev_loss_bb100: 1.536
+target_stats:
+  VPIP: 15.3
+  PFR: 14.3
+  three_bet_pct: 1.6
+  AF: 1.69
+  WTSD: 26.8
+  fold_to_flop_bet: 41.1
+  fold_to_turn_bet: 50.3
+  fold_to_river_bet: 60.1
+style_notes:
+- 超慎重
+- open不足
+- 負けにくいが勝てない
+primary_leaks:
+- 価値の取り逃し
+- open不足
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.93
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: 0.04
+  bb_defend_bias: -0.03
+postflop_profile:
+  cbet_bias_dry: 0.04
+  cbet_bias_wet: -0.17
+  xr_bias: 0.19
+  turn_barrel_bias: -0.1
+  river_bluff_bias: -0.01
+  size_preference: solver_mixed
+persona_prompt_excerpt: 'Yori is a Beginner UltraNitty persona. Prioritize 超慎重, open不足.
+  Preserve leaks: 価値の取り逃し, open不足.'

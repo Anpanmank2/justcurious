@@ -1,0 +1,47 @@
+id: P075
+display_name: Ryota
+cluster_code: C1
+cluster_name: LoosePassiveStation
+tier: Beginner
+subtype: C
+summary: ルースパッシブ・コーリングステーション。学習価値を落とす現行課題の中心再現タイプ。
+study_maturity: M1
+temperament: aggressive
+adaptation_level: none
+sb_strategy_style: limp_heavy
+preflop_tree_mix:
+  solver_simplified: 0.1
+  practical: 0.6
+  full_realistic: 0.3
+solver_fidelity_preflop: 0.482
+postflop_avg_ev_loss_bb100: 2.526
+target_stats:
+  VPIP: 34.5
+  PFR: 8.7
+  three_bet_pct: 1.9
+  AF: 1.17
+  WTSD: 34.8
+  fold_to_flop_bet: 19.9
+  fold_to_turn_bet: 24.8
+  fold_to_river_bet: 36.4
+style_notes:
+- WTSDが高い
+- コーリングステーション
+- ブラフが効かない
+primary_leaks:
+- river call-down過多
+- flop/turn fold不足
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.81
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: -0.06
+  bb_defend_bias: -0.29
+postflop_profile:
+  cbet_bias_dry: 0.19
+  cbet_bias_wet: -0.04
+  xr_bias: 0.17
+  turn_barrel_bias: -0.25
+  river_bluff_bias: -0.12
+  size_preference: large_polar
+persona_prompt_excerpt: 'Ryota is a Beginner LoosePassiveStation persona. Prioritize
+  WTSDが高い, コーリングステーション. Preserve leaks: river call-down過多, flop/turn fold不足.'

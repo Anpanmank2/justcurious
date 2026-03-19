@@ -16,7 +16,6 @@ export const APP_METADATA = {
 } as const satisfies AppMetadata;
 
 export const APP_CONSTANTS = {
-	estimatedEvFactor: 0.8,
 	graphSamplingIntervalHands: 5,
 	maxActionLogEntries: 20,
 	visibleActionLogEntries: 5,

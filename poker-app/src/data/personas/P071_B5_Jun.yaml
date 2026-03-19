@@ -1,0 +1,47 @@
+id: P071
+display_name: Jun
+cluster_code: B5
+cluster_name: VideoLearner
+tier: Intermediate
+subtype: B
+summary: 動画学習型。一部の定石だけ妙に正しいが、例外処理や特殊textureで崩れる。
+study_maturity: M3
+temperament: ego-driven
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.4
+  practical: 0.4
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.791
+postflop_avg_ev_loss_bb100: 0.688
+target_stats:
+  VPIP: 22.0
+  PFR: 19.0
+  three_bet_pct: 6.6
+  AF: 2.25
+  WTSD: 25.9
+  fold_to_flop_bet: 25.0
+  fold_to_turn_bet: 40.4
+  fold_to_river_bet: 51.0
+style_notes:
+- 動画で学んだ定石が強い
+- monotone/pairedで崩れる
+- 例外処理に弱い
+primary_leaks:
+- overbet node弱い
+- 暗記外のlineで停止
+preflop_profile:
+  rfi_multiplier_vs_baseline: 1.04
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: 0.03
+  bb_defend_bias: -0.22
+postflop_profile:
+  cbet_bias_dry: 0.19
+  cbet_bias_wet: -0.12
+  xr_bias: -0.08
+  turn_barrel_bias: -0.15
+  river_bluff_bias: 0.07
+  size_preference: medium_heavy
+persona_prompt_excerpt: 'Jun is a Intermediate VideoLearner persona. Prioritize 動画で学んだ定石が強い,
+  monotone/pairedで崩れる. Preserve leaks: overbet node弱い, 暗記外のlineで停止.'

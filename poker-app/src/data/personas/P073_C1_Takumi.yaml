@@ -1,0 +1,47 @@
+id: P073
+display_name: Takumi
+cluster_code: C1
+cluster_name: LoosePassiveStation
+tier: Beginner
+subtype: C
+summary: ルースパッシブ・コーリングステーション。学習価値を落とす現行課題の中心再現タイプ。
+study_maturity: M1
+temperament: ego-driven
+adaptation_level: none
+sb_strategy_style: limp_heavy
+preflop_tree_mix:
+  solver_simplified: 0.1
+  practical: 0.6
+  full_realistic: 0.3
+solver_fidelity_preflop: 0.49
+postflop_avg_ev_loss_bb100: 1.38
+target_stats:
+  VPIP: 41.6
+  PFR: 9.4
+  three_bet_pct: 1.6
+  AF: 1.52
+  WTSD: 34.6
+  fold_to_flop_bet: 15.3
+  fold_to_turn_bet: 23.7
+  fold_to_river_bet: 35.2
+style_notes:
+- コーリングステーション
+- ブラフが効かない
+- WTSDが高い
+primary_leaks:
+- river call-down過多
+- ブラフが効きにくい
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.86
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: -0.01
+  bb_defend_bias: -0.23
+postflop_profile:
+  cbet_bias_dry: 0.19
+  cbet_bias_wet: -0.11
+  xr_bias: 0.06
+  turn_barrel_bias: 0.2
+  river_bluff_bias: -0.3
+  size_preference: small_heavy
+persona_prompt_excerpt: 'Takumi is a Beginner LoosePassiveStation persona. Prioritize
+  コーリングステーション, ブラフが効かない. Preserve leaks: river call-down過多, ブラフが効きにくい.'

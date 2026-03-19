@@ -27,12 +27,12 @@
 		destroyGame,
 		heroPreflopFold,
 	} from '$lib/stores/gameStore';
-	import { rankingEntries } from '$lib/stores/rankingStore';
+	import { leagueRanking } from '$lib/stores/leagueStore';
 	import { HAND_NAMES } from '$lib/engine/evaluator';
 
 	const heroRank = $derived.by(() => {
-		const hero = $rankingEntries.find((e) => e.isHero);
-		return hero?.rankPosition ?? null;
+		const hero = $leagueRanking.find((e) => e.isHero);
+		return hero?.rank ?? null;
 	});
 
 	let showBbTooltip = $state(false);

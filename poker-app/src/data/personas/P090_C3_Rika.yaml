@@ -1,0 +1,47 @@
+id: P090
+display_name: Rika
+cluster_code: C3
+cluster_name: NewLearner
+tier: Beginner
+subtype: C
+summary: 学習開始直後。プリフロップ表を少し見て改善中だが、SB/BBとturn以降が壊れやすい。
+study_maturity: M2
+temperament: passive
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.25
+  practical: 0.55
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.652
+postflop_avg_ev_loss_bb100: 1.667
+target_stats:
+  VPIP: 28.7
+  PFR: 14.8
+  three_bet_pct: 4.0
+  AF: 1.86
+  WTSD: 28.5
+  fold_to_flop_bet: 30.9
+  fold_to_turn_bet: 26.0
+  fold_to_river_bet: 34.0
+style_notes:
+- SB/BBの理解が浅い
+- 学習開始直後
+- 一部だけ正しい
+primary_leaks:
+- thin value不足
+- BB defend後に降り遅い
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.61
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: 0.03
+  bb_defend_bias: 0.01
+postflop_profile:
+  cbet_bias_dry: 0.11
+  cbet_bias_wet: 0.14
+  xr_bias: -0.2
+  turn_barrel_bias: -0.04
+  river_bluff_bias: 0.12
+  size_preference: small_heavy
+persona_prompt_excerpt: 'Rika is a Beginner NewLearner persona. Prioritize SB/BBの理解が浅い,
+  学習開始直後. Preserve leaks: thin value不足, BB defend後に降り遅い.'

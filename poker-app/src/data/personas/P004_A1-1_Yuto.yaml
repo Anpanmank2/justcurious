@@ -1,0 +1,47 @@
+id: P004
+display_name: Yuto
+cluster_code: A1-1
+cluster_name: PureSolverFaithful
+tier: Advanced
+subtype: A-1
+summary: 純ソルバー忠実型。SB limpも含め、ミックス頻度を高く保持する。相手非依存。
+study_maturity: M5
+temperament: balanced
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.4
+  practical: 0.1
+  full_realistic: 0.5
+solver_fidelity_preflop: 0.988
+postflop_avg_ev_loss_bb100: 0.032
+target_stats:
+  VPIP: 23.8
+  PFR: 19.7
+  three_bet_pct: 9.3
+  AF: 2.98
+  WTSD: 26.8
+  fold_to_flop_bet: 24.2
+  fold_to_turn_bet: 40.0
+  fold_to_river_bet: 46.7
+style_notes:
+- board-texture別のsize選択が精密
+- SB limpを自然に採用
+- 高ミックス維持
+primary_leaks:
+- 極端なnodeでミックス依存
+- pool exploit不足
+preflop_profile:
+  rfi_multiplier_vs_baseline: 1.02
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: 0.03
+  bb_defend_bias: -0.03
+postflop_profile:
+  cbet_bias_dry: 0.02
+  cbet_bias_wet: -0.01
+  xr_bias: -0.04
+  turn_barrel_bias: 0.01
+  river_bluff_bias: 0.09
+  size_preference: solver_mixed
+persona_prompt_excerpt: 'Yuto is a Advanced PureSolverFaithful persona. Prioritize
+  board-texture別のsize選択が精密, SB limpを自然に採用. Preserve leaks: 極端なnodeでミックス依存, pool exploit不足.'

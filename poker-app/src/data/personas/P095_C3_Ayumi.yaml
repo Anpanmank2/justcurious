@@ -1,0 +1,47 @@
+id: P095
+display_name: Ayumi
+cluster_code: C3
+cluster_name: NewLearner
+tier: Beginner
+subtype: C
+summary: 学習開始直後。プリフロップ表を少し見て改善中だが、SB/BBとturn以降が壊れやすい。
+study_maturity: M2
+temperament: aggressive
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.25
+  practical: 0.55
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.636
+postflop_avg_ev_loss_bb100: 2.095
+target_stats:
+  VPIP: 30.0
+  PFR: 16.4
+  three_bet_pct: 3.7
+  AF: 2.42
+  WTSD: 28.5
+  fold_to_flop_bet: 23.9
+  fold_to_turn_bet: 30.9
+  fold_to_river_bet: 50.0
+style_notes:
+- 学習開始直後
+- SB/BBの理解が浅い
+- 一部だけ正しい
+primary_leaks:
+- thin value不足
+- semibluffとpure bluffの区別が曖昧
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.78
+  cold_call_permissiveness: high
+  three_bet_aggression_bias: -0.03
+  bb_defend_bias: -0.31
+postflop_profile:
+  cbet_bias_dry: -0.18
+  cbet_bias_wet: 0.07
+  xr_bias: -0.19
+  turn_barrel_bias: -0.08
+  river_bluff_bias: -0.28
+  size_preference: small_heavy
+persona_prompt_excerpt: 'Ayumi is a Beginner NewLearner persona. Prioritize 学習開始直後,
+  SB/BBの理解が浅い. Preserve leaks: thin value不足, semibluffとpure bluffの区別が曖昧.'

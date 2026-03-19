@@ -1,0 +1,47 @@
+id: P083
+display_name: Ryo
+cluster_code: C2
+cluster_name: RecklessAggro
+tier: Beginner
+subtype: C
+summary: 無謀アグロ。ブラフやraiseはするがレンジ理解が薄く、大勝大敗型。
+study_maturity: M1
+temperament: curious
+adaptation_level: none
+sb_strategy_style: raise_heavy
+preflop_tree_mix:
+  solver_simplified: 0.05
+  practical: 0.55
+  full_realistic: 0.4
+solver_fidelity_preflop: 0.434
+postflop_avg_ev_loss_bb100: 2.735
+target_stats:
+  VPIP: 27.7
+  PFR: 21.3
+  three_bet_pct: 4.9
+  AF: 4.32
+  WTSD: 23.7
+  fold_to_flop_bet: 30.7
+  fold_to_turn_bet: 39.1
+  fold_to_river_bet: 53.0
+style_notes:
+- 3bet/jamが雑
+- 無謀なブラフ
+- 一撃勝負型
+primary_leaks:
+- jam雑
+- river overbluff
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.97
+  cold_call_permissiveness: high
+  three_bet_aggression_bias: -0.11
+  bb_defend_bias: -0.18
+postflop_profile:
+  cbet_bias_dry: -0.01
+  cbet_bias_wet: 0.04
+  xr_bias: -0.08
+  turn_barrel_bias: -0.07
+  river_bluff_bias: 0.18
+  size_preference: large_polar
+persona_prompt_excerpt: 'Ryo is a Beginner RecklessAggro persona. Prioritize 3bet/jamが雑,
+  無謀なブラフ. Preserve leaks: jam雑, river overbluff.'

@@ -1,10 +1,38 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import Header from '$lib/components/Header.svelte';
 	import { APP_METADATA } from '../config/constants';
 	import { uiConfig } from '../config/ui';
+	import { leagueStats, leagueRanking, refreshRanking } from '$lib/stores/leagueStore';
+	import { sessionData } from '$lib/stores/game';
 
-	const lobbyStats = uiConfig.lobby.statsSample;
-	const recentWinners = uiConfig.lobby.recentWinnerSamples;
+	// Generate initial ranking on page load if empty
+	onMount(() => {
+		if ($leagueRanking.length === 0) {
+			const records = $sessionData.records;
+			const totalHands = records.length;
+			const vpipCount = records.filter((r) => r.voluntaryPut).length;
+			const pfrCount = records.filter((r) => r.preflopRaise).length;
+			refreshRanking({
+				totalHands,
+				totalProfitBB: $sessionData.cumulativeProfit,
+				vpip: totalHands > 0 ? Math.round((vpipCount / totalHands) * 100 * 10) / 10 : 0,
+				pfr: totalHands > 0 ? Math.round((pfrCount / totalHands) * 100 * 10) / 10 : 0,
+			});
+		}
+	});
+
+	// Live stats from league (reactive)
+	const onlinePlayers = $derived($leagueStats.onlinePlayers);
+	const activeTables = $derived($leagueStats.activeTables);
+	const totalHands = $derived($leagueStats.totalHandsPlayed + $sessionData.records.length);
+
+	// Top 5 from league ranking (reactive)
+	const topPlayers = $derived(
+		$leagueRanking
+			.filter((e) => e.handsPlayed > 0)
+			.slice(0, 5)
+	);
 </script>
 
 <Header />
@@ -20,7 +48,7 @@
 			<!-- Logo mark -->
 			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-6">
 				<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-				<span class="text-xs font-semibold text-emerald-400">{lobbyStats.onlinePlayers.toLocaleString()} players online</span>
+				<span class="text-xs font-semibold text-emerald-400">{onlinePlayers} players online</span>
 			</div>
 
 			<h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white mb-4">
@@ -50,20 +78,20 @@
 			<!-- Live stats cards -->
 			<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto">
 				<div class="bg-white/[0.03] border border-white/5 rounded-xl p-4">
-					<p class="text-2xl sm:text-3xl font-black text-white font-mono">{lobbyStats.onlinePlayers.toLocaleString()}</p>
+					<p class="text-2xl sm:text-3xl font-black text-white font-mono">{onlinePlayers}</p>
 					<p class="text-[11px] text-white/30 mt-1">オンライン</p>
 				</div>
 				<div class="bg-white/[0.03] border border-white/5 rounded-xl p-4">
-					<p class="text-2xl sm:text-3xl font-black text-white font-mono">{lobbyStats.activeTables.toLocaleString()}</p>
+					<p class="text-2xl sm:text-3xl font-black text-white font-mono">{activeTables}</p>
 					<p class="text-[11px] text-white/30 mt-1">アクティブテーブル</p>
 				</div>
 				<div class="bg-white/[0.03] border border-white/5 rounded-xl p-4">
-					<p class="text-2xl sm:text-3xl font-black text-white font-mono">{(lobbyStats.handsToday / 1000).toFixed(0)}k</p>
-					<p class="text-[11px] text-white/30 mt-1">本日のハンド数</p>
+					<p class="text-2xl sm:text-3xl font-black text-white font-mono">{totalHands > 1000 ? `${(totalHands / 1000).toFixed(0)}k` : totalHands.toLocaleString()}</p>
+					<p class="text-[11px] text-white/30 mt-1">累計ハンド数</p>
 				</div>
 				<div class="bg-white/[0.03] border border-white/5 rounded-xl p-4">
-					<p class="text-2xl sm:text-3xl font-black text-white font-mono">{(lobbyStats.totalUsers / 1000).toFixed(1)}k</p>
-					<p class="text-[11px] text-white/30 mt-1">累計ユーザー</p>
+					<p class="text-2xl sm:text-3xl font-black text-white font-mono">101</p>
+					<p class="text-[11px] text-white/30 mt-1">リーグ参加者</p>
 				</div>
 			</div>
 		</div>
@@ -83,7 +111,7 @@
 		</div>
 	</section>
 
-	<!-- Top Players Preview -->
+	<!-- Top Players Preview (live from league ranking) -->
 	<section class="max-w-7xl mx-auto px-4 py-16">
 		<div class="flex items-center justify-between mb-6">
 			<h2 class="text-2xl font-bold text-white">{uiConfig.lobby.topPlayersHeading}</h2>
@@ -100,25 +128,41 @@
 					</tr>
 				</thead>
 				<tbody>
-					{#each recentWinners as player, i}
-						<tr class="border-b border-white/[0.03] hover:bg-white/[0.02] transition-colors">
-							<td class="px-4 py-3">
-								<span class="text-sm font-bold {i === 0 ? 'text-yellow-400' : i === 1 ? 'text-gray-300' : i === 2 ? 'text-amber-600' : 'text-white/40'}">
-									{i + 1}
-								</span>
-							</td>
-							<td class="px-4 py-3">
-								<span class="text-sm font-semibold text-white">{player.name}</span>
-							</td>
-							<td class="px-4 py-3 text-right">
-								<span class="text-sm font-mono font-bold text-emerald-400">+{player.winRate}</span>
-								<span class="text-[10px] text-white/30 ml-1">bb/100</span>
-							</td>
-							<td class="px-4 py-3 text-right hidden sm:table-cell">
-								<span class="text-sm font-mono text-white/40">{player.hands.toLocaleString()}</span>
+					{#if topPlayers.length > 0}
+						{#each topPlayers as player, i}
+							<tr class="border-b border-white/[0.03] hover:bg-white/[0.02] transition-colors
+								{player.isHero ? 'bg-emerald-500/5' : ''}">
+								<td class="px-4 py-3">
+									<span class="text-sm font-bold {i === 0 ? 'text-yellow-400' : i === 1 ? 'text-gray-300' : i === 2 ? 'text-amber-600' : 'text-white/40'}">
+										{player.rank}
+									</span>
+								</td>
+								<td class="px-4 py-3">
+									<span class="text-sm font-semibold {player.isHero ? 'text-emerald-400' : 'text-white'}">
+										{player.isHero ? '★ ' : ''}{player.displayName}
+										{#if player.isHero}
+											<span class="ml-1 text-[9px] bg-emerald-500/20 px-1 py-0.5 rounded text-emerald-400">YOU</span>
+										{/if}
+									</span>
+								</td>
+								<td class="px-4 py-3 text-right">
+									<span class="text-sm font-mono font-bold {player.bbPer100 > 0 ? 'text-emerald-400' : player.bbPer100 < 0 ? 'text-red-400' : 'text-white/40'}">
+										{player.bbPer100 > 0 ? '+' : ''}{player.bbPer100}
+									</span>
+									<span class="text-[10px] text-white/30 ml-1">bb/100</span>
+								</td>
+								<td class="px-4 py-3 text-right hidden sm:table-cell">
+									<span class="text-sm font-mono text-white/40">{player.handsPlayed.toLocaleString()}</span>
+								</td>
+							</tr>
+						{/each}
+					{:else}
+						<tr>
+							<td colspan="4" class="px-4 py-6 text-center text-sm text-white/20">
+								プレイを開始するとリーグランキングが表示されます
 							</td>
 						</tr>
-					{/each}
+					{/if}
 				</tbody>
 			</table>
 		</div>

@@ -1,0 +1,47 @@
+id: P053
+display_name: Kakeru
+cluster_code: B3
+cluster_name: AggroExperimenter
+tier: Intermediate
+subtype: B
+summary: アグレ実験家。性格が前のめりで、SB赤字が大きくなりやすい。
+study_maturity: M3
+temperament: ego-driven
+adaptation_level: light
+sb_strategy_style: raise_heavy
+preflop_tree_mix:
+  solver_simplified: 0.2
+  practical: 0.45
+  full_realistic: 0.35
+solver_fidelity_preflop: 0.738
+postflop_avg_ev_loss_bb100: 0.686
+target_stats:
+  VPIP: 25.4
+  PFR: 20.5
+  three_bet_pct: 8.0
+  AF: 3.06
+  WTSD: 27.7
+  fold_to_flop_bet: 19.2
+  fold_to_turn_bet: 24.9
+  fold_to_river_bet: 45.8
+style_notes:
+- XR多め
+- SB赤字が出やすい
+- アグレ実験好き
+primary_leaks:
+- wet board overbluff
+- SB loss過大
+preflop_profile:
+  rfi_multiplier_vs_baseline: 1.02
+  cold_call_permissiveness: high
+  three_bet_aggression_bias: -0.22
+  bb_defend_bias: -0.12
+postflop_profile:
+  cbet_bias_dry: -0.14
+  cbet_bias_wet: 0.12
+  xr_bias: 0.11
+  turn_barrel_bias: 0.15
+  river_bluff_bias: -0.25
+  size_preference: large_polar
+persona_prompt_excerpt: 'Kakeru is a Intermediate AggroExperimenter persona. Prioritize
+  XR多め, SB赤字が出やすい. Preserve leaks: wet board overbluff, SB loss過大.'

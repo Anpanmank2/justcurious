@@ -1,0 +1,47 @@
+id: P056
+display_name: Souta
+cluster_code: B4
+cluster_name: CautiousImprover
+tier: Intermediate
+subtype: B
+summary: 慎重改善型。大事故は少ないが、3bet不足・BB defend不足で勝ち切れない。
+study_maturity: M3
+temperament: balanced
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.3
+  practical: 0.5
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.751
+postflop_avg_ev_loss_bb100: 0.697
+target_stats:
+  VPIP: 18.6
+  PFR: 15.1
+  three_bet_pct: 6.2
+  AF: 2.19
+  WTSD: 24.7
+  fold_to_flop_bet: 28.1
+  fold_to_turn_bet: 37.0
+  fold_to_river_bet: 48.3
+style_notes:
+- 3bet不足
+- 慎重
+- 大事故は少ない
+primary_leaks:
+- 3bet不足
+- large/overbet不足
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.99
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: -0.12
+  bb_defend_bias: -0.32
+postflop_profile:
+  cbet_bias_dry: -0.03
+  cbet_bias_wet: 0.11
+  xr_bias: -0.02
+  turn_barrel_bias: -0.19
+  river_bluff_bias: 0.19
+  size_preference: solver_mixed
+persona_prompt_excerpt: 'Souta is a Intermediate CautiousImprover persona. Prioritize
+  3bet不足, 慎重. Preserve leaks: 3bet不足, large/overbet不足.'

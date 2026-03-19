@@ -1,0 +1,47 @@
+id: P060
+display_name: Arisa
+cluster_code: B4
+cluster_name: CautiousImprover
+tier: Intermediate
+subtype: B
+summary: 慎重改善型。大事故は少ないが、3bet不足・BB defend不足で勝ち切れない。
+study_maturity: M3
+temperament: calm
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.3
+  practical: 0.5
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.724
+postflop_avg_ev_loss_bb100: 0.696
+target_stats:
+  VPIP: 19.3
+  PFR: 15.2
+  three_bet_pct: 5.4
+  AF: 2.2
+  WTSD: 24.8
+  fold_to_flop_bet: 35.3
+  fold_to_turn_bet: 46.9
+  fold_to_river_bet: 53.0
+style_notes:
+- 慎重
+- 大事故は少ない
+- 3bet不足
+primary_leaks:
+- overfold
+- large/overbet不足
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.97
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: -0.08
+  bb_defend_bias: 0.13
+postflop_profile:
+  cbet_bias_dry: 0.07
+  cbet_bias_wet: 0.18
+  xr_bias: -0.14
+  turn_barrel_bias: 0.05
+  river_bluff_bias: 0.12
+  size_preference: solver_mixed
+persona_prompt_excerpt: 'Arisa is a Intermediate CautiousImprover persona. Prioritize
+  慎重, 大事故は少ない. Preserve leaks: overfold, large/overbet不足.'

@@ -35,7 +35,8 @@
 		}
 	});
 
-	const emoji = $derived(uiConfig.playerAvatars[player.id as keyof typeof uiConfig.playerAvatars] || '👤');
+	const SEAT_AVATARS = ['😎', '🤖', '🦊', '🐺', '🦁', '🐻'] as const;
+	const emoji = $derived(player.isHero ? '😎' : (SEAT_AVATARS[player.seatIndex] ?? '👤'));
 	const stackDecimals = uiConfig.stackDisplay.decimalPlaces;
 	const stackColor = $derived(
 		player.stack > uiConfig.stackDisplay.warningBb

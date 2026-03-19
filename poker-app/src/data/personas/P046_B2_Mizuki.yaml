@@ -1,0 +1,47 @@
+id: P046
+display_name: Mizuki
+cluster_code: B2
+cluster_name: PreflopStrongPostWeak
+tier: Intermediate
+subtype: B
+summary: プリフロップ秀才、ポスト弱者。レンジ暗記は強いがturn/riverで受け身。
+study_maturity: M3
+temperament: calm
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.4
+  practical: 0.35
+  full_realistic: 0.25
+solver_fidelity_preflop: 0.805
+postflop_avg_ev_loss_bb100: 0.877
+target_stats:
+  VPIP: 23.2
+  PFR: 17.6
+  three_bet_pct: 6.8
+  AF: 2.04
+  WTSD: 28.9
+  fold_to_flop_bet: 27.9
+  fold_to_turn_bet: 29.4
+  fold_to_river_bet: 38.9
+style_notes:
+- 勝ち切れない中級
+- turnで受け身
+- レンジ暗記は強い
+primary_leaks:
+- turn underbluff
+- river bluff-catch過多
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.91
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: -0.01
+  bb_defend_bias: -0.08
+postflop_profile:
+  cbet_bias_dry: -0.09
+  cbet_bias_wet: 0.09
+  xr_bias: -0.15
+  turn_barrel_bias: -0.04
+  river_bluff_bias: -0.18
+  size_preference: large_polar
+persona_prompt_excerpt: 'Mizuki is a Intermediate PreflopStrongPostWeak persona. Prioritize
+  勝ち切れない中級, turnで受け身. Preserve leaks: turn underbluff, river bluff-catch過多.'

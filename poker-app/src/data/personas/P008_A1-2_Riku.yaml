@@ -1,0 +1,47 @@
+id: P008
+display_name: Riku
+cluster_code: A1-2
+cluster_name: RoundedSolver
+tier: Advanced
+subtype: A-1
+summary: 丸めソルバー型。理論は高忠実だが、境界ハンドを少し丸めて実装安定性を優先。
+study_maturity: M5
+temperament: passive
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.5
+  practical: 0.25
+  full_realistic: 0.25
+solver_fidelity_preflop: 0.963
+postflop_avg_ev_loss_bb100: 0.047
+target_stats:
+  VPIP: 24.3
+  PFR: 20.3
+  three_bet_pct: 8.1
+  AF: 3.14
+  WTSD: 27.4
+  fold_to_flop_bet: 27.4
+  fold_to_turn_bet: 29.7
+  fold_to_river_bet: 41.1
+style_notes:
+- 学習用として再現しやすい
+- 実装安定性重視
+- 境界ハンドを丸める
+primary_leaks:
+- 厳密GTOより可読性優先
+- overbet nodeで一部単純化
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.91
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: 0.14
+  bb_defend_bias: 0.13
+postflop_profile:
+  cbet_bias_dry: 0.07
+  cbet_bias_wet: -0.08
+  xr_bias: -0.0
+  turn_barrel_bias: -0.05
+  river_bluff_bias: -0.02
+  size_preference: solver_mixed
+persona_prompt_excerpt: 'Riku is a Advanced RoundedSolver persona. Prioritize 学習用として再現しやすい,
+  実装安定性重視. Preserve leaks: 厳密GTOより可読性優先, overbet nodeで一部単純化.'

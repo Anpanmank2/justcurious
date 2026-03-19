@@ -1,0 +1,47 @@
+id: P043
+display_name: Rikuo
+cluster_code: B2
+cluster_name: PreflopStrongPostWeak
+tier: Intermediate
+subtype: B
+summary: プリフロップ秀才、ポスト弱者。レンジ暗記は強いがturn/riverで受け身。
+study_maturity: M3
+temperament: aggressive
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.4
+  practical: 0.35
+  full_realistic: 0.25
+solver_fidelity_preflop: 0.769
+postflop_avg_ev_loss_bb100: 0.997
+target_stats:
+  VPIP: 22.8
+  PFR: 17.2
+  three_bet_pct: 6.6
+  AF: 2.24
+  WTSD: 29.7
+  fold_to_flop_bet: 27.4
+  fold_to_turn_bet: 35.3
+  fold_to_river_bet: 48.9
+style_notes:
+- turnで受け身
+- レンジ暗記は強い
+- 勝ち切れない中級
+primary_leaks:
+- turn underbluff
+- value取り逃し
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.91
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: -0.05
+  bb_defend_bias: 0.15
+postflop_profile:
+  cbet_bias_dry: -0.04
+  cbet_bias_wet: 0.08
+  xr_bias: -0.07
+  turn_barrel_bias: -0.09
+  river_bluff_bias: -0.2
+  size_preference: small_heavy
+persona_prompt_excerpt: 'Rikuo is a Intermediate PreflopStrongPostWeak persona. Prioritize
+  turnで受け身, レンジ暗記は強い. Preserve leaks: turn underbluff, value取り逃し.'

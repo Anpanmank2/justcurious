@@ -1,0 +1,47 @@
+id: P006
+display_name: Minato
+cluster_code: A1-2
+cluster_name: RoundedSolver
+tier: Advanced
+subtype: A-1
+summary: 丸めソルバー型。理論は高忠実だが、境界ハンドを少し丸めて実装安定性を優先。
+study_maturity: M5
+temperament: balanced
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.5
+  practical: 0.25
+  full_realistic: 0.25
+solver_fidelity_preflop: 0.962
+postflop_avg_ev_loss_bb100: 0.098
+target_stats:
+  VPIP: 23.1
+  PFR: 20.8
+  three_bet_pct: 9.4
+  AF: 2.75
+  WTSD: 26.5
+  fold_to_flop_bet: 29.7
+  fold_to_turn_bet: 29.5
+  fold_to_river_bet: 46.1
+style_notes:
+- 学習用として再現しやすい
+- 実装安定性重視
+- 境界ハンドを丸める
+primary_leaks:
+- overbet nodeで一部単純化
+- 厳密GTOより可読性優先
+preflop_profile:
+  rfi_multiplier_vs_baseline: 1.04
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: 0.06
+  bb_defend_bias: -0.03
+postflop_profile:
+  cbet_bias_dry: 0.03
+  cbet_bias_wet: -0.03
+  xr_bias: 0.06
+  turn_barrel_bias: -0.01
+  river_bluff_bias: -0.05
+  size_preference: solver_mixed
+persona_prompt_excerpt: 'Minato is a Advanced RoundedSolver persona. Prioritize 学習用として再現しやすい,
+  実装安定性重視. Preserve leaks: overbet nodeで一部単純化, 厳密GTOより可読性優先.'

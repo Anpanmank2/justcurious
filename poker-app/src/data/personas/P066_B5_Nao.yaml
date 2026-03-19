@@ -1,0 +1,47 @@
+id: P066
+display_name: Nao
+cluster_code: B5
+cluster_name: VideoLearner
+tier: Intermediate
+subtype: B
+summary: 動画学習型。一部の定石だけ妙に正しいが、例外処理や特殊textureで崩れる。
+study_maturity: M3
+temperament: aggressive
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.4
+  practical: 0.4
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.776
+postflop_avg_ev_loss_bb100: 0.783
+target_stats:
+  VPIP: 23.6
+  PFR: 18.0
+  three_bet_pct: 7.5
+  AF: 2.28
+  WTSD: 27.0
+  fold_to_flop_bet: 21.5
+  fold_to_turn_bet: 31.9
+  fold_to_river_bet: 40.2
+style_notes:
+- monotone/pairedで崩れる
+- 動画で学んだ定石が強い
+- 例外処理に弱い
+primary_leaks:
+- 暗記外のlineで停止
+- overbet node弱い
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.87
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: 0.22
+  bb_defend_bias: -0.1
+postflop_profile:
+  cbet_bias_dry: 0.19
+  cbet_bias_wet: 0.16
+  xr_bias: 0.13
+  turn_barrel_bias: 0.22
+  river_bluff_bias: 0.08
+  size_preference: small_heavy
+persona_prompt_excerpt: 'Nao is a Intermediate VideoLearner persona. Prioritize monotone/pairedで崩れる,
+  動画で学んだ定石が強い. Preserve leaks: 暗記外のlineで停止, overbet node弱い.'

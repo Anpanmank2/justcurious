@@ -1,0 +1,47 @@
+id: P064
+display_name: Shiori
+cluster_code: B4
+cluster_name: CautiousImprover
+tier: Intermediate
+subtype: B
+summary: 慎重改善型。大事故は少ないが、3bet不足・BB defend不足で勝ち切れない。
+study_maturity: M3
+temperament: balanced
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.3
+  practical: 0.5
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.696
+postflop_avg_ev_loss_bb100: 0.627
+target_stats:
+  VPIP: 19.7
+  PFR: 17.6
+  three_bet_pct: 4.6
+  AF: 1.79
+  WTSD: 24.8
+  fold_to_flop_bet: 35.1
+  fold_to_turn_bet: 40.2
+  fold_to_river_bet: 57.2
+style_notes:
+- 慎重
+- 3bet不足
+- 大事故は少ない
+primary_leaks:
+- overfold
+- large/overbet不足
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.83
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: 0.07
+  bb_defend_bias: -0.29
+postflop_profile:
+  cbet_bias_dry: 0.06
+  cbet_bias_wet: 0.02
+  xr_bias: 0.03
+  turn_barrel_bias: -0.16
+  river_bluff_bias: 0.02
+  size_preference: medium_heavy
+persona_prompt_excerpt: 'Shiori is a Intermediate CautiousImprover persona. Prioritize
+  慎重, 3bet不足. Preserve leaks: overfold, large/overbet不足.'

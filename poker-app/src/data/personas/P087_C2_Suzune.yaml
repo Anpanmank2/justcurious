@@ -1,0 +1,47 @@
+id: P087
+display_name: Suzune
+cluster_code: C2
+cluster_name: RecklessAggro
+tier: Beginner
+subtype: C
+summary: 無謀アグロ。ブラフやraiseはするがレンジ理解が薄く、大勝大敗型。
+study_maturity: M1
+temperament: aggressive
+adaptation_level: none
+sb_strategy_style: raise_heavy
+preflop_tree_mix:
+  solver_simplified: 0.05
+  practical: 0.55
+  full_realistic: 0.4
+solver_fidelity_preflop: 0.417
+postflop_avg_ev_loss_bb100: 2.083
+target_stats:
+  VPIP: 31.5
+  PFR: 20.9
+  three_bet_pct: 6.0
+  AF: 4.22
+  WTSD: 28.1
+  fold_to_flop_bet: 27.4
+  fold_to_turn_bet: 25.1
+  fold_to_river_bet: 32.2
+style_notes:
+- 無謀なブラフ
+- 一撃勝負型
+- 3bet/jamが雑
+primary_leaks:
+- jam雑
+- blocker無視
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.83
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: 0.24
+  bb_defend_bias: 0.2
+postflop_profile:
+  cbet_bias_dry: -0.11
+  cbet_bias_wet: 0.16
+  xr_bias: 0.08
+  turn_barrel_bias: 0.03
+  river_bluff_bias: -0.19
+  size_preference: solver_mixed
+persona_prompt_excerpt: 'Suzune is a Beginner RecklessAggro persona. Prioritize 無謀なブラフ,
+  一撃勝負型. Preserve leaks: jam雑, blocker無視.'

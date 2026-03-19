@@ -1,0 +1,47 @@
+id: P011
+display_name: Hinata
+cluster_code: A2-1
+cluster_name: PoolPunisher
+tier: Advanced
+subtype: A-2
+summary: overfold pool を狩る exploit 型。dry board small c-betとturn barrelが増える。
+study_maturity: M5
+temperament: calm
+adaptation_level: light
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.2
+  practical: 0.3
+  full_realistic: 0.5
+solver_fidelity_preflop: 0.787
+postflop_avg_ev_loss_bb100: 0.171
+target_stats:
+  VPIP: 26.2
+  PFR: 22.0
+  three_bet_pct: 9.8
+  AF: 3.41
+  WTSD: 24.3
+  fold_to_flop_bet: 25.3
+  fold_to_turn_bet: 34.5
+  fold_to_river_bet: 43.1
+style_notes:
+- probeにも対抗
+- dry board small c-bet増加
+- overfold観測でbarrel増加
+primary_leaks:
+- 分散が高い
+- station相手には過剰ブラフが裏目
+preflop_profile:
+  rfi_multiplier_vs_baseline: 1.04
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: -0.07
+  bb_defend_bias: 0.12
+postflop_profile:
+  cbet_bias_dry: 0.05
+  cbet_bias_wet: -0.08
+  xr_bias: -0.03
+  turn_barrel_bias: -0.05
+  river_bluff_bias: -0.03
+  size_preference: medium_heavy
+persona_prompt_excerpt: 'Hinata is a Advanced PoolPunisher persona. Prioritize probeにも対抗,
+  dry board small c-bet増加. Preserve leaks: 分散が高い, station相手には過剰ブラフが裏目.'

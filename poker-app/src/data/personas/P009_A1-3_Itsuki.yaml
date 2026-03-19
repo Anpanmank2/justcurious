@@ -1,0 +1,47 @@
+id: P009
+display_name: Itsuki
+cluster_code: A1-3
+cluster_name: RaiseOnlyElite
+tier: Advanced
+subtype: A-1
+summary: SB raise-only elite。高精度TAGだがSB limp treeは採用しない。
+study_maturity: M5
+temperament: balanced
+adaptation_level: none
+sb_strategy_style: raise_only
+preflop_tree_mix:
+  solver_simplified: 0.5
+  practical: 0.35
+  full_realistic: 0.15
+solver_fidelity_preflop: 0.963
+postflop_avg_ev_loss_bb100: 0.146
+target_stats:
+  VPIP: 23.1
+  PFR: 21.0
+  three_bet_pct: 8.4
+  AF: 3.27
+  WTSD: 25.4
+  fold_to_flop_bet: 32.0
+  fold_to_turn_bet: 34.7
+  fold_to_river_bet: 50.2
+style_notes:
+- SB raise-only
+- linear 3bet多め
+- 人間レギュラー寄り
+primary_leaks:
+- blind-vs-blindでやや線形寄り
+- 相手非依存ゆえ搾取不足
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.99
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: 0.07
+  bb_defend_bias: -0.13
+postflop_profile:
+  cbet_bias_dry: 0.02
+  cbet_bias_wet: 0.0
+  xr_bias: 0.06
+  turn_barrel_bias: -0.05
+  river_bluff_bias: 0.09
+  size_preference: solver_mixed
+persona_prompt_excerpt: 'Itsuki is a Advanced RaiseOnlyElite persona. Prioritize SB
+  raise-only, linear 3bet多め. Preserve leaks: blind-vs-blindでやや線形寄り, 相手非依存ゆえ搾取不足.'

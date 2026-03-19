@@ -1,0 +1,47 @@
+id: P088
+display_name: Mahiro
+cluster_code: C2
+cluster_name: RecklessAggro
+tier: Beginner
+subtype: C
+summary: 無謀アグロ。ブラフやraiseはするがレンジ理解が薄く、大勝大敗型。
+study_maturity: M1
+temperament: passive
+adaptation_level: none
+sb_strategy_style: raise_heavy
+preflop_tree_mix:
+  solver_simplified: 0.05
+  practical: 0.55
+  full_realistic: 0.4
+solver_fidelity_preflop: 0.457
+postflop_avg_ev_loss_bb100: 3.131
+target_stats:
+  VPIP: 33.4
+  PFR: 21.3
+  three_bet_pct: 5.7
+  AF: 2.57
+  WTSD: 29.4
+  fold_to_flop_bet: 28.0
+  fold_to_turn_bet: 39.0
+  fold_to_river_bet: 48.4
+style_notes:
+- 一撃勝負型
+- 3bet/jamが雑
+- 無謀なブラフ
+primary_leaks:
+- river overbluff
+- jam雑
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.83
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: 0.11
+  bb_defend_bias: -0.03
+postflop_profile:
+  cbet_bias_dry: -0.05
+  cbet_bias_wet: 0.08
+  xr_bias: 0.12
+  turn_barrel_bias: 0.09
+  river_bluff_bias: -0.3
+  size_preference: medium_heavy
+persona_prompt_excerpt: 'Mahiro is a Beginner RecklessAggro persona. Prioritize 一撃勝負型,
+  3bet/jamが雑. Preserve leaks: river overbluff, jam雑.'

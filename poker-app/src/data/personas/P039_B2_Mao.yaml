@@ -1,0 +1,47 @@
+id: P039
+display_name: Mao
+cluster_code: B2
+cluster_name: PreflopStrongPostWeak
+tier: Intermediate
+subtype: B
+summary: プリフロップ秀才、ポスト弱者。レンジ暗記は強いがturn/riverで受け身。
+study_maturity: M3
+temperament: calm
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.4
+  practical: 0.35
+  full_realistic: 0.25
+solver_fidelity_preflop: 0.795
+postflop_avg_ev_loss_bb100: 0.806
+target_stats:
+  VPIP: 23.0
+  PFR: 18.4
+  three_bet_pct: 7.2
+  AF: 2.46
+  WTSD: 28.6
+  fold_to_flop_bet: 28.9
+  fold_to_turn_bet: 35.4
+  fold_to_river_bet: 50.6
+style_notes:
+- レンジ暗記は強い
+- 勝ち切れない中級
+- turnで受け身
+primary_leaks:
+- value取り逃し
+- river bluff-catch過多
+preflop_profile:
+  rfi_multiplier_vs_baseline: 1.04
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: 0.3
+  bb_defend_bias: -0.28
+postflop_profile:
+  cbet_bias_dry: -0.11
+  cbet_bias_wet: -0.01
+  xr_bias: -0.04
+  turn_barrel_bias: -0.06
+  river_bluff_bias: 0.22
+  size_preference: large_polar
+persona_prompt_excerpt: 'Mao is a Intermediate PreflopStrongPostWeak persona. Prioritize
+  レンジ暗記は強い, 勝ち切れない中級. Preserve leaks: value取り逃し, river bluff-catch過多.'

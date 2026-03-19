@@ -1,0 +1,47 @@
+id: P089
+display_name: Honoka
+cluster_code: C3
+cluster_name: NewLearner
+tier: Beginner
+subtype: C
+summary: 学習開始直後。プリフロップ表を少し見て改善中だが、SB/BBとturn以降が壊れやすい。
+study_maturity: M2
+temperament: calm
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.25
+  practical: 0.55
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.603
+postflop_avg_ev_loss_bb100: 2.453
+target_stats:
+  VPIP: 24.6
+  PFR: 15.2
+  three_bet_pct: 3.2
+  AF: 2.11
+  WTSD: 31.7
+  fold_to_flop_bet: 23.5
+  fold_to_turn_bet: 36.7
+  fold_to_river_bet: 50.0
+style_notes:
+- 一部だけ正しい
+- 学習開始直後
+- SB/BBの理解が浅い
+primary_leaks:
+- semibluffとpure bluffの区別が曖昧
+- thin value不足
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.77
+  cold_call_permissiveness: high
+  three_bet_aggression_bias: 0.05
+  bb_defend_bias: -0.12
+postflop_profile:
+  cbet_bias_dry: 0.11
+  cbet_bias_wet: -0.12
+  xr_bias: -0.1
+  turn_barrel_bias: -0.21
+  river_bluff_bias: -0.19
+  size_preference: large_polar
+persona_prompt_excerpt: 'Honoka is a Beginner NewLearner persona. Prioritize 一部だけ正しい,
+  学習開始直後. Preserve leaks: semibluffとpure bluffの区別が曖昧, thin value不足.'

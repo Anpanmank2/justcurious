@@ -1,0 +1,47 @@
+id: P080
+display_name: Airi
+cluster_code: C1
+cluster_name: LoosePassiveStation
+tier: Beginner
+subtype: C
+summary: ルースパッシブ・コーリングステーション。学習価値を落とす現行課題の中心再現タイプ。
+study_maturity: M1
+temperament: aggressive
+adaptation_level: none
+sb_strategy_style: limp_heavy
+preflop_tree_mix:
+  solver_simplified: 0.1
+  practical: 0.6
+  full_realistic: 0.3
+solver_fidelity_preflop: 0.555
+postflop_avg_ev_loss_bb100: 2.885
+target_stats:
+  VPIP: 34.5
+  PFR: 13.3
+  three_bet_pct: 3.4
+  AF: 0.83
+  WTSD: 37.6
+  fold_to_flop_bet: 20.9
+  fold_to_turn_bet: 20.9
+  fold_to_river_bet: 26.0
+style_notes:
+- コーリングステーション
+- WTSDが高い
+- ブラフが効かない
+primary_leaks:
+- river call-down過多
+- ブラフが効きにくい
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.9
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: -0.04
+  bb_defend_bias: -0.03
+postflop_profile:
+  cbet_bias_dry: 0.1
+  cbet_bias_wet: 0.1
+  xr_bias: -0.14
+  turn_barrel_bias: 0.25
+  river_bluff_bias: -0.21
+  size_preference: medium_heavy
+persona_prompt_excerpt: 'Airi is a Beginner LoosePassiveStation persona. Prioritize
+  コーリングステーション, WTSDが高い. Preserve leaks: river call-down過多, ブラフが効きにくい.'

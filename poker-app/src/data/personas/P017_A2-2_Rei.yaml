@@ -1,0 +1,47 @@
+id: P017
+display_name: Rei
+cluster_code: A2-2
+cluster_name: StationHunter
+tier: Advanced
+subtype: A-2
+summary: コーリングステーション狩り。ブラフを削り、thin valueと大きいvalue sizeを増やす。
+study_maturity: M5
+temperament: balanced
+adaptation_level: light
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.15
+  practical: 0.45
+  full_realistic: 0.4
+solver_fidelity_preflop: 0.824
+postflop_avg_ev_loss_bb100: 0.214
+target_stats:
+  VPIP: 25.2
+  PFR: 18.6
+  three_bet_pct: 8.6
+  AF: 3.78
+  WTSD: 28.4
+  fold_to_flop_bet: 30.6
+  fold_to_turn_bet: 34.9
+  fold_to_river_bet: 50.2
+style_notes:
+- size大きめのvalue
+- stationに対しthin value増加
+- river bluff削減
+primary_leaks:
+- 均衡相手にはA1未満
+- overfold相手への圧不足
+preflop_profile:
+  rfi_multiplier_vs_baseline: 1.0
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: 0.12
+  bb_defend_bias: 0.11
+postflop_profile:
+  cbet_bias_dry: 0.08
+  cbet_bias_wet: 0.07
+  xr_bias: -0.04
+  turn_barrel_bias: 0.05
+  river_bluff_bias: 0.04
+  size_preference: large_polar
+persona_prompt_excerpt: 'Rei is a Advanced StationHunter persona. Prioritize size大きめのvalue,
+  stationに対しthin value増加. Preserve leaks: 均衡相手にはA1未満, overfold相手への圧不足.'

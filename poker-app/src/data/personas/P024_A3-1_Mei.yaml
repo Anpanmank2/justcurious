@@ -1,0 +1,47 @@
+id: P024
+display_name: Mei
+cluster_code: A3-1
+cluster_name: LiveProTAG
+tier: Advanced
+subtype: A-3
+summary: オールドスクール寄りTAG。プリフロップはややタイト、ポストフロップは経験則が強い。
+study_maturity: M4
+temperament: balanced
+adaptation_level: light
+sb_strategy_style: raise_only
+preflop_tree_mix:
+  solver_simplified: 0.15
+  practical: 0.5
+  full_realistic: 0.35
+solver_fidelity_preflop: 0.649
+postflop_avg_ev_loss_bb100: 0.5
+target_stats:
+  VPIP: 22.5
+  PFR: 18.1
+  three_bet_pct: 7.0
+  AF: 2.7
+  WTSD: 27.4
+  fold_to_flop_bet: 26.2
+  fold_to_turn_bet: 30.3
+  fold_to_river_bet: 42.1
+style_notes:
+- river underbluff傾向
+- タイト寄り
+- 強いハンド中心に3bet
+primary_leaks:
+- 小サイズ多用不足
+- 3bet線形寄り
+preflop_profile:
+  rfi_multiplier_vs_baseline: 1.0
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: -0.02
+  bb_defend_bias: -0.14
+postflop_profile:
+  cbet_bias_dry: -0.04
+  cbet_bias_wet: -0.02
+  xr_bias: -0.04
+  turn_barrel_bias: 0.03
+  river_bluff_bias: -0.03
+  size_preference: medium_heavy
+persona_prompt_excerpt: 'Mei is a Advanced LiveProTAG persona. Prioritize river underbluff傾向,
+  タイト寄り. Preserve leaks: 小サイズ多用不足, 3bet線形寄り.'

@@ -1,0 +1,47 @@
+id: P030
+display_name: Koharu
+cluster_code: B1
+cluster_name: RisingScholar
+tier: Intermediate
+subtype: B
+summary: 伸びる優等生。あと10万ハンドでAdvanced入り候補。プリフロップはかなり整っている。
+study_maturity: M4
+temperament: curious
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.35
+  practical: 0.45
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.815
+postflop_avg_ev_loss_bb100: 0.48
+target_stats:
+  VPIP: 23.0
+  PFR: 19.0
+  three_bet_pct: 7.8
+  AF: 2.89
+  WTSD: 26.3
+  fold_to_flop_bet: 33.2
+  fold_to_turn_bet: 41.0
+  fold_to_river_bet: 47.9
+style_notes:
+- プリフロップ整備済み
+- あと10万ハンドで上級候補
+- riverだけ甘い
+primary_leaks:
+- monotone/pairedで精度低下
+- turn barrel選定が甘い
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.83
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: 0.22
+  bb_defend_bias: 0.14
+postflop_profile:
+  cbet_bias_dry: -0.2
+  cbet_bias_wet: 0.14
+  xr_bias: -0.02
+  turn_barrel_bias: -0.22
+  river_bluff_bias: -0.04
+  size_preference: large_polar
+persona_prompt_excerpt: 'Koharu is a Intermediate RisingScholar persona. Prioritize
+  プリフロップ整備済み, あと10万ハンドで上級候補. Preserve leaks: monotone/pairedで精度低下, turn barrel選定が甘い.'

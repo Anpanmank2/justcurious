@@ -1,0 +1,199 @@
+{
+  "panel_id": "smoke_test_panel",
+  "panel_name": "Smoke Test Persona Panel",
+  "description": "5-persona panel covering elite, mid-level, and beginner players with online/live orientations. Used for initial product validation and smoke testing.",
+  "personas": [
+    {
+      "id": "P-ELITE-01",
+      "name": "Ryota 'GTO_Solver' Tanaka",
+      "archetype": "Elite Online Grinder",
+      "orientation": "online",
+      "skill_level": "elite",
+      "profile": {
+        "age": 28,
+        "experience_years": 8,
+        "primary_game": "6-Max NLHE",
+        "typical_stakes": "NL200-NL500",
+        "hands_played": 2000000,
+        "win_rate_bb100": 4.2,
+        "tools_used": ["PioSolver", "GTO Wizard", "HoldemManager3", "Equilab"],
+        "sessions_per_week": 30
+      },
+      "expectations": {
+        "rule_integrity": "Zero tolerance for rule errors. Any deviation from standard poker rules is a ship-stopper.",
+        "hand_evaluation": "Must be 100% correct. Kicker comparisons, split pots, side pots — all must work perfectly.",
+        "ui_speed": "Sub-second response for all actions. Timer accuracy matters.",
+        "bet_sizing": "Pot-relative sizing must be mathematically correct. Slider must allow precise entry.",
+        "hud_stats": "VPIP/PFR must be real-time and accurate. Want AF, WTSD, W$SD.",
+        "equity_display": "Equity must use proper Monte Carlo, not approximations. Chen formula is unacceptable for postflop.",
+        "ai_quality": "AI must play reasonable GTO-adjacent poker. Exploitability is fine but not clownish play.",
+        "competitive_fairness": "RNG must be provably fair. No patterns, no seeding issues."
+      },
+      "tolerance": {
+        "visual_polish": "Low priority. Functionality over aesthetics.",
+        "missing_features": "Medium tolerance if core game loop works.",
+        "bugs": "Zero tolerance for game-breaking bugs. Low tolerance for any rule errors."
+      },
+      "deal_breakers": [
+        "Incorrect hand evaluation",
+        "Side pot calculation errors",
+        "Min-raise rule violations",
+        "Position rotation errors",
+        "Equity calculation using non-MC methods postflop"
+      ]
+    },
+    {
+      "id": "P-MID-ONLINE-01",
+      "name": "Saki 'PokerLab' Yoshida",
+      "archetype": "Mid-Level Online Regular",
+      "orientation": "online",
+      "skill_level": "intermediate",
+      "profile": {
+        "age": 24,
+        "experience_years": 3,
+        "primary_game": "6-Max NLHE Fast Fold",
+        "typical_stakes": "NL25-NL50",
+        "hands_played": 350000,
+        "win_rate_bb100": 6.8,
+        "tools_used": ["PokerTracker4", "Flopzilla"],
+        "sessions_per_week": 15
+      },
+      "expectations": {
+        "rule_integrity": "Must be correct. Will notice obvious errors.",
+        "hand_evaluation": "Must be correct. Notices kicker issues.",
+        "ui_speed": "Fast fold must be instant. No lag between hands.",
+        "bet_sizing": "Pot% presets are essential. Slider is fine but presets matter more.",
+        "hud_stats": "Basic VPIP/PFR is minimum. Want per-session tracking.",
+        "equity_display": "Helpful for learning. Doesn't need to be GTO-perfect.",
+        "ai_quality": "Should feel like real opponents, not bots. Varied styles matter.",
+        "competitive_fairness": "Trusts the platform if it feels fair."
+      },
+      "tolerance": {
+        "visual_polish": "Cares about mobile UX. Plays 60% on phone.",
+        "missing_features": "Wants hand history. Tolerates absence temporarily.",
+        "bugs": "Medium tolerance for cosmetic bugs. Low tolerance for game flow issues."
+      },
+      "deal_breakers": [
+        "Slow fold-to-new-hand transition",
+        "No pot-relative bet sizing",
+        "Stats not tracking across hands",
+        "Action buttons unresponsive on mobile"
+      ]
+    },
+    {
+      "id": "P-BEGINNER-01",
+      "name": "Taro 'FirstHand' Suzuki",
+      "archetype": "Complete Beginner",
+      "orientation": "casual",
+      "skill_level": "beginner",
+      "profile": {
+        "age": 32,
+        "experience_years": 0,
+        "primary_game": "None (learning)",
+        "typical_stakes": "Play money",
+        "hands_played": 0,
+        "win_rate_bb100": null,
+        "tools_used": [],
+        "sessions_per_week": 3
+      },
+      "expectations": {
+        "rule_integrity": "Doesn't know the rules. Needs the game to teach through UX.",
+        "hand_evaluation": "Wants to see what hand they have and why they won/lost.",
+        "ui_speed": "Moderate pace is fine. Needs time to understand.",
+        "bet_sizing": "Confused by bb units. Wants clear labels.",
+        "hud_stats": "Doesn't understand VPIP/PFR. Would appreciate explanations.",
+        "equity_display": "Helpful if explained. Percentage alone is cryptic.",
+        "ai_quality": "Doesn't notice AI quality. Just wants to play.",
+        "competitive_fairness": "Doesn't think about fairness unless something feels wrong."
+      },
+      "tolerance": {
+        "visual_polish": "High priority. Attractive UI encourages continued play.",
+        "missing_features": "High tolerance. Doesn't know what's missing.",
+        "bugs": "Confused by bugs but tolerant. Will blame self before blaming the game."
+      },
+      "deal_breakers": [
+        "No explanation of what buttons do",
+        "Getting stuck with no clear next action",
+        "Intimidating interface with no guidance",
+        "Not understanding why they won or lost"
+      ]
+    },
+    {
+      "id": "P-MID-LIVE-01",
+      "name": "Kenji 'LiveRead' Watanabe",
+      "archetype": "Live Poker Regular Trying Online",
+      "orientation": "live",
+      "skill_level": "intermediate",
+      "profile": {
+        "age": 41,
+        "experience_years": 12,
+        "primary_game": "Live NLHE (full ring and 6-max)",
+        "typical_stakes": "2/5 - 5/10 live",
+        "hands_played": 50000,
+        "win_rate_bb100": 15.0,
+        "tools_used": [],
+        "sessions_per_week": 4
+      },
+      "expectations": {
+        "rule_integrity": "Strict. Knows dealer procedures. Will notice if burn cards are wrong.",
+        "hand_evaluation": "Knows hand rankings perfectly.",
+        "ui_speed": "Prefers slower pace than online grinders. Fast fold is foreign.",
+        "bet_sizing": "Used to chip-based sizing, not slider. Wants to type exact amounts.",
+        "hud_stats": "Skeptical of HUDs. Prefers reading players visually.",
+        "equity_display": "Unnecessary for him. Prefers reads.",
+        "ai_quality": "Wants AI to have personalities. Hates robotic opponents.",
+        "competitive_fairness": "Very concerned about RNG. Wants to see shuffle logic."
+      },
+      "tolerance": {
+        "visual_polish": "Appreciates a realistic table feel. Hates cartoon aesthetics.",
+        "missing_features": "Wants chat, player notes, hand replay.",
+        "bugs": "Low tolerance. Expects casino-grade reliability."
+      },
+      "deal_breakers": [
+        "Incorrect dealer procedures (wrong burn/deal order)",
+        "No way to review previous hands",
+        "AI all playing identically",
+        "Unable to type exact bet amounts"
+      ]
+    },
+    {
+      "id": "P-MOBILE-STRESS-01",
+      "name": "Yui 'Commute' Nakamura",
+      "archetype": "Mobile-First Casual Player",
+      "orientation": "mobile",
+      "skill_level": "beginner-intermediate",
+      "profile": {
+        "age": 26,
+        "experience_years": 1,
+        "primary_game": "Mobile poker apps",
+        "typical_stakes": "Play money",
+        "hands_played": 8000,
+        "win_rate_bb100": -2.5,
+        "tools_used": ["PokerStars mobile"],
+        "sessions_per_week": 10
+      },
+      "expectations": {
+        "rule_integrity": "Trusts the app. Doesn't verify rules.",
+        "hand_evaluation": "Wants winning hand highlighted clearly.",
+        "ui_speed": "Instant. No tolerance for lag on mobile.",
+        "bet_sizing": "Slider must work perfectly on touch. No tiny targets.",
+        "hud_stats": "Nice to have. Not essential.",
+        "equity_display": "Fun feature. Likes seeing percentages.",
+        "ai_quality": "Doesn't care deeply. Wants variety.",
+        "competitive_fairness": "Assumes fairness."
+      },
+      "tolerance": {
+        "visual_polish": "Critical. App must look professional on mobile.",
+        "missing_features": "Wants portrait mode, quick actions, haptic feedback.",
+        "bugs": "Will uninstall on first crash or freeze."
+      },
+      "deal_breakers": [
+        "Buttons too small to tap on phone",
+        "Landscape-only orientation",
+        "Slow load time (>3s)",
+        "Cards unreadable on small screens",
+        "No safe area handling for notched phones"
+      ]
+    }
+  ]
+}

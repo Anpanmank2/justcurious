@@ -1,0 +1,47 @@
+id: P013
+display_name: Toma
+cluster_code: A2-1
+cluster_name: PoolPunisher
+tier: Advanced
+subtype: A-2
+summary: overfold pool を狩る exploit 型。dry board small c-betとturn barrelが増える。
+study_maturity: M5
+temperament: aggressive
+adaptation_level: light
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.2
+  practical: 0.3
+  full_realistic: 0.5
+solver_fidelity_preflop: 0.798
+postflop_avg_ev_loss_bb100: 0.255
+target_stats:
+  VPIP: 24.8
+  PFR: 21.0
+  three_bet_pct: 9.7
+  AF: 3.8
+  WTSD: 27.5
+  fold_to_flop_bet: 21.9
+  fold_to_turn_bet: 39.2
+  fold_to_river_bet: 52.7
+style_notes:
+- overfold観測でbarrel増加
+- dry board small c-bet増加
+- probeにも対抗
+primary_leaks:
+- station相手には過剰ブラフが裏目
+- サンプル不足で誤適応
+preflop_profile:
+  rfi_multiplier_vs_baseline: 1.02
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: 0.09
+  bb_defend_bias: 0.11
+postflop_profile:
+  cbet_bias_dry: 0.06
+  cbet_bias_wet: -0.06
+  xr_bias: 0.05
+  turn_barrel_bias: -0.06
+  river_bluff_bias: 0.07
+  size_preference: large_polar
+persona_prompt_excerpt: 'Toma is a Advanced PoolPunisher persona. Prioritize overfold観測でbarrel増加,
+  dry board small c-bet増加. Preserve leaks: station相手には過剰ブラフが裏目, サンプル不足で誤適応.'

@@ -1,0 +1,47 @@
+id: P047
+display_name: Aina
+cluster_code: B2
+cluster_name: PreflopStrongPostWeak
+tier: Intermediate
+subtype: B
+summary: プリフロップ秀才、ポスト弱者。レンジ暗記は強いがturn/riverで受け身。
+study_maturity: M3
+temperament: ego-driven
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.4
+  practical: 0.35
+  full_realistic: 0.25
+solver_fidelity_preflop: 0.767
+postflop_avg_ev_loss_bb100: 0.566
+target_stats:
+  VPIP: 23.0
+  PFR: 17.1
+  three_bet_pct: 6.8
+  AF: 2.22
+  WTSD: 27.0
+  fold_to_flop_bet: 21.9
+  fold_to_turn_bet: 32.1
+  fold_to_river_bet: 43.9
+style_notes:
+- turnで受け身
+- 勝ち切れない中級
+- レンジ暗記は強い
+primary_leaks:
+- river bluff-catch過多
+- turn underbluff
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.83
+  cold_call_permissiveness: high
+  three_bet_aggression_bias: 0.12
+  bb_defend_bias: -0.05
+postflop_profile:
+  cbet_bias_dry: 0.13
+  cbet_bias_wet: 0.11
+  xr_bias: -0.17
+  turn_barrel_bias: 0.18
+  river_bluff_bias: -0.32
+  size_preference: solver_mixed
+persona_prompt_excerpt: 'Aina is a Intermediate PreflopStrongPostWeak persona. Prioritize
+  turnで受け身, 勝ち切れない中級. Preserve leaks: river bluff-catch過多, turn underbluff.'

@@ -1,0 +1,47 @@
+id: P097
+display_name: Kanon
+cluster_code: C4
+cluster_name: UltraNitty
+tier: Beginner
+subtype: C
+summary: 超慎重型。負け額は小さいが勝てない。open不足・3bet不足・bluff不足。
+study_maturity: M1
+temperament: aggressive
+adaptation_level: none
+sb_strategy_style: raise_only
+preflop_tree_mix:
+  solver_simplified: 0.15
+  practical: 0.65
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.447
+postflop_avg_ev_loss_bb100: 1.822
+target_stats:
+  VPIP: 15.0
+  PFR: 10.6
+  three_bet_pct: 2.5
+  AF: 1.39
+  WTSD: 32.8
+  fold_to_flop_bet: 35.9
+  fold_to_turn_bet: 41.7
+  fold_to_river_bet: 52.9
+style_notes:
+- 超慎重
+- 負けにくいが勝てない
+- open不足
+primary_leaks:
+- 価値の取り逃し
+- open不足
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.87
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: -0.23
+  bb_defend_bias: -0.17
+postflop_profile:
+  cbet_bias_dry: -0.13
+  cbet_bias_wet: 0.06
+  xr_bias: 0.0
+  turn_barrel_bias: -0.04
+  river_bluff_bias: -0.27
+  size_preference: large_polar
+persona_prompt_excerpt: 'Kanon is a Beginner UltraNitty persona. Prioritize 超慎重, 負けにくいが勝てない.
+  Preserve leaks: 価値の取り逃し, open不足.'

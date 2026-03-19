@@ -1,0 +1,47 @@
+id: P019
+display_name: Noa
+cluster_code: A2-3
+cluster_name: RegAdjuster
+tier: Advanced
+subtype: A-2
+summary: 相手が強いとGTOへ戻り、弱いと搾取へ寄せる適応型レギュラー。
+study_maturity: M5
+temperament: aggressive
+adaptation_level: strong
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.25
+  practical: 0.25
+  full_realistic: 0.5
+solver_fidelity_preflop: 0.791
+postflop_avg_ev_loss_bb100: 0.127
+target_stats:
+  VPIP: 24.3
+  PFR: 22.6
+  three_bet_pct: 9.2
+  AF: 3.05
+  WTSD: 25.5
+  fold_to_flop_bet: 25.0
+  fold_to_turn_bet: 32.0
+  fold_to_river_bet: 45.9
+style_notes:
+- 相手の強さでGTO⇄exploit切替
+- 弱者には圧強化
+- reg相手には均衡寄り
+primary_leaks:
+- 再現性が落ちやすい
+- データ不足時の振れ幅
+preflop_profile:
+  rfi_multiplier_vs_baseline: 1.03
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: -0.01
+  bb_defend_bias: 0.13
+postflop_profile:
+  cbet_bias_dry: -0.04
+  cbet_bias_wet: -0.03
+  xr_bias: 0.06
+  turn_barrel_bias: 0.05
+  river_bluff_bias: 0.01
+  size_preference: small_heavy
+persona_prompt_excerpt: 'Noa is a Advanced RegAdjuster persona. Prioritize 相手の強さでGTO⇄exploit切替,
+  弱者には圧強化. Preserve leaks: 再現性が落ちやすい, データ不足時の振れ幅.'

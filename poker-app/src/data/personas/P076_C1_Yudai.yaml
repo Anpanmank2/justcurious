@@ -1,0 +1,47 @@
+id: P076
+display_name: Yudai
+cluster_code: C1
+cluster_name: LoosePassiveStation
+tier: Beginner
+subtype: C
+summary: ルースパッシブ・コーリングステーション。学習価値を落とす現行課題の中心再現タイプ。
+study_maturity: M1
+temperament: aggressive
+adaptation_level: none
+sb_strategy_style: limp_heavy
+preflop_tree_mix:
+  solver_simplified: 0.1
+  practical: 0.6
+  full_realistic: 0.3
+solver_fidelity_preflop: 0.568
+postflop_avg_ev_loss_bb100: 1.312
+target_stats:
+  VPIP: 44.4
+  PFR: 9.8
+  three_bet_pct: 3.3
+  AF: 0.81
+  WTSD: 37.6
+  fold_to_flop_bet: 13.2
+  fold_to_turn_bet: 21.7
+  fold_to_river_bet: 31.1
+style_notes:
+- コーリングステーション
+- WTSDが高い
+- ブラフが効かない
+primary_leaks:
+- river call-down過多
+- flop/turn fold不足
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.75
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: -0.17
+  bb_defend_bias: -0.27
+postflop_profile:
+  cbet_bias_dry: -0.14
+  cbet_bias_wet: 0.09
+  xr_bias: 0.04
+  turn_barrel_bias: -0.04
+  river_bluff_bias: -0.02
+  size_preference: large_polar
+persona_prompt_excerpt: 'Yudai is a Beginner LoosePassiveStation persona. Prioritize
+  コーリングステーション, WTSDが高い. Preserve leaks: river call-down過多, flop/turn fold不足.'

@@ -4,34 +4,74 @@
 	import { uiConfig } from '../../config/ui';
 	import type { ActionThemeToken } from '../../types/ui';
 	import { heroAction, heroFastFold } from '$lib/stores/gameStore';
-	import { availableActions, pot, heroStack, phase } from '$lib/stores/gameStore';
+	import { availableActions, pot, heroStack, phase, currentBet } from '$lib/stores/gameStore';
 
 	let showRaisePanel = $state(false);
+	let showFastFoldConfirm = $state(false);
 	let raiseAmount = $state(gameConfig.raise.minOpenBb.toFixed(1));
-	let showAllInConfirm = $state(false);
 	let inputRef = $state<HTMLInputElement | null>(null);
 
-	// Correct poker terminology:
-	// - BET: first voluntary wager on a street (postflop, currentBet===0)
-	// - RAISE: increasing an existing bet
-	const actionLabel = $derived($availableActions.isBet ? 'BET' : 'RAISE');
-	const actionLabelTo = $derived($availableActions.isBet ? 'BET' : 'RAISE TO');
+	const bbUnit = gameConfig.rules.blinds.unitLabel;
 
-	// Dynamic presets based on pot size
-	const presets = $derived.by(() => {
+	// OD-08: Determine betting pattern
+	// A = preflop open (no raise yet), B = postflop bet (currentBet===0), C = raise (facing a bet/raise)
+	type BetPattern = 'A' | 'B' | 'C';
+	const betPattern = $derived.by((): BetPattern => {
+		if ($phase === 'preflop' && $availableActions.isBet === false && $currentBet <= gameConfig.rules.blinds.bigBlind) {
+			return 'A'; // preflop open raise (only blinds posted)
+		}
+		if ($availableActions.isBet) {
+			return 'B'; // postflop, no bet yet → BET
+		}
+		return 'C'; // facing a bet or raise → RAISE
+	});
+
+	const actionLabel = $derived($availableActions.isBet ? 'BET' : 'RAISE');
+	const actionLabelFull = $derived.by(() => {
+		if (betPattern === 'A') return 'Raise';
+		if (betPattern === 'B') return 'Bet';
+		return 'Raise';
+	});
+
+	// Pattern A presets: fixed bb sizes for preflop open
+	const presetsA = $derived.by(() => {
+		const min = $availableActions.minRaise;
+		const max = $availableActions.maxRaise;
+		return gameConfig.raise.preflopOpenSizes
+			.map((size) => ({ label: `${size}`, amount: Math.max(size, min) }))
+			.filter((p) => p.amount <= max)
+			.map((p) => ({ ...p, amount: Math.min(p.amount, max) }));
+	});
+
+	// Pattern B presets: pot % for postflop bet
+	const presetsB = $derived.by(() => {
 		const p = $pot;
 		const min = $availableActions.minRaise;
 		const max = $availableActions.maxRaise;
-		const items = gameConfig.raise.presetPotRatios.map((ratio) => ({
-			label: `${Math.round(ratio * 100)}%`,
-			amount: Math.max(Math.round(p * ratio * 2) / 2, min),
-		}));
-		return items.map(i => ({ ...i, amount: Math.min(i.amount, max) }));
+		return gameConfig.raise.postflopBetPcts
+			.map((pct) => {
+				const raw = Math.round((p * pct / 100) * 2) / 2; // snap to 0.5
+				return { label: `${pct}%`, amount: Math.max(raw, min) };
+			})
+			.filter((p) => p.amount <= max)
+			.map((p) => ({ ...p, amount: Math.min(p.amount, max) }));
 	});
 
-	// Current raise value as pot %
-	const raiseAsPotPct = $derived($pot > 0 ? Math.round(parseFloat(raiseAmount) / $pot * 100) : 0);
-	const raiseNum = $derived(parseFloat(raiseAmount) || 0);
+	// Pattern C presets: multiplier of facing bet
+	const presetsC = $derived.by(() => {
+		const facing = $currentBet;
+		const min = $availableActions.minRaise;
+		const max = $availableActions.maxRaise;
+		return gameConfig.raise.raiseMultipliers
+			.map((mult) => {
+				const raw = Math.round((facing * mult) * 2) / 2;
+				return { label: `${mult}x`, amount: Math.max(raw, min) };
+			})
+			.filter((p) => p.amount <= max)
+			.map((p) => ({ ...p, amount: Math.min(p.amount, max) }));
+	});
+
+	const presets = $derived(betPattern === 'A' ? presetsA : betPattern === 'B' ? presetsB : presetsC);
 
 	// Validate and clamp raise amount
 	function validateRaise() {
@@ -39,13 +79,6 @@
 		if (isNaN(val)) val = $availableActions.minRaise;
 		val = Math.max($availableActions.minRaise, Math.min($availableActions.maxRaise, val));
 		val = Math.round(val / gameConfig.raise.stepBb) * gameConfig.raise.stepBb;
-		raiseAmount = val.toFixed(1);
-	}
-
-	function adjustRaise(delta: number) {
-		let val = parseFloat(raiseAmount) || $availableActions.minRaise;
-		val = Math.round((val + delta) / gameConfig.raise.stepBb) * gameConfig.raise.stepBb;
-		val = Math.max($availableActions.minRaise, Math.min($availableActions.maxRaise, val));
 		raiseAmount = val.toFixed(1);
 	}
 
@@ -68,7 +101,6 @@
 		if (!showRaisePanel) {
 			showRaisePanel = true;
 			raiseAmount = $availableActions.minRaise.toFixed(1);
-			// Focus input after panel opens
 			setTimeout(() => inputRef?.focus(), 100);
 			return;
 		}
@@ -87,22 +119,22 @@
 	}
 
 	function handleAllIn() {
-		showAllInConfirm = true;
-	}
-
-	function confirmAllIn() {
 		showRaisePanel = false;
-		showAllInConfirm = false;
 		heroAction('allin');
 	}
 
-	function cancelAllIn() {
-		showAllInConfirm = false;
+	function handleFastFold() {
+		showFastFoldConfirm = true;
 	}
 
-	function handleFastFold() {
+	function confirmFastFold() {
 		showRaisePanel = false;
+		showFastFoldConfirm = false;
 		heroFastFold();
+	}
+
+	function cancelFastFold() {
+		showFastFoldConfirm = false;
 	}
 
 	function tokenVars(token: ActionThemeToken, borderWidth: number = 1): string {
@@ -130,22 +162,22 @@
 		`--focus-border: ${themeConfig.actionPanel.raiseInput.focusBorder}`,
 		`--focus-shadow: ${themeConfig.actionPanel.raiseInput.focusShadow}`,
 	].join('; ');
-	const allInPromptStyle = [
+	const confirmSurfaceStyle = [
 		`background: ${themeConfig.actionPanel.confirmationSurface.background}`,
 		`border-color: ${themeConfig.actionPanel.confirmationSurface.border}`,
 	].join('; ');
 </script>
 
 <div class="w-full max-w-lg mx-auto">
-	<!-- ===== Raise panel (toggles when RAISE tapped) ===== -->
+	<!-- ===== Raise/Bet panel (toggles when RAISE/BET tapped) ===== -->
 	{#if showRaisePanel && $availableActions.canRaise}
 		<div class="px-3 pb-3 animate-slide-up">
 			<!-- Preset buttons row -->
-			<div class="flex items-center gap-1.5 mb-2.5">
+			<div class="flex items-center gap-1 mb-2.5 flex-wrap">
 				{#each presets as preset}
 					<button
 						onclick={() => raiseAmount = preset.amount.toFixed(1)}
-						class="action-button flex-1 py-1.5 rounded-lg font-[Oswald] font-bold text-[11px] tracking-wide active:scale-95"
+						class="action-button flex-1 min-w-[40px] py-1.5 rounded-lg font-[Oswald] font-bold text-[11px] tracking-wide active:scale-95"
 						style={presetButtonVars(Math.abs(parseFloat(raiseAmount) - preset.amount) < 0.3)}
 					>
 						{preset.label}
@@ -153,26 +185,23 @@
 				{/each}
 				<button
 					onclick={handleAllIn}
-					class="action-button flex-1 py-1.5 rounded-lg font-[Oswald] font-bold text-[11px] tracking-wide active:scale-95"
+					class="action-button flex-1 min-w-[40px] py-1.5 rounded-lg font-[Oswald] font-bold text-[11px] tracking-wide active:scale-95"
 					style={tokenVars(themeConfig.actions.buttons.allin)}
 				>
-					{uiConfig.labels.common.allIn}
+					Max
 				</button>
 			</div>
 
-			<!-- Number input + ± buttons + pot % -->
+			<!-- Raise button + input box row -->
 			<div class="flex items-center gap-2">
-				<!-- Minus button (44px touch target per Apple HIG) -->
 				<button
-					onclick={() => adjustRaise(-gameConfig.raise.stepBb)}
-					class="action-button w-11 h-11 rounded-lg active:scale-95 flex items-center justify-center font-[Oswald] font-bold text-lg"
-					style={tokenVars(themeConfig.actionPanel.neutralButton)}
+					onclick={handleRaise}
+					class="action-button flex-1 h-11 rounded-lg font-[Oswald] font-bold text-sm tracking-wide active:scale-95"
+					style={tokenVars(themeConfig.actions.buttons.raise, 2)}
 				>
-					−
+					{actionLabelFull} {raiseAmount} {bbUnit}
 				</button>
-
-				<!-- Number input field -->
-				<div class="flex-1 relative">
+				<div class="relative w-20 shrink-0">
 					<input
 						bind:this={inputRef}
 						type="text"
@@ -180,63 +209,19 @@
 						bind:value={raiseAmount}
 						onblur={validateRaise}
 						onkeydown={handleRaiseKeydown}
-						class="w-full h-11 px-3 pr-10 rounded-lg border
-							text-center font-[Oswald] font-extrabold text-lg tabular-nums
+						class="w-full h-11 px-2 pr-7 rounded-lg border
+							text-center font-[Oswald] font-extrabold text-base tabular-nums
 							outline-none transition-all action-input"
 						style={raiseInputStyle}
 					/>
-					<span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-[Oswald]" style="color: {themeConfig.actionPanel.raiseInput.unitText}">{gameConfig.rules.blinds.unitLabel}</span>
-				</div>
-
-				<!-- Plus button (44px touch target per Apple HIG) -->
-				<button
-					onclick={() => adjustRaise(gameConfig.raise.stepBb)}
-					class="action-button w-11 h-11 rounded-lg active:scale-95 flex items-center justify-center font-[Oswald] font-bold text-lg"
-					style={tokenVars(themeConfig.actionPanel.neutralButton)}
-				>
-					+
-				</button>
-			</div>
-
-			<!-- Pot % display -->
-			{#if $pot > 0}
-				<div class="mt-2 text-center">
-					<span class="text-[10px] font-[Oswald] text-white/30 tracking-wide">
-						{raiseAsPotPct}% of {uiConfig.labels.common.pot}
-					</span>
-				</div>
-			{/if}
-		</div>
-	{/if}
-
-	<!-- ===== ALL IN Confirmation ===== -->
-	{#if showAllInConfirm}
-		<div class="px-3 pb-3 animate-slide-up">
-			<div class="border rounded-xl p-3 flex items-center justify-between gap-3" style={allInPromptStyle}>
-				<span class="text-sm font-[Oswald] font-bold" style="color: {themeConfig.actions.buttons.allin.text}">{uiConfig.confirmation.allInPromptPrefix} {$heroStack.toFixed(1)} {gameConfig.rules.blinds.unitLabel}?</span>
-				<div class="flex items-center gap-2">
-					<button
-						onclick={cancelAllIn}
-						class="action-button px-4 py-2 rounded-lg text-xs font-[Oswald] font-bold active:scale-95"
-						style={tokenVars(themeConfig.actionPanel.neutralButton)}
-					>
-						{uiConfig.confirmation.cancelLabel}
-					</button>
-					<button
-						onclick={confirmAllIn}
-						class="action-button px-4 py-2 rounded-lg text-xs font-[Oswald] font-bold active:scale-95"
-						style={tokenVars(themeConfig.actions.buttons.allin)}
-					>
-						{uiConfig.confirmation.confirmLabel}
-					</button>
+					<span class="absolute right-2 top-1/2 -translate-y-1/2 text-[9px] font-[Oswald]" style="color: {themeConfig.actionPanel.raiseInput.unitText}">{bbUnit}</span>
 				</div>
 			</div>
 		</div>
 	{/if}
 
-	<!-- ===== Main action buttons (FOLD / CALL / RAISE) ===== -->
+	<!-- ===== Main action buttons (FOLD / CHECK / CALL / RAISE|BET) ===== -->
 	<div class="flex items-stretch gap-2 px-3">
-		<!-- FOLD: Dark red -->
 		{#if $availableActions.canFold}
 			<button
 				onclick={handleFold}
@@ -247,7 +232,6 @@
 			</button>
 		{/if}
 
-		<!-- CHECK: Dark green -->
 		{#if $availableActions.canCheck}
 			<button
 				onclick={handleCheck}
@@ -258,7 +242,6 @@
 			</button>
 		{/if}
 
-		<!-- CALL: Dark green -->
 		{#if $availableActions.canCall}
 			<button
 				onclick={handleCall}
@@ -266,11 +249,10 @@
 				style={tokenVars(themeConfig.actions.buttons.call)}
 			>
 				<span>{uiConfig.labels.actions.call}</span>
-				<span class="block text-[10px] font-mono mt-0.5 tabular-nums" style="color: {themeConfig.actions.buttons.call.mutedText}">{$availableActions.callAmount.toFixed(1)} {gameConfig.rules.blinds.unitLabel}</span>
+				<span class="block text-[10px] font-mono mt-0.5 tabular-nums" style="color: {themeConfig.actions.buttons.call.mutedText}">{$availableActions.callAmount.toFixed(1)} {bbUnit}</span>
 			</button>
 		{/if}
 
-		<!-- RAISE: Dark blue -->
 		{#if $availableActions.canRaise}
 			<button
 				onclick={handleRaise}
@@ -278,8 +260,8 @@
 				style={tokenVars(themeConfig.actions.buttons.raise, showRaisePanel ? 2 : 1)}
 			>
 				{#if showRaisePanel}
-					<span>{actionLabelTo}</span>
-					<span class="block text-[11px] font-mono mt-0.5 tabular-nums">{raiseAmount} {gameConfig.rules.blinds.unitLabel}</span>
+					<span>{actionLabelFull}</span>
+					<span class="block text-[11px] font-mono mt-0.5 tabular-nums">{raiseAmount} {bbUnit}</span>
 				{:else}
 					{actionLabel}
 				{/if}
@@ -287,16 +269,38 @@
 		{/if}
 	</div>
 
-	<!-- ===== Fast Fold (when it's not hero's turn) ===== -->
+	<!-- ===== Fast Fold (BB only, OD-04) ===== -->
 	{#if $availableActions.canFastFold}
 		<div class="mt-2 px-3">
-			<button
-				onclick={handleFastFold}
-				class="action-button w-full py-2.5 rounded-xl text-[11px] font-[Oswald] font-bold tracking-wide active:scale-[0.98]"
-				style={tokenVars(themeConfig.actions.buttons.fastFold)}
-			>
-				{uiConfig.labels.common.fastFold}
-			</button>
+			{#if showFastFoldConfirm}
+				<div class="border rounded-xl p-3 flex items-center justify-between gap-3 animate-slide-up" style={confirmSurfaceStyle}>
+					<span class="text-[11px] font-[Oswald] font-bold text-white/80 tracking-wide">FAST FOLD?</span>
+					<div class="flex gap-2">
+						<button
+							onclick={cancelFastFold}
+							class="action-button px-4 py-2 rounded-lg text-[11px] font-[Oswald] font-bold tracking-wide active:scale-95"
+							style={tokenVars(themeConfig.actionPanel.neutralButton)}
+						>
+							CANCEL
+						</button>
+						<button
+							onclick={confirmFastFold}
+							class="action-button px-4 py-2 rounded-lg text-[11px] font-[Oswald] font-bold tracking-wide active:scale-95"
+							style={tokenVars(themeConfig.actions.buttons.fastFold)}
+						>
+							CONFIRM
+						</button>
+					</div>
+				</div>
+			{:else}
+				<button
+					onclick={handleFastFold}
+					class="action-button w-full py-2.5 rounded-xl text-[11px] font-[Oswald] font-bold tracking-wide active:scale-[0.98]"
+					style={tokenVars(themeConfig.actions.buttons.fastFold)}
+				>
+					{uiConfig.labels.common.fastFold}
+				</button>
+			{/if}
 		</div>
 	{/if}
 </div>

@@ -1,0 +1,47 @@
+id: P021
+display_name: Mio
+cluster_code: A3-1
+cluster_name: LiveProTAG
+tier: Advanced
+subtype: A-3
+summary: オールドスクール寄りTAG。プリフロップはややタイト、ポストフロップは経験則が強い。
+study_maturity: M4
+temperament: curious
+adaptation_level: light
+sb_strategy_style: raise_only
+preflop_tree_mix:
+  solver_simplified: 0.15
+  practical: 0.5
+  full_realistic: 0.35
+solver_fidelity_preflop: 0.601
+postflop_avg_ev_loss_bb100: 0.543
+target_stats:
+  VPIP: 21.8
+  PFR: 17.2
+  three_bet_pct: 6.5
+  AF: 2.88
+  WTSD: 29.0
+  fold_to_flop_bet: 29.4
+  fold_to_turn_bet: 35.8
+  fold_to_river_bet: 50.8
+style_notes:
+- river underbluff傾向
+- タイト寄り
+- 強いハンド中心に3bet
+primary_leaks:
+- 3bet線形寄り
+- 小サイズ多用不足
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.92
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: 0.02
+  bb_defend_bias: -0.08
+postflop_profile:
+  cbet_bias_dry: 0.04
+  cbet_bias_wet: 0.06
+  xr_bias: -0.05
+  turn_barrel_bias: 0.02
+  river_bluff_bias: 0.05
+  size_preference: solver_mixed
+persona_prompt_excerpt: 'Mio is a Advanced LiveProTAG persona. Prioritize river underbluff傾向,
+  タイト寄り. Preserve leaks: 3bet線形寄り, 小サイズ多用不足.'

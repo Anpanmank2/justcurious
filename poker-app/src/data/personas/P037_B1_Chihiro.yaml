@@ -1,0 +1,47 @@
+id: P037
+display_name: Chihiro
+cluster_code: B1
+cluster_name: RisingScholar
+tier: Intermediate
+subtype: B
+summary: 伸びる優等生。あと10万ハンドでAdvanced入り候補。プリフロップはかなり整っている。
+study_maturity: M4
+temperament: aggressive
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.35
+  practical: 0.45
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.78
+postflop_avg_ev_loss_bb100: 0.69
+target_stats:
+  VPIP: 24.3
+  PFR: 18.7
+  three_bet_pct: 8.1
+  AF: 2.38
+  WTSD: 25.8
+  fold_to_flop_bet: 30.7
+  fold_to_turn_bet: 38.9
+  fold_to_river_bet: 40.5
+style_notes:
+- あと10万ハンドで上級候補
+- riverだけ甘い
+- プリフロップ整備済み
+primary_leaks:
+- turn barrel選定が甘い
+- monotone/pairedで精度低下
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.94
+  cold_call_permissiveness: high
+  three_bet_aggression_bias: -0.22
+  bb_defend_bias: 0.2
+postflop_profile:
+  cbet_bias_dry: -0.07
+  cbet_bias_wet: -0.06
+  xr_bias: -0.12
+  turn_barrel_bias: 0.14
+  river_bluff_bias: 0.18
+  size_preference: medium_heavy
+persona_prompt_excerpt: 'Chihiro is a Intermediate RisingScholar persona. Prioritize
+  あと10万ハンドで上級候補, riverだけ甘い. Preserve leaks: turn barrel選定が甘い, monotone/pairedで精度低下.'

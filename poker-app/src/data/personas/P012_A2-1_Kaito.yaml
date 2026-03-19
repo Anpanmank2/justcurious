@@ -1,0 +1,47 @@
+id: P012
+display_name: Kaito
+cluster_code: A2-1
+cluster_name: PoolPunisher
+tier: Advanced
+subtype: A-2
+summary: overfold pool を狩る exploit 型。dry board small c-betとturn barrelが増える。
+study_maturity: M5
+temperament: ego-driven
+adaptation_level: light
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.2
+  practical: 0.3
+  full_realistic: 0.5
+solver_fidelity_preflop: 0.789
+postflop_avg_ev_loss_bb100: 0.101
+target_stats:
+  VPIP: 26.0
+  PFR: 23.6
+  three_bet_pct: 11.2
+  AF: 3.18
+  WTSD: 25.7
+  fold_to_flop_bet: 29.3
+  fold_to_turn_bet: 35.6
+  fold_to_river_bet: 42.5
+style_notes:
+- overfold観測でbarrel増加
+- probeにも対抗
+- dry board small c-bet増加
+primary_leaks:
+- station相手には過剰ブラフが裏目
+- 分散が高い
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.92
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: 0.01
+  bb_defend_bias: 0.1
+postflop_profile:
+  cbet_bias_dry: 0.02
+  cbet_bias_wet: -0.08
+  xr_bias: -0.06
+  turn_barrel_bias: -0.03
+  river_bluff_bias: 0.08
+  size_preference: solver_mixed
+persona_prompt_excerpt: 'Kaito is a Advanced PoolPunisher persona. Prioritize overfold観測でbarrel増加,
+  probeにも対抗. Preserve leaks: station相手には過剰ブラフが裏目, 分散が高い.'

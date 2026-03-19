@@ -21,7 +21,6 @@ export interface AppMetadata {
 }
 
 export interface AppConstants {
-	readonly estimatedEvFactor: number;
 	readonly graphSamplingIntervalHands: number;
 	readonly maxActionLogEntries: number;
 	readonly visibleActionLogEntries: number;
@@ -98,7 +97,6 @@ export interface PhaseToneMap {
 export interface StatsLabelSet {
 	readonly totalHands: string;
 	readonly winRate: string;
-	readonly evWinRate: string;
 	readonly totalProfit: string;
 	readonly preflopStats: string;
 	readonly sessionInfo: string;
@@ -322,11 +320,16 @@ export interface ThemeConfig {
 		readonly zeroLine: string;
 		readonly placeholder: string;
 		readonly winRate: string;
-		readonly evLine: string;
 		readonly fillStart: string;
 		readonly fillEnd: string;
 		readonly fontMono: string;
 		readonly fontSans: string;
+	};
+	readonly heatmap: {
+		readonly unplayed: string;
+		readonly positive: readonly string[];
+		readonly negative: readonly string[];
+		readonly neutral: string;
 	};
 	readonly phases: PhaseToneMap & Record<GamePhase, string>;
 	readonly animation: {

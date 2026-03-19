@@ -1,6 +1,7 @@
 // ========================================
 // Svelte Store — bridges game engine to UI
 // Smooth, fast operation with instant fold transitions
+// Integrated with CPU100人 League system
 // ========================================
 
 import { writable, derived, get } from 'svelte/store';
@@ -17,10 +18,32 @@ import {
 	type GameState,
 	type PlayerAction,
 } from '$lib/engine/game';
-import { recordHandResult, recordHeroFold, updateRanking } from './game';
+import { recordHandResult, recordHeroFold, sessionData } from './game';
+import {
+	onHeroHandComplete,
+	refreshRanking,
+	getHeroTableCpuPersonas,
+} from './leagueStore';
 
-// Core game state
-export const gameState = writable<GameState>(createGame());
+// ========================================
+// Helper: get hero stats for ranking
+// ========================================
+function getHeroStatsForRanking() {
+	let session = { records: [] as { voluntaryPut: boolean; preflopRaise: boolean }[], cumulativeProfit: 0 };
+	sessionData.subscribe((s) => (session = s))();
+	const totalHands = session.records.length;
+	const vpipCount = session.records.filter((r) => r.voluntaryPut).length;
+	const pfrCount = session.records.filter((r) => r.preflopRaise).length;
+	return {
+		totalHands,
+		totalProfitBB: session.cumulativeProfit,
+		vpip: totalHands > 0 ? Math.round((vpipCount / totalHands) * 100 * 10) / 10 : 0,
+		pfr: totalHands > 0 ? Math.round((pfrCount / totalHands) * 100 * 10) / 10 : 0,
+	};
+}
+
+// Core game state — initialize with league personas
+export const gameState = writable<GameState>(createGame(getHeroTableCpuPersonas()));
 
 // Derived stores for UI convenience
 export const phase = derived(gameState, ($s) => $s.phase);
@@ -78,6 +101,15 @@ function clearAllTimers() {
 }
 
 // ========================================
+// League integration — advance CPU league after each hero hand
+// ========================================
+function advanceLeagueAfterHand() {
+	console.log('[GameStore] advanceLeagueAfterHand called');
+	const heroStats = getHeroStatsForRanking();
+	onHeroHandComplete(heroStats);
+}
+
+// ========================================
 // Actions
 // ========================================
 
@@ -96,7 +128,7 @@ export function heroAction(action: PlayerAction, raiseAmount?: number) {
 	if (action === 'fold') {
 		recordHeroFold(get(gameState));
 		gameState.update((s) => heroFoldAndNewHand(s));
-		updateRanking(get(gameState));
+		advanceLeagueAfterHand();
 		aiTimer = setTimeout(() => {
 			scheduleAiIfNeeded();
 		}, gameConfig.timings.betweenHandsDelayMs);
@@ -117,7 +149,7 @@ export function heroPreflopFold() {
 		const reserved = reserveHeroFold(s);
 		return dealNewHand(reserved);
 	});
-	updateRanking(get(gameState));
+	advanceLeagueAfterHand();
 	aiTimer = setTimeout(() => {
 		scheduleAiIfNeeded();
 	}, gameConfig.timings.betweenHandsDelayMs);
@@ -128,7 +160,7 @@ export function heroFastFold() {
 	clearAllTimers();
 	recordHeroFold(get(gameState));
 	gameState.update((s) => fastFold(s));
-	updateRanking(get(gameState));
+	advanceLeagueAfterHand();
 	aiTimer = setTimeout(() => {
 		scheduleAiIfNeeded();
 	}, gameConfig.timings.betweenHandsDelayMs);
@@ -143,7 +175,7 @@ function scheduleAiIfNeeded() {
 	if (s.phase === 'showdown') {
 		// Record hand result for stats tracking
 		recordHandResult(s);
-		updateRanking(s);
+		advanceLeagueAfterHand();
 		// Auto-deal next hand after short display
 		showdownTimer = setTimeout(() => {
 			startNewHand();

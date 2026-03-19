@@ -1,0 +1,47 @@
+id: P072
+display_name: Koji
+cluster_code: B5
+cluster_name: VideoLearner
+tier: Intermediate
+subtype: B
+summary: 動画学習型。一部の定石だけ妙に正しいが、例外処理や特殊textureで崩れる。
+study_maturity: M3
+temperament: curious
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.4
+  practical: 0.4
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.768
+postflop_avg_ev_loss_bb100: 0.709
+target_stats:
+  VPIP: 22.0
+  PFR: 19.8
+  three_bet_pct: 7.1
+  AF: 2.22
+  WTSD: 25.6
+  fold_to_flop_bet: 33.7
+  fold_to_turn_bet: 41.1
+  fold_to_river_bet: 55.2
+style_notes:
+- 例外処理に弱い
+- monotone/pairedで崩れる
+- 動画で学んだ定石が強い
+primary_leaks:
+- 暗記外のlineで停止
+- overbet node弱い
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.89
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: 0.09
+  bb_defend_bias: 0.1
+postflop_profile:
+  cbet_bias_dry: -0.11
+  cbet_bias_wet: 0.12
+  xr_bias: -0.09
+  turn_barrel_bias: 0.03
+  river_bluff_bias: -0.19
+  size_preference: solver_mixed
+persona_prompt_excerpt: 'Koji is a Intermediate VideoLearner persona. Prioritize 例外処理に弱い,
+  monotone/pairedで崩れる. Preserve leaks: 暗記外のlineで停止, overbet node弱い.'

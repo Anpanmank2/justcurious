@@ -1,0 +1,47 @@
+id: P038
+display_name: Kei
+cluster_code: B1
+cluster_name: RisingScholar
+tier: Intermediate
+subtype: B
+summary: 伸びる優等生。あと10万ハンドでAdvanced入り候補。プリフロップはかなり整っている。
+study_maturity: M4
+temperament: ego-driven
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.35
+  practical: 0.45
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.837
+postflop_avg_ev_loss_bb100: 0.483
+target_stats:
+  VPIP: 23.5
+  PFR: 18.8
+  three_bet_pct: 6.8
+  AF: 2.93
+  WTSD: 28.8
+  fold_to_flop_bet: 32.2
+  fold_to_turn_bet: 40.9
+  fold_to_river_bet: 46.4
+style_notes:
+- プリフロップ整備済み
+- riverだけ甘い
+- あと10万ハンドで上級候補
+primary_leaks:
+- river thin value不足
+- turn barrel選定が甘い
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.82
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: -0.29
+  bb_defend_bias: -0.03
+postflop_profile:
+  cbet_bias_dry: -0.02
+  cbet_bias_wet: 0.05
+  xr_bias: 0.07
+  turn_barrel_bias: 0.04
+  river_bluff_bias: 0.14
+  size_preference: medium_heavy
+persona_prompt_excerpt: 'Kei is a Intermediate RisingScholar persona. Prioritize プリフロップ整備済み,
+  riverだけ甘い. Preserve leaks: river thin value不足, turn barrel選定が甘い.'

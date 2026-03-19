@@ -55,7 +55,7 @@
 		}
 
 		// Find min/max
-		const allValues = data.flatMap((d) => [d.bb, d.evBb]);
+		const allValues = data.map((d) => d.bb);
 		const minVal = Math.min(...allValues, 0);
 		const maxVal = Math.max(...allValues, 0);
 		const range = maxVal - minVal || 1;
@@ -109,19 +109,7 @@
 			}
 		}
 
-		// EV line (yellow, behind)
-		ctx.strokeStyle = themeConfig.graph.evLine;
-		ctx.lineWidth = 1.5;
-		ctx.beginPath();
-		data.forEach((d, i) => {
-			const x = toX(d.hand);
-			const y = toY(d.evBb);
-			if (i === 0) ctx.moveTo(x, y);
-			else ctx.lineTo(x, y);
-		});
-		ctx.stroke();
-
-		// Win Rate line (green, front)
+		// Win Rate line (green)
 		ctx.strokeStyle = themeConfig.graph.winRate;
 		ctx.lineWidth = 2;
 		ctx.beginPath();

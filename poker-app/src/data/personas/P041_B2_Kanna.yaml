@@ -1,0 +1,47 @@
+id: P041
+display_name: Kanna
+cluster_code: B2
+cluster_name: PreflopStrongPostWeak
+tier: Intermediate
+subtype: B
+summary: プリフロップ秀才、ポスト弱者。レンジ暗記は強いがturn/riverで受け身。
+study_maturity: M3
+temperament: calm
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.4
+  practical: 0.35
+  full_realistic: 0.25
+solver_fidelity_preflop: 0.809
+postflop_avg_ev_loss_bb100: 0.564
+target_stats:
+  VPIP: 23.4
+  PFR: 17.7
+  three_bet_pct: 6.3
+  AF: 2.2
+  WTSD: 27.3
+  fold_to_flop_bet: 23.0
+  fold_to_turn_bet: 41.9
+  fold_to_river_bet: 43.9
+style_notes:
+- 勝ち切れない中級
+- レンジ暗記は強い
+- turnで受け身
+primary_leaks:
+- turn underbluff
+- value取り逃し
+preflop_profile:
+  rfi_multiplier_vs_baseline: 1.05
+  cold_call_permissiveness: high
+  three_bet_aggression_bias: -0.15
+  bb_defend_bias: -0.25
+postflop_profile:
+  cbet_bias_dry: 0.06
+  cbet_bias_wet: -0.24
+  xr_bias: -0.19
+  turn_barrel_bias: 0.14
+  river_bluff_bias: -0.21
+  size_preference: medium_heavy
+persona_prompt_excerpt: 'Kanna is a Intermediate PreflopStrongPostWeak persona. Prioritize
+  勝ち切れない中級, レンジ暗記は強い. Preserve leaks: turn underbluff, value取り逃し.'

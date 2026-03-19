@@ -1,0 +1,47 @@
+id: P063
+display_name: Ayane
+cluster_code: B4
+cluster_name: CautiousImprover
+tier: Intermediate
+subtype: B
+summary: 慎重改善型。大事故は少ないが、3bet不足・BB defend不足で勝ち切れない。
+study_maturity: M3
+temperament: balanced
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.3
+  practical: 0.5
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.727
+postflop_avg_ev_loss_bb100: 0.991
+target_stats:
+  VPIP: 21.2
+  PFR: 14.9
+  three_bet_pct: 5.5
+  AF: 1.95
+  WTSD: 26.9
+  fold_to_flop_bet: 29.3
+  fold_to_turn_bet: 46.6
+  fold_to_river_bet: 45.9
+style_notes:
+- 大事故は少ない
+- 慎重
+- 3bet不足
+primary_leaks:
+- 3bet不足
+- overfold
+preflop_profile:
+  rfi_multiplier_vs_baseline: 1.01
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: -0.22
+  bb_defend_bias: -0.16
+postflop_profile:
+  cbet_bias_dry: -0.17
+  cbet_bias_wet: -0.04
+  xr_bias: 0.01
+  turn_barrel_bias: -0.19
+  river_bluff_bias: 0.15
+  size_preference: small_heavy
+persona_prompt_excerpt: 'Ayane is a Intermediate CautiousImprover persona. Prioritize
+  大事故は少ない, 慎重. Preserve leaks: 3bet不足, overfold.'

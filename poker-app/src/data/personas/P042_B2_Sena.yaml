@@ -1,0 +1,47 @@
+id: P042
+display_name: Sena
+cluster_code: B2
+cluster_name: PreflopStrongPostWeak
+tier: Intermediate
+subtype: B
+summary: プリフロップ秀才、ポスト弱者。レンジ暗記は強いがturn/riverで受け身。
+study_maturity: M3
+temperament: calm
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.4
+  practical: 0.35
+  full_realistic: 0.25
+solver_fidelity_preflop: 0.783
+postflop_avg_ev_loss_bb100: 0.878
+target_stats:
+  VPIP: 21.5
+  PFR: 17.2
+  three_bet_pct: 7.5
+  AF: 2.17
+  WTSD: 30.7
+  fold_to_flop_bet: 27.2
+  fold_to_turn_bet: 29.7
+  fold_to_river_bet: 47.1
+style_notes:
+- turnで受け身
+- レンジ暗記は強い
+- 勝ち切れない中級
+primary_leaks:
+- value取り逃し
+- turn underbluff
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.96
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: -0.26
+  bb_defend_bias: -0.06
+postflop_profile:
+  cbet_bias_dry: -0.04
+  cbet_bias_wet: 0.06
+  xr_bias: -0.0
+  turn_barrel_bias: 0.2
+  river_bluff_bias: -0.31
+  size_preference: solver_mixed
+persona_prompt_excerpt: 'Sena is a Intermediate PreflopStrongPostWeak persona. Prioritize
+  turnで受け身, レンジ暗記は強い. Preserve leaks: value取り逃し, turn underbluff.'

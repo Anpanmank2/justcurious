@@ -1,0 +1,47 @@
+id: P045
+display_name: Haruya
+cluster_code: B2
+cluster_name: PreflopStrongPostWeak
+tier: Intermediate
+subtype: B
+summary: プリフロップ秀才、ポスト弱者。レンジ暗記は強いがturn/riverで受け身。
+study_maturity: M3
+temperament: aggressive
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.4
+  practical: 0.35
+  full_realistic: 0.25
+solver_fidelity_preflop: 0.816
+postflop_avg_ev_loss_bb100: 0.986
+target_stats:
+  VPIP: 23.5
+  PFR: 18.1
+  three_bet_pct: 7.5
+  AF: 2.2
+  WTSD: 31.0
+  fold_to_flop_bet: 31.5
+  fold_to_turn_bet: 37.8
+  fold_to_river_bet: 49.6
+style_notes:
+- 勝ち切れない中級
+- turnで受け身
+- レンジ暗記は強い
+primary_leaks:
+- river bluff-catch過多
+- turn underbluff
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.85
+  cold_call_permissiveness: high
+  three_bet_aggression_bias: 0.16
+  bb_defend_bias: 0.2
+postflop_profile:
+  cbet_bias_dry: -0.06
+  cbet_bias_wet: -0.17
+  xr_bias: -0.14
+  turn_barrel_bias: 0.08
+  river_bluff_bias: -0.31
+  size_preference: solver_mixed
+persona_prompt_excerpt: 'Haruya is a Intermediate PreflopStrongPostWeak persona. Prioritize
+  勝ち切れない中級, turnで受け身. Preserve leaks: river bluff-catch過多, turn underbluff.'

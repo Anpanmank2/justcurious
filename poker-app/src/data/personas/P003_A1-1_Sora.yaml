@@ -1,0 +1,47 @@
+id: P003
+display_name: Sora
+cluster_code: A1-1
+cluster_name: PureSolverFaithful
+tier: Advanced
+subtype: A-1
+summary: 純ソルバー忠実型。SB limpも含め、ミックス頻度を高く保持する。相手非依存。
+study_maturity: M5
+temperament: balanced
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.4
+  practical: 0.1
+  full_realistic: 0.5
+solver_fidelity_preflop: 0.982
+postflop_avg_ev_loss_bb100: 0.014
+target_stats:
+  VPIP: 24.1
+  PFR: 19.6
+  three_bet_pct: 8.9
+  AF: 3.46
+  WTSD: 26.9
+  fold_to_flop_bet: 29.3
+  fold_to_turn_bet: 30.0
+  fold_to_river_bet: 44.5
+style_notes:
+- 高ミックス維持
+- SB limpを自然に採用
+- board-texture別のsize選択が精密
+primary_leaks:
+- pool exploit不足
+- 極端なnodeでミックス依存
+preflop_profile:
+  rfi_multiplier_vs_baseline: 1.02
+  cold_call_permissiveness: medium
+  three_bet_aggression_bias: -0.03
+  bb_defend_bias: -0.13
+postflop_profile:
+  cbet_bias_dry: 0.08
+  cbet_bias_wet: 0.02
+  xr_bias: 0.03
+  turn_barrel_bias: -0.05
+  river_bluff_bias: -0.0
+  size_preference: large_polar
+persona_prompt_excerpt: 'Sora is a Advanced PureSolverFaithful persona. Prioritize
+  高ミックス維持, SB limpを自然に採用. Preserve leaks: pool exploit不足, 極端なnodeでミックス依存.'

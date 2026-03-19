@@ -1,0 +1,47 @@
+id: P091
+display_name: Fuka
+cluster_code: C3
+cluster_name: NewLearner
+tier: Beginner
+subtype: C
+summary: 学習開始直後。プリフロップ表を少し見て改善中だが、SB/BBとturn以降が壊れやすい。
+study_maturity: M2
+temperament: ego-driven
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.25
+  practical: 0.55
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.54
+postflop_avg_ev_loss_bb100: 1.251
+target_stats:
+  VPIP: 27.1
+  PFR: 17.4
+  three_bet_pct: 3.4
+  AF: 1.77
+  WTSD: 29.6
+  fold_to_flop_bet: 22.7
+  fold_to_turn_bet: 30.0
+  fold_to_river_bet: 50.0
+style_notes:
+- 一部だけ正しい
+- SB/BBの理解が浅い
+- 学習開始直後
+primary_leaks:
+- thin value不足
+- BB defend後に降り遅い
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.78
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: -0.12
+  bb_defend_bias: 0.22
+postflop_profile:
+  cbet_bias_dry: -0.07
+  cbet_bias_wet: 0.03
+  xr_bias: 0.12
+  turn_barrel_bias: -0.09
+  river_bluff_bias: -0.15
+  size_preference: small_heavy
+persona_prompt_excerpt: 'Fuka is a Beginner NewLearner persona. Prioritize 一部だけ正しい,
+  SB/BBの理解が浅い. Preserve leaks: thin value不足, BB defend後に降り遅い.'

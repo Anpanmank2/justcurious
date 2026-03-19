@@ -1,0 +1,47 @@
+id: P057
+display_name: Manami
+cluster_code: B4
+cluster_name: CautiousImprover
+tier: Intermediate
+subtype: B
+summary: 慎重改善型。大事故は少ないが、3bet不足・BB defend不足で勝ち切れない。
+study_maturity: M3
+temperament: passive
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.3
+  practical: 0.5
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.704
+postflop_avg_ev_loss_bb100: 0.679
+target_stats:
+  VPIP: 20.1
+  PFR: 15.0
+  three_bet_pct: 4.8
+  AF: 2.0
+  WTSD: 27.1
+  fold_to_flop_bet: 34.6
+  fold_to_turn_bet: 37.0
+  fold_to_river_bet: 57.7
+style_notes:
+- 3bet不足
+- 慎重
+- 大事故は少ない
+primary_leaks:
+- overfold
+- 3bet不足
+preflop_profile:
+  rfi_multiplier_vs_baseline: 1.02
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: 0.08
+  bb_defend_bias: 0.24
+postflop_profile:
+  cbet_bias_dry: -0.1
+  cbet_bias_wet: -0.24
+  xr_bias: 0.12
+  turn_barrel_bias: -0.08
+  river_bluff_bias: 0.09
+  size_preference: solver_mixed
+persona_prompt_excerpt: 'Manami is a Intermediate CautiousImprover persona. Prioritize
+  3bet不足, 慎重. Preserve leaks: overfold, 3bet不足.'

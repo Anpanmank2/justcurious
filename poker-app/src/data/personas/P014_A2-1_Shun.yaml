@@ -1,0 +1,47 @@
+id: P014
+display_name: Shun
+cluster_code: A2-1
+cluster_name: PoolPunisher
+tier: Advanced
+subtype: A-2
+summary: overfold pool を狩る exploit 型。dry board small c-betとturn barrelが増える。
+study_maturity: M5
+temperament: balanced
+adaptation_level: light
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.2
+  practical: 0.3
+  full_realistic: 0.5
+solver_fidelity_preflop: 0.786
+postflop_avg_ev_loss_bb100: 0.265
+target_stats:
+  VPIP: 24.8
+  PFR: 23.7
+  three_bet_pct: 10.2
+  AF: 3.84
+  WTSD: 27.5
+  fold_to_flop_bet: 24.8
+  fold_to_turn_bet: 31.3
+  fold_to_river_bet: 39.2
+style_notes:
+- overfold観測でbarrel増加
+- probeにも対抗
+- dry board small c-bet増加
+primary_leaks:
+- station相手には過剰ブラフが裏目
+- サンプル不足で誤適応
+preflop_profile:
+  rfi_multiplier_vs_baseline: 1.04
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: 0.11
+  bb_defend_bias: -0.07
+postflop_profile:
+  cbet_bias_dry: 0.02
+  cbet_bias_wet: 0.12
+  xr_bias: -0.07
+  turn_barrel_bias: 0.02
+  river_bluff_bias: -0.03
+  size_preference: medium_heavy
+persona_prompt_excerpt: 'Shun is a Advanced PoolPunisher persona. Prioritize overfold観測でbarrel増加,
+  probeにも対抗. Preserve leaks: station相手には過剰ブラフが裏目, サンプル不足で誤適応.'

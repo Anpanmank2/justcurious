@@ -1,0 +1,47 @@
+id: P077
+display_name: Misaki
+cluster_code: C1
+cluster_name: LoosePassiveStation
+tier: Beginner
+subtype: C
+summary: ルースパッシブ・コーリングステーション。学習価値を落とす現行課題の中心再現タイプ。
+study_maturity: M1
+temperament: ego-driven
+adaptation_level: none
+sb_strategy_style: limp_heavy
+preflop_tree_mix:
+  solver_simplified: 0.1
+  practical: 0.6
+  full_realistic: 0.3
+solver_fidelity_preflop: 0.584
+postflop_avg_ev_loss_bb100: 2.146
+target_stats:
+  VPIP: 42.4
+  PFR: 13.0
+  three_bet_pct: 3.4
+  AF: 1.34
+  WTSD: 37.2
+  fold_to_flop_bet: 17.3
+  fold_to_turn_bet: 22.3
+  fold_to_river_bet: 38.8
+style_notes:
+- WTSDが高い
+- ブラフが効かない
+- コーリングステーション
+primary_leaks:
+- flop/turn fold不足
+- ブラフが効きにくい
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.67
+  cold_call_permissiveness: high
+  three_bet_aggression_bias: -0.03
+  bb_defend_bias: 0.06
+postflop_profile:
+  cbet_bias_dry: 0.09
+  cbet_bias_wet: -0.03
+  xr_bias: 0.16
+  turn_barrel_bias: -0.03
+  river_bluff_bias: -0.32
+  size_preference: small_heavy
+persona_prompt_excerpt: 'Misaki is a Beginner LoosePassiveStation persona. Prioritize
+  WTSDが高い, ブラフが効かない. Preserve leaks: flop/turn fold不足, ブラフが効きにくい.'

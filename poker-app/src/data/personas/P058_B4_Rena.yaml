@@ -1,0 +1,47 @@
+id: P058
+display_name: Rena
+cluster_code: B4
+cluster_name: CautiousImprover
+tier: Intermediate
+subtype: B
+summary: 慎重改善型。大事故は少ないが、3bet不足・BB defend不足で勝ち切れない。
+study_maturity: M3
+temperament: ego-driven
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.3
+  practical: 0.5
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.698
+postflop_avg_ev_loss_bb100: 0.879
+target_stats:
+  VPIP: 20.9
+  PFR: 15.3
+  three_bet_pct: 4.6
+  AF: 2.08
+  WTSD: 28.1
+  fold_to_flop_bet: 32.6
+  fold_to_turn_bet: 44.3
+  fold_to_river_bet: 53.2
+style_notes:
+- 慎重
+- 3bet不足
+- 大事故は少ない
+primary_leaks:
+- large/overbet不足
+- overfold
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.87
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: 0.17
+  bb_defend_bias: 0.18
+postflop_profile:
+  cbet_bias_dry: -0.07
+  cbet_bias_wet: -0.11
+  xr_bias: -0.04
+  turn_barrel_bias: 0.16
+  river_bluff_bias: -0.07
+  size_preference: solver_mixed
+persona_prompt_excerpt: 'Rena is a Intermediate CautiousImprover persona. Prioritize
+  慎重, 3bet不足. Preserve leaks: large/overbet不足, overfold.'

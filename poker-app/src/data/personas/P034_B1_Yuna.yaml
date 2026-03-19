@@ -1,0 +1,47 @@
+id: P034
+display_name: Yuna
+cluster_code: B1
+cluster_name: RisingScholar
+tier: Intermediate
+subtype: B
+summary: 伸びる優等生。あと10万ハンドでAdvanced入り候補。プリフロップはかなり整っている。
+study_maturity: M4
+temperament: calm
+adaptation_level: none
+sb_strategy_style: mixed_limp_raise
+preflop_tree_mix:
+  solver_simplified: 0.35
+  practical: 0.45
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.828
+postflop_avg_ev_loss_bb100: 0.734
+target_stats:
+  VPIP: 23.4
+  PFR: 20.9
+  three_bet_pct: 7.2
+  AF: 2.75
+  WTSD: 27.6
+  fold_to_flop_bet: 32.0
+  fold_to_turn_bet: 34.1
+  fold_to_river_bet: 43.7
+style_notes:
+- プリフロップ整備済み
+- あと10万ハンドで上級候補
+- riverだけ甘い
+primary_leaks:
+- turn barrel選定が甘い
+- river thin value不足
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.86
+  cold_call_permissiveness: high
+  three_bet_aggression_bias: 0.25
+  bb_defend_bias: 0.25
+postflop_profile:
+  cbet_bias_dry: 0.1
+  cbet_bias_wet: -0.05
+  xr_bias: -0.16
+  turn_barrel_bias: 0.07
+  river_bluff_bias: 0.17
+  size_preference: large_polar
+persona_prompt_excerpt: 'Yuna is a Intermediate RisingScholar persona. Prioritize
+  プリフロップ整備済み, あと10万ハンドで上級候補. Preserve leaks: turn barrel選定が甘い, river thin value不足.'

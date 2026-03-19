@@ -1,0 +1,47 @@
+id: P099
+display_name: Suzu
+cluster_code: C4
+cluster_name: UltraNitty
+tier: Beginner
+subtype: C
+summary: 超慎重型。負け額は小さいが勝てない。open不足・3bet不足・bluff不足。
+study_maturity: M1
+temperament: ego-driven
+adaptation_level: none
+sb_strategy_style: raise_only
+preflop_tree_mix:
+  solver_simplified: 0.15
+  practical: 0.65
+  full_realistic: 0.2
+solver_fidelity_preflop: 0.425
+postflop_avg_ev_loss_bb100: 1.932
+target_stats:
+  VPIP: 14.2
+  PFR: 13.2
+  three_bet_pct: 1.9
+  AF: 1.22
+  WTSD: 29.8
+  fold_to_flop_bet: 41.1
+  fold_to_turn_bet: 51.5
+  fold_to_river_bet: 55.7
+style_notes:
+- 負けにくいが勝てない
+- open不足
+- 超慎重
+primary_leaks:
+- overfold
+- open不足
+preflop_profile:
+  rfi_multiplier_vs_baseline: 0.82
+  cold_call_permissiveness: low
+  three_bet_aggression_bias: 0.16
+  bb_defend_bias: -0.09
+postflop_profile:
+  cbet_bias_dry: -0.11
+  cbet_bias_wet: -0.06
+  xr_bias: 0.09
+  turn_barrel_bias: 0.08
+  river_bluff_bias: -0.2
+  size_preference: solver_mixed
+persona_prompt_excerpt: 'Suzu is a Beginner UltraNitty persona. Prioritize 負けにくいが勝てない,
+  open不足. Preserve leaks: overfold, open不足.'
