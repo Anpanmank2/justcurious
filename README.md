@@ -1,33 +1,60 @@
 # cc-company
 
-このリポジトリは、`company` スキル群と、その運用例・派生プロジェクトをまとめたワークスペースです。現状は「仮想会社運営」と「ポーカーアプリ開発」の両方を同居させています。
+このリポジトリは、会社運営の基盤と個別プロダクトを切り分けるための移行ワークスペースです。
 
-## 含まれているもの
+いまはまだ 1 つの Git リポジトリに同居していますが、役割は次の 3 つに整理しました。
 
-- `plugins/company/`: `/company` トリガーで使う仮想会社運営スキル
-- `.company/`: 実際に生成・運用している社内ワークスペース例
-- `poker-app/`: 6-max NLHE キャッシュゲームの SvelteKit プロトタイプ
-- `monetize-challenge/`: 事業化・販売検証用ドキュメント群
+- `foundation`: 新しい事業を始めるときに複製できる会社基盤
+- `ops`: 特定の会社インスタンスのライブ運営データ
+- `product`: 個別プロダクトの実装と検証資産
 
-## `company` スキル概要
+この3分類に加えて、成果物の実体を置く `assets/` を導入しています。`assets/` は部署の生成物と参照資産を管理し、`.company/` は要約・判断・進行管理を持ちます。
 
-`/company` を実行すると、秘書が窓口となってヒアリングし、必要な部署構成を提案・生成します。日常運用では、ユーザーは部署を意識せず秘書に依頼するだけで、必要に応じて CEO が各部署へ仕事を振り分けます。
+詳しい判定基準は `docs/repository-boundaries.md` を参照してください。
 
-![組織構成図](image.png)
+## 現在の配置
+
+| Path | 役割 | 目標分類 |
+|---|---|---|
+| `assets/` | 共有資産と事業別資産の保管庫 | `foundation` と `product` の補助構造 |
+| `plugins/company/` | 仮想会社運営スキル | `foundation` |
+| `.company.sample/` | 再利用用の匿名化サンプル | `foundation` |
+| `.company/` | 現在のライブ運営ワークスペース | `ops` |
+| `poker-app/` | 個別プロダクト | `product` |
+| `monetize-challenge/` | 収益化・販売検証資産 | `foundation` 候補または `ops` |
+| `assets/shared/personas/` | 汎用チーム設計資産 | `foundation` |
+| `assets/businesses/poker/` | ポーカー事業専用の知識資産 | `product` 補助 |
+
+## 会社基盤
+
+`/company` を実行すると、秘書が窓口となってヒアリングし、必要な部署構成を提案・生成します。日常運用では、ユーザーは部署を意識せず秘書に依頼し、必要に応じて CEO が各部署へ仕事を振り分けます。
 
 ```text
 あなた -> 秘書 -> CEO -> 各部署
 ```
 
-- 秘書: 窓口、TODO管理、壁打ち、メモ整理
-- CEO: 裏方の意思決定と部署振り分け
-- 各部署: PM、リサーチ、開発などの専門作業
+- 実装の中心: `plugins/company/skills/company/SKILL.md`
+- 再利用用サンプル: `.company.sample/`
+- ライブ運営データ: `.company/`
+- 成果物ライブラリ: `assets/`
 
-実装の中心は `plugins/company/skills/company/SKILL.md` にあります。
+`.company/` はテンプレではなく、現在の会社運営の実データです。新規事業向けの雛形として使うのは `.company.sample/` と `plugins/company/` です。部署が作る成果物そのものは `assets/` に置き、`.company/` には要約と意思決定の文脈だけを残します。
 
-## `poker-app` 概要
+## アセット構造
 
-`poker-app/` は、6-max No-Limit Hold'em のテーブル UI と周辺体験をまとめたフロントエンド試作です。テーブル画面だけでなく、ランキング、統計、ペルソナデータ、QA レポート類も同梱しています。
+`assets/` は成果物の実体を保管する層です。共通資産と事業別資産を分けています。
+
+- `assets/shared/`: 事業横断で使う共通資産
+- `assets/businesses/<business>/`: 特定事業専用の資産
+
+現在の例:
+
+- `assets/shared/personas/game_dev_team_personas.md`
+- `assets/businesses/poker/research/competitive/TenFour_総合評価レポート.md`
+
+## プロダクト
+
+`poker-app/` は、6-max No-Limit Hold'em のテーブル UI と周辺体験をまとめた SvelteKit プロトタイプです。プロダクト単体で理解できるように、README と運用境界を `poker-app/` 内へ寄せています。
 
 開発を始める場合:
 
@@ -47,13 +74,30 @@ npm run check
 npm run test
 ```
 
-詳しくは `poker-app/README.md` を参照してください。
+参照先:
+
+- `poker-app/README.md`
+- `poker-app/PROJECT_OPERATIONS.md`
+
+## 目標構成
+
+将来的には、次の 3 リポジトリへ分離する想定です。
+
+1. `foundation repo`: `plugins/company/` と `.company.sample/` を中核にした基礎リポジトリ
+2. `ops repo`: 現在の `.company/` を中心としたライブ運営リポジトリ
+3. `product repo`: `poker-app/` のような個別プロダクトリポジトリ
 
 ## ディレクトリ構成
 
 ```text
 cc-company/
-├── .company/
+├── assets/
+│   ├── shared/
+│   └── businesses/
+├── .company/                 # live ops workspace
+├── .company.sample/          # reusable sample workspace
+├── docs/
+│   └── repository-boundaries.md
 ├── monetize-challenge/
 ├── plugins/
 │   └── company/
@@ -61,12 +105,6 @@ cc-company/
 ├── README.md
 └── LICENSE
 ```
-
-## 補足
-
-- `.company/` は生成例であり、スキルの動作結果も兼ねています
-- `poker-app/qa_department/` には QA の検証ログやリリースメモが含まれます
-- ルートと `poker-app/` では役割が異なるため、README も分けています
 
 ## ライセンス
 
